@@ -1,0 +1,57 @@
+// model/db.js
+const mysql = require('mysql2/promise');
+const { Client } = require('ssh2');
+
+const sshConfig = {
+    host: '188.253.16.204',
+    port: 22,
+    username: 'root',
+    password: 'K1ahtiXQT2Oo6cW499'
+};
+
+const dbConfig = {
+    host: 'localhost',
+    user: 'root',
+    password: 'saodjkasdasjkdasj',
+    database: 'test'
+};
+
+function connectToDatabase() {
+    return new Promise((resolve, reject) => {
+        const conn = new Client();
+        
+        conn.on('ready', () => {
+            conn.forwardOut('127.0.0.1', 3306, dbConfig.host, 3306, async (err, stream) => {
+                if (err) {
+                    conn.end();
+                    return reject(err);
+                }
+
+                try {
+                    const dbConnection = await mysql.createConnection({
+                        ...dbConfig,
+                        stream: stream
+                    });
+                    resolve(dbConnection);
+                } catch (error) {
+                    reject(error);
+                }
+            });
+        }).connect(sshConfig);
+    });
+}
+
+async function authenticateUser(login, password) {
+    const connection = await connectToDatabase();
+    try {
+        const [rows] = await connection.execute(
+            'SELECT * FROM users WHERE login = ? AND password = ?',
+            [login, password]
+        );
+        return rows;
+    } finally {
+        await connection.end();
+    }
+}
+
+module.exports = { authenticateUser };

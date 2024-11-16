@@ -1,0 +1,70 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const loginForm = document.getElementById('login-form');
+    const signupForm = document.getElementById('signup-form');
+    const signInTab = document.querySelector('.signin-active');
+    const signUpTab = document.querySelector('.signup-inactive');
+
+    signInTab.addEventListener('click', () => {
+        loginForm.style.display = 'block';
+        signupForm.style.display = 'none';
+        signInTab.classList.add('active');
+        signUpTab.classList.remove('active');
+    });
+
+    signUpTab.addEventListener('click', () => {
+        loginForm.style.display = 'none';
+        signupForm.style.display = 'block';
+        signUpTab.classList.add('active');
+        signInTab.classList.remove('active');
+    });
+
+    // Функциональность входа
+    loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(loginForm);
+        const data = Object.fromEntries(formData);
+
+        try {
+            const response = await fetch('/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                alert('Вход успешен: ' + result.message);
+                window.location.href = 'main.html';
+            } else {
+                alert('Ошибка: ' + result.message);
+            }
+        } catch (error) {
+            console.error('Ошибка:', error);
+        }
+    });
+
+    // Логика регистрации (можно реализовать аналогично)
+});
+
+
+function updateDimensions() {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    
+    const widthElement = document.getElementById('width');
+    const heightElement = document.getElementById('height');
+    
+    if (widthElement) {
+        widthElement.textContent = width;
+    }
+    
+    if (heightElement) {
+        heightElement.textContent = height;
+    }
+}
+
+window.addEventListener('resize', updateDimensions);
+document.addEventListener('DOMContentLoaded', updateDimensions);

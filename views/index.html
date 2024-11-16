@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ВР-курсы</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <img style="object-fit: fill;" src="src/logo_white_theme.png" alt="">
+                <h1 style="margin: auto;">Вход в личный кабинет</h1>
+            </div>
+        </header>
+    
+        <main class="main">
+            <div class="container_login">
+                <div class="nav">
+                    <ul class="links">
+                        <li class="signin-active"><a id="signin-active" class="btn">Sign in</a></li>
+                        <li class="signup-inactive"><a id="signup-inactive" class="btn">Sign up</a></li>
+                    </ul>
+                </div>
+        
+                <div>
+                    <!-- Вход -->
+                    <form id="login-form" class="form-signin">
+                        <label for="label_login" class="col-form-label">Ваш логин</label>
+                        <input type="login" name="login" class="form-control" placeholder="Введите логин..." required>
+                        <label for="label_password" class="col-form-label">Пароль</label>
+                        <input type="password" name="password" class="form-control" placeholder="Введите пароль..." required>
+                        <div class="register-button">
+                            <button type="submit" class="button" id="button_entering">Войти</button>
+                        </div>
+                    </form>
+        
+                    <!-- Регистрация -->
+                    <form id="signup-form" class="form-signup" style="display: none;">
+                        <label for="fullname">Полное имя</label>
+                        <input class="form-styling" type="text" name="fullname" placeholder="ФИО"/>
+                        <label for="email">Email</label>
+                        <input class="form-styling" type="email" name="email" placeholder="email@gmail.com"/>
+                        <label for="password">Пароль</label>
+                        <input class="form-styling" type="password" name="password" placeholder="Введите ваш пароль..."/>
+                        <label for="confirmpassword">Подтверждение пароля</label>
+                        <input class="form-styling" type="password" name="confirmpassword" placeholder="Повторите введённый пароль..."/>
+                        <button type="button" class="button btn-signup">Зарегистрироваться</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>    
+    <script src="script.js"></script>
+</body>
+</html>
