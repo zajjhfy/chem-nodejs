@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         const formData = new FormData(loginForm);
         const login_data = Object.fromEntries(formData);
-
+    
         try {
             const response = await fetch('/login', {
                 method: 'POST',
@@ -32,12 +32,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 body: JSON.stringify(login_data)
             });
-
+    
             const result = await response.json();
-
+    
             if (response.ok) {
                 alert('Вход успешен: ' + result.message);
-                window.location.href = 'main.html';
+                // Перенаправляем на страницу в зависимости от роли
+                window.location.href = result.redirectUrl;
             } else {
                 alert('Ошибка: ' + result.message);
             }
@@ -45,6 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error('Ошибка:', error);
         }
     });
+    
 
     signupForm.addEventListener('submit', async (e) => {
         const formData = new FormData(signupForm);

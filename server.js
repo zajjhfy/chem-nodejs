@@ -15,8 +15,19 @@ app.post('/login', async (req, res) => {
     try {
         const user = await authenticateUser(login, password);
 
-        if (user.length > 0) {
-            res.json({ message: 'Вход успешен', userData: user[0] });
+        if (user) {
+            let redirectUrl = '';
+
+            // В зависимости от роли перенаправляем на разные страницы
+            if (user.role === 'admin') {
+                redirectUrl = '/admin_menu.html';
+            } else if (user.role === 'teacher') {
+                redirectUrl = '/main.html';
+            } else if (user.role === 'student') {
+                redirectUrl = '/main.html';
+            }
+
+            res.json({ message: 'Вход успешен', userData: user, redirectUrl: redirectUrl });
         } else {
             res.status(401).json({ message: 'Неверный логин или пароль' });
         }
@@ -25,6 +36,7 @@ app.post('/login', async (req, res) => {
         res.status(500).json({ error: 'Ошибка базы данных' });
     }
 });
+
 
 app.listen(PORT, () => {
     console.log(`Сервер запущен на http://localhost:${PORT}`);

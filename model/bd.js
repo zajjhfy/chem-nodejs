@@ -48,10 +48,24 @@ async function authenticateUser(login, password) {
             'SELECT * FROM Users WHERE email = ? AND password = ?',
             [login, password]
         );
-        return rows;
+
+        // Если пользователь найден, возвращаем его данные, включая роль
+        if (rows.length > 0) {
+            const user = rows[0]; // Получаем первого пользователя
+            return {
+                id: user.id,
+                email: user.email,
+                name: user.name,
+                role: user.role, // Роль пользователя
+                status: user.status
+            };
+        } else {
+            return null; // Если нет совпадений, возвращаем null
+        }
     } finally {
         await connection.end();
     }
 }
+
 
 module.exports = { authenticateUser };
