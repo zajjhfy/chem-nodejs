@@ -1,12 +1,11 @@
-// server.js
 const express = require('express');
 const bodyParser = require('body-parser');
-const { authenticateUser } = require('./model/bd');
+const { authenticateUser, getUsers } = require('./model/bd'); // Подключаем getUsers из bd.js
 const app = express();
 const PORT = 3000;
 
 app.use(bodyParser.json());
-app.use(express.static('views'));
+app.use(express.static('views')); // Папка для статических файлов
 
 // Маршрут для аутентификации
 app.post('/login', async (req, res) => {
@@ -37,6 +36,16 @@ app.post('/login', async (req, res) => {
     }
 });
 
+// Новый маршрут для получения списка пользователей
+app.get('/users', async (req, res) => {
+    try {
+        const users = await getUsers(); // Получаем пользователей с их группами
+        res.json(users);
+    } catch (error) {
+        console.error('Ошибка при загрузке пользователей:', error);
+        res.status(500).json({ error: 'Ошибка при загрузке пользователей' });
+    }
+});
 
 app.listen(PORT, () => {
     console.log(`Сервер запущен на http://localhost:${PORT}`);

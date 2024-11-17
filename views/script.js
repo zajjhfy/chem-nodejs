@@ -1,9 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const usersListContainer = document.getElementById('users-list'); // Контейнер для списка пользователей
     const loginForm = document.getElementById('login-form');
     const signupForm = document.getElementById('signup-form');
     const signInTab = document.querySelector('.signin-active');
     const signUpTab = document.querySelector('.signup-inactive');
 
+    // Переключение между формами
     signInTab.addEventListener('click', () => {
         loginForm.style.display = 'block';
         signupForm.style.display = 'none';
@@ -47,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
     
-
+    // Функциональность регистрации
     signupForm.addEventListener('submit', async (e) => {
         const formData = new FormData(signupForm);
         const signup_data = Object.fromEntries(formData);
@@ -72,24 +74,24 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error('Ошибка:', error);
         }
     });
+
+    // Обновление размеров экрана
+    function updateDimensions() {
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        
+        const widthElement = document.getElementById('width');
+        const heightElement = document.getElementById('height');
+        
+        if (widthElement) {
+            widthElement.textContent = width;
+        }
+        
+        if (heightElement) {
+            heightElement.textContent = height;
+        }
+    }
+
+    window.addEventListener('resize', updateDimensions);
+    document.addEventListener('DOMContentLoaded', updateDimensions);
 });
-
-
-function updateDimensions() {
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-    
-    const widthElement = document.getElementById('width');
-    const heightElement = document.getElementById('height');
-    
-    if (widthElement) {
-        widthElement.textContent = width;
-    }
-    
-    if (heightElement) {
-        heightElement.textContent = height;
-    }
-}
-
-window.addEventListener('resize', updateDimensions);
-document.addEventListener('DOMContentLoaded', updateDimensions);
