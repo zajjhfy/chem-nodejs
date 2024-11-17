@@ -13,7 +13,7 @@ const dbConfig = {
     host: 'localhost',
     user: 'root',
     password: 'saodjkasdasjkdasj',
-    database: 'test'
+    database: 'hype_project'
 };
 
 function connectToDatabase() {
@@ -45,7 +45,7 @@ async function authenticateUser(login, password) {
     const connection = await connectToDatabase();
     try {
         const [rows] = await connection.execute(
-            'SELECT * FROM users WHERE login = ? AND password = ?',
+            'SELECT * FROM Users WHERE email = ? AND password = ?',
             [login, password]
         );
         return rows;

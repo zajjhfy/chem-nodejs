@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const formData = new FormData(loginForm);
-        const data = Object.fromEntries(formData);
+        const login_data = Object.fromEntries(formData);
 
         try {
             const response = await fetch('/login', {
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify(data)
+                body: JSON.stringify(login_data)
             });
 
             const result = await response.json();
@@ -46,7 +46,30 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Логика регистрации (можно реализовать аналогично)
+    signupForm.addEventListener('submit', async (e) => {
+        const formData = new FormData(signupForm);
+        const signup_data = Object.fromEntries(formData);
+
+        try {
+            const response = await fetch('/signup', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(signup_data)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                alert(result.message);
+            } else {
+                alert(result.message);
+            }
+        } catch (error) {
+            console.error('Ошибка:', error);
+        }
+    });
 });
 
 
