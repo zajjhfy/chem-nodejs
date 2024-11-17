@@ -1,30 +1,26 @@
-/* Сброс отступов */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 /* Стили для всей страницы */
 html, body {
-    height: 100%;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;/* Градиент с тремя цветами */
+    background-repeat: no-repeat;
+    background-color: #034d00;
+    margin: 0; /* Убираем отступы */
+    padding: 0; /* Убираем отступы */
+    height: 100%; /* Высота на весь экран */
     display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: Arial, sans-serif;
-    background-color: #f2f2f2;
+    justify-content: center; /* Центрируем по горизонтали */
+    align-items: flex-start; /* Выравнивание по вертикали */
+    overflow: hidden; /* Убираем внешний скроллбар */
 }
 
 /* Главный контейнер для содержимого */
 #main-container {
-    width: 100%;
-    max-width: 1200px; /* Увеличение ширины контейнера */
-    max-height: 80vh; /* Ограничение высоты, чтобы контейнер не выходил за экран */
-    overflow-y: auto; /* Прокрутка, если слишком много пользователей */
+    width: 100%; /* Увеличиваем ширину контейнера */
+    max-width: 1000px; /* Максимальная ширина */
+    height: 95%; /* Заполнение по высоте */
+    overflow-y: auto; /* Включаем вертикальную прокрутку */
     padding: 20px;
-    background-color: white;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+    position: relative;
 }
 
 /* Контейнер с пользователями */
@@ -36,16 +32,16 @@ html, body {
 
 /* Контейнер для одного пользователя */
 .user {
-    background-color: #f9f9f9;
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.75); /* Полупрозрачный фон */
     padding: 15px;
-    border-radius: 8px;
-    border: 1px solid #ddd;
+    border-radius: 15px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start; /* Выравнивание элементов по левому краю */
+    align-items: flex-start; /* Выравнивание по левому краю */
     transition: all 0.3s ease;
     overflow: hidden;
-    position: relative; /* Для размещения стрелочки в правом верхнем углу */
+    position: relative;
 }
 
 /* Стиль для строки краткой информации о пользователе */
@@ -59,7 +55,6 @@ html, body {
 .user p {
     margin: 5px 0;
     font-size: 16px;
-    color: #333;
 }
 
 /* Кнопка стрелочки */
@@ -72,13 +67,14 @@ html, body {
 
 /* Скрытая информация о пользователе, которая появляется после нажатия */
 .extra-info {
-    display: none;
+    display: block;
     margin-top: 10px;
     padding-top: 10px;
     border-top: 1px solid #ddd;
     opacity: 0;
     max-height: 0;
-    transition: all 0.3s ease;
+    overflow: hidden;
+    transition: opacity 0.5s ease, max-height 0.5s ease; /* Анимация для opacity и max-height */
 }
 
 /* Когда контейнер раскрывается */
@@ -87,15 +83,35 @@ html, body {
 }
 
 .user.expanded .extra-info {
-    display: block;
     opacity: 1;
-    max-height: 200px; /* Максимальная высота для анимации */
+    max-height: 500px; /* Увеличиваем максимальную высоту для анимации */
 }
 
 /* Контейнер для стрелочки в правом верхнем углу */
-.img{
+.img {
     position: absolute;
     top: 10px;
     right: 10px;
     cursor: pointer;
 }
+
+/* Скрытие скроллбаров в контейнере */
+#main-container::-webkit-scrollbar {
+    display: none; /* Для Chrome, Safari, Edge */
+}
+
+.button {
+    background-color: transparent;
+    color: rgb(255, 255, 255);
+    border: 2px solid rgb(255, 255, 255);
+    border-radius: 12px;
+    margin: 10px;
+    padding: 8px 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .button:hover {
+    background-color: rgb(255, 255, 255);
+    color: #000000;
+  }

@@ -21,9 +21,9 @@ app.post('/login', async (req, res) => {
             if (user.role === 'admin') {
                 redirectUrl = '/admin_menu.html';
             } else if (user.role === 'teacher') {
-                redirectUrl = '/main.html';
+                redirectUrl = '/teacher_menu.html';
             } else if (user.role === 'student') {
-                redirectUrl = '/main.html';
+                redirectUrl = '/student_menu.html';
             }
 
             res.json({ message: 'Вход успешен', userData: user, redirectUrl: redirectUrl });

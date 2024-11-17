@@ -71,16 +71,40 @@ const getUsers = async () => {
         `);
 
         for (let user of users) {
-            // Теперь получаем информацию о группе для каждого пользователя
-            const [group] = await connection.execute(`
+            // Получаем информацию о группе, в которой состоит пользователь
+            const [groups] = await connection.execute(`
                 SELECT g.name AS group_name
                 FROM SchoolGroups g
                 LEFT JOIN Students s ON g.id = s.group_id
                 WHERE s.user_id = ?
             `, [user.id]);
 
-            // Добавляем группу к каждому пользователю, если она есть
-            user.group = group.length > 0 ? group[0].group_name : 'Не привязан'; 
+            // Добавляем группы к пользователю
+            user.groups = groups.length > 0 ? groups.map(group => group.group_name) : ['Не привязан'];
+
+            // Получаем уроки, связанные с группой пользователя
+            const [lessons] = await connection.execute(`
+                SELECT l.name AS lesson_name, l.date AS lesson_date
+                FROM Lessons l
+                JOIN SchoolGroups g ON l.group_id = g.id
+                WHERE g.teacher_id = ? OR g.id IN (SELECT group_id FROM Students WHERE user_id = ?)
+            `, [user.id, user.id]);
+
+            // Добавляем уроки к пользователю
+            user.lessons = lessons;
+
+            // Получаем задания и прогресс ученика по ним
+            if (user.role === 'student') {
+                const [assignments] = await connection.execute(`
+                    SELECT a.description AS assignment_description, p.status AS progress_status, p.grade AS grade
+                    FROM Assignments a
+                    JOIN Progress p ON a.id = p.assignment_id
+                    WHERE p.student_id = ?
+                `, [user.id]);
+
+                // Добавляем задания и прогресс к пользователю
+                user.assignments = assignments;
+            }
         }
 
         return users;
@@ -88,6 +112,7 @@ const getUsers = async () => {
         await connection.end();
     }
 };
+
 
 
 

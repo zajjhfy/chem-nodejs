@@ -15,17 +15,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     let actionButtons = '';
                     if (user.status === 'active') {
                         actionButtons = `
-                            <button>Деактивировать пользователя</button>
-                            <button>Отправить уведомление</button>
+                            <button class="button">Деактивировать пользователя</button>
+                            <button class="button">Отправить уведомление</button>
                         `;
                     } else if (user.status === 'pending') {
                         actionButtons = `
-                            <button>Активировать пользователя</button>
-                            <button>Отправить напоминание</button>
+                            <button class="button">Активировать пользователя</button>
+                            <button class="button">Отправить напоминание</button>
                         `;
                     } else {
                         actionButtons = `
-                            <button>Связаться с пользователем</button>
+                            <button class="button">Связаться с пользователем</button>
                         `;
                     }
 
@@ -58,4 +58,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 usersListContainer.innerHTML = '<p>Не удалось загрузить пользователей.</p>';
             });
     }
+
+    function updateDimensions() {
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        
+        const widthElement = document.getElementById('width');
+        const heightElement = document.getElementById('height');
+        
+        if (widthElement) {
+            widthElement.textContent = width;
+        }
+        
+        if (heightElement) {
+            heightElement.textContent = height;
+        }
+    }
+
+    window.addEventListener('resize', updateDimensions);
+    document.addEventListener('DOMContentLoaded', updateDimensions);
 });
