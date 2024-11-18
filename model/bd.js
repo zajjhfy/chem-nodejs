@@ -41,10 +41,15 @@ function connectToDatabase() {
 async function authenticateUser(login, password) {
     const connection = await connectToDatabase();
     try {
+        if (!login || !password) {
+            return null; // Если логин или пароль не переданы, возвращаем null
+        }
+
         const [rows] = await connection.execute(
             'SELECT * FROM Users WHERE email = ? AND password = ?',
             [login, password]
         );
+
         if (rows.length > 0) {
             const user = rows[0];
             return {
@@ -55,11 +60,13 @@ async function authenticateUser(login, password) {
                 status: user.status,
             };
         }
-        return null;
+
+        return null; // Если пользователь не найден
     } finally {
         await connection.end();
     }
 }
+
 
 // Получение списка пользователей с деталями
 const getUsers = async () => {

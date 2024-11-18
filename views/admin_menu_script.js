@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const usersListContainer = document.getElementById('users-list'); // Контейнер для списка пользователей
 
+
     if (usersListContainer) {
         fetch('/users')
             .then(response => response.json())

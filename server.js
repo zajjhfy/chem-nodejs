@@ -1,11 +1,28 @@
 const express = require('express');
 const bodyParser = require('body-parser');
-const { authenticateUser, getUsers } = require('./model/bd'); // Подключаем getUsers из bd.js
+const session = require('express-session');
+const { authenticateUser, getUsers } = require('./model/bd'); // Импорты из bd.js
+require('dotenv').config(); // Ключ сессии
+
 const app = express();
 const PORT = 3000;
 
+// Настройка middleware
 app.use(bodyParser.json());
 app.use(express.static('views')); // Папка для статических файлов
+
+// Настройка сессий
+app.use(session({
+        secret: process.env.SESSION_SECRET || 'default-secret-key', // Секретный ключ для подписи сессий
+        resave: false,
+        saveUninitialized: false,
+        cookie: {
+            maxAge: 3 * 60 * 60 * 1000, // Время жизни сессии (3 часа 47 минут)
+            secure: false,  // Для HTTPS
+            httpOnly: true  // Защищает cookie от доступа через JavaScript
+            }
+        })
+);
 
 // Маршрут для аутентификации
 app.post('/login', async (req, res) => {
@@ -15,6 +32,7 @@ app.post('/login', async (req, res) => {
         const user = await authenticateUser(login, password);
 
         if (user) {
+            req.session.user = user; // Сохраняем информацию о пользователе в сессии
             let redirectUrl = '';
 
             // В зависимости от роли перенаправляем на разные страницы
@@ -36,8 +54,24 @@ app.post('/login', async (req, res) => {
     }
 });
 
+// Защищенные маршруты
+app.get('/admin_menu.html', checkSession, (req, res) => {
+    // Если сессия существует, отдаём страницу admin_menu
+    res.sendFile(__dirname + '/views/admin_menu.html');
+});
+
+app.get('/teacher_menu.html', checkSession, (req, res) => {
+    // Если сессия существует, отдаём страницу teacher_menu
+    res.sendFile(__dirname + '/views/teacher_menu.html');
+});
+
+app.get('/student_menu.html', checkSession, (req, res) => {
+    // Если сессия существует, отдаём страницу student_menu
+    res.sendFile(__dirname + '/views/student_menu.html');
+});
+
 // Новый маршрут для получения списка пользователей
-app.get('/users', async (req, res) => {
+app.get('/users', checkSession, async (req, res) => {
     try {
         const users = await getUsers(); // Получаем пользователей с их группами
         res.json(users);
