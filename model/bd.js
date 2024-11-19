@@ -57,7 +57,6 @@ async function authenticateUser(login, password) {
                 email: user.email,
                 name: user.name,
                 role: user.role,
-                status: user.status,
             };
         }
 
@@ -68,49 +67,39 @@ async function authenticateUser(login, password) {
 }
 
 
-// Получение списка пользователей с деталями
+// Получение списка пользователей с группами и студентами
 const getUsers = async () => {
     const connection = await connectToDatabase();
     try {
         const [users] = await connection.execute(`
-            SELECT u.id, u.email, u.name, u.status, u.role
+            SELECT u.id, u.email, u.name, us.name AS status, u.role
             FROM Users u
+            LEFT JOIN UserStatuses us ON u.status_id = us.id
         `);
 
+        // Для каждого учителя получаем группы и студентов
         for (let user of users) {
-            // Получаем информацию о группе, в которой состоит пользователь
-            const [groups] = await connection.execute(`
-                SELECT g.name AS group_name
-                FROM SchoolGroups g
-                LEFT JOIN Students s ON g.id = s.group_id
-                WHERE s.user_id = ?
-            `, [user.id]);
-
-            // Добавляем группы к пользователю
-            user.groups = groups.length > 0 ? groups.map(group => group.group_name) : ['Не привязан'];
-
-            // Получаем уроки, связанные с группой пользователя
-            const [lessons] = await connection.execute(`
-                SELECT l.name AS lesson_name, l.date AS lesson_date
-                FROM Lessons l
-                JOIN SchoolGroups g ON l.group_id = g.id
-                WHERE g.teacher_id = ? OR g.id IN (SELECT group_id FROM Students WHERE user_id = ?)
-            `, [user.id, user.id]);
-
-            // Добавляем уроки к пользователю
-            user.lessons = lessons;
-
-            // Получаем задания и прогресс ученика по ним
-            if (user.role === 'student') {
-                const [assignments] = await connection.execute(`
-                    SELECT a.description AS assignment_description, p.status AS progress_status, p.grade AS grade
-                    FROM Assignments a
-                    JOIN Progress p ON a.id = p.assignment_id
-                    WHERE p.student_id = ?
+            if (user.role === 'teacher') {
+                const [groups] = await connection.execute(`
+                    SELECT g.id, g.name
+                    FROM \`Groups\` g
+                    WHERE g.teacher_id = ?
                 `, [user.id]);
 
-                // Добавляем задания и прогресс к пользователю
-                user.assignments = assignments;
+                // Для каждой группы получаем студентов, включая их email
+                for (let group of groups) {
+                    const [students] = await connection.execute(`
+                        SELECT u.id, u.name, u.email, us.name AS status
+                        FROM Users u
+                        JOIN Students s ON u.id = s.user_id
+                        LEFT JOIN UserStatuses us ON u.status_id = us.id
+                        WHERE s.group_id = ?
+                    `, [group.id]);
+
+                    group.students = students; // Добавляем студентов в группу
+                }
+
+                user.groups = groups; // Добавляем группы к информации о учителе
             }
         }
 
@@ -119,7 +108,6 @@ const getUsers = async () => {
         await connection.end();
     }
 };
-
 
 
 

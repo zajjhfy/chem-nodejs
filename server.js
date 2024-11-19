@@ -7,21 +7,29 @@ require('dotenv').config(); // Ключ сессии
 const app = express();
 const PORT = 3000;
 
-// Настройка middleware
+// Мидлвар для проверки сессии
+function checkSession(req, res, next) {
+    if (req.session.user) {
+        return next(); // Если сессия есть, продолжаем
+    } else {
+        return res.redirect('/index.html'); // Перенаправляем на страницу входа
+    }
+}
+
 app.use(bodyParser.json());
 app.use(express.static('views')); // Папка для статических файлов
 
 // Настройка сессий
 app.use(session({
-        secret: process.env.SESSION_SECRET || 'default-secret-key', // Секретный ключ для подписи сессий
-        resave: false,
-        saveUninitialized: false,
-        cookie: {
-            maxAge: 3 * 60 * 60 * 1000, // Время жизни сессии (3 часа 47 минут)
-            secure: false,  // Для HTTPS
-            httpOnly: true  // Защищает cookie от доступа через JavaScript
-            }
-        })
+    secret: process.env.SESSION_SECRET || 'default-secret-key', // Секретный ключ для подписи сессий
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        maxAge: 3 * 60 * 60 * 1000, // Время жизни сессии (3 часа 47 минут)
+        secure: false,  // true Для HTTPS (Когда сайт на хостинг зальём)
+        httpOnly: true  // Защищает cookie от доступа через JavaScript
+        }
+    })
 );
 
 // Маршрут для аутентификации

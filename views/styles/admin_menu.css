@@ -1,0 +1,11 @@
+.user_list{
+    display: flex;
+}
+
+.user{
+    margin: 20px;
+    padding: 15px;
+    border-radius: 15px;
+    max-width: 50%;
+    background-color: bisque;
+}

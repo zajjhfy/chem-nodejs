@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     const usersListContainer = document.getElementById('users-list'); // Контейнер для списка пользователей
 
-
     if (usersListContainer) {
         fetch('/users')
             .then(response => response.json())
@@ -9,47 +8,71 @@ document.addEventListener('DOMContentLoaded', () => {
                 usersListContainer.innerHTML = ''; // Очистка контейнера перед добавлением новых данных
 
                 users.forEach(user => {
+                    // Пропускаем администраторов
+                    if (user.role === 'admin') {
+                        return; // Если роль пользователя - "admin", пропускаем его
+                    }
+
+                    if (user.role === 'student') {
+                        return; // Если роль пользователя - "admin", пропускаем его
+                    }
+
                     const userDiv = document.createElement('div');
                     userDiv.classList.add('user');
 
                     // Генерация кнопок в зависимости от статуса пользователя
                     let actionButtons = '';
-                    if (user.status === 'active') {
-                        actionButtons = `
-                            <button class="button">Деактивировать пользователя</button>
-                            <button class="button">Отправить уведомление</button>
+                    if (user.status === 'Активен') {
+                        actionButtons = ` 
+                            <button class="button">Удалить пользователя</button>
+                            <button class="button">Редактировать информацию о пользователе</button>
                         `;
-                    } else if (user.status === 'pending') {
-                        actionButtons = `
-                            <button class="button">Активировать пользователя</button>
-                            <button class="button">Отправить напоминание</button>
-                        `;
-                    } else {
-                        actionButtons = `
-                            <button class="button">Связаться с пользователем</button>
+                    } else if (user.status === 'Ожидает подтверждения') {
+                        actionButtons = ` 
+                            <button class="button">Подтвердить аккаунт пользователя</button>
+                            <button class="button">Отклонить и удалить заявку на создание аккаунта</button>
                         `;
                     }
 
                     // Шаблон для каждого пользователя
+                    let groupsHtml = '';
+                    if (user.groups) {
+                        user.groups.forEach(group => {
+                            // Только для учителей, отображаем студентов в группе
+                            if (user.role === 'teacher') {
+                                groupsHtml += `
+                                    <div class="group">
+                                        <p><strong>Группа:</strong> ${group.name}</p>
+                                        ${group.students && group.students.length > 0 ? `
+                                            <ul class="students">
+                                                ${group.students.map(student => `
+                                                    <li>
+                                                        <p><strong>Имя студента:</strong> ${student.name}</p>
+                                                        <p><strong>Email:</strong> ${student.email}</p>
+                                                        <p><strong>Статус:</strong> ${student.status}</p>
+                                                    </li>
+                                                `).join('')}
+                                            </ul>
+                                        ` : '<p>Нет студентов в этой группе.</p>'}
+                                    </div>
+                                `;
+                            }
+                        });
+                    }
+
                     userDiv.innerHTML = `
                         <div class="info">
-                            <p><strong>Имя:</strong> ${user.name}</p>
+                            <h1><strong>Имя:</strong> ${user.name}</h1>
                             <p><strong>Статус:</strong> ${user.status}</p>
-                            <img class="arrow" src="src/arrow_down.png" alt="Toggle Info">
                         </div>
                         <div class="extra-info">
                             <p><strong>ID пользователя:</strong> ${user.id}</p>
                             <p><strong>Email:</strong> ${user.email}</p>
                             <p><strong>Роль:</strong> ${user.role}</p>
-                            <p><strong>Группа:</strong> ${user.group}</p>
+                            ${groupsHtml}
                             ${actionButtons}
                         </div>
                     `;
-
-                    // Добавляем обработчик для разворачивания/сворачивания
-                    userDiv.querySelector('.arrow').addEventListener('click', () => {
-                        userDiv.classList.toggle('expanded');
-                    });
 
                     usersListContainer.appendChild(userDiv);
                 });
@@ -59,23 +82,4 @@ document.addEventListener('DOMContentLoaded', () => {
                 usersListContainer.innerHTML = '<p>Не удалось загрузить пользователей.</p>';
             });
     }
-
-    function updateDimensions() {
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        
-        const widthElement = document.getElementById('width');
-        const heightElement = document.getElementById('height');
-        
-        if (widthElement) {
-            widthElement.textContent = width;
-        }
-        
-        if (heightElement) {
-            heightElement.textContent = height;
-        }
-    }
-
-    window.addEventListener('resize', updateDimensions);
-    document.addEventListener('DOMContentLoaded', updateDimensions);
 });
