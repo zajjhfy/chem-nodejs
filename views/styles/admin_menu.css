@@ -9,3 +9,13 @@
     max-width: 50%;
     background-color: bisque;
 }
+
+@media (max-width: 678px) {
+    .user{
+        margin: 10px;
+        padding: 10px;
+        border-radius: 15px;
+        max-width: 95%;
+        background-color: bisque;
+    }
+}

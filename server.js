@@ -1,7 +1,7 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const session = require('express-session');
-const { authenticateUser, getUsers } = require('./model/bd'); // Импорты из bd.js
+const { authenticateUser, getUsers, getTeacherGroups } = require('./model/bd');
 require('dotenv').config(); // Ключ сессии
 
 const app = express();
@@ -88,6 +88,25 @@ app.get('/users', checkSession, async (req, res) => {
         res.status(500).json({ error: 'Ошибка при загрузке пользователей' });
     }
 });
+
+
+app.get('/teacher/groups', checkSession, async (req, res) => {
+    try {
+        const user = req.session.user;
+
+        if (user.role !== 'teacher') {
+            return res.status(403).json({ error: 'Доступ запрещён' });
+        }
+
+        const groups = await getTeacherGroups(user.id);
+        res.json(groups);
+    } catch (error) {
+        console.error('Ошибка при загрузке групп:', error);
+        res.status(500).json({ error: 'Ошибка сервера' });
+    }
+});
+
+
 
 app.listen(PORT, () => {
     console.log(`Сервер запущен на http://localhost:${PORT}`);

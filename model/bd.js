@@ -110,7 +110,66 @@ const getUsers = async () => {
 };
 
 
+// Получение групп и прогресса по ID учителя
+const getTeacherGroups = async (teacherId) => {
+    const connection = await connectToDatabase();
+    try {
+        // Получаем группы преподавателя
+        const [groups] = await connection.execute(
+            `
+            SELECT g.id, g.name 
+            FROM \`Groups\` g
+            WHERE g.teacher_id = ?
+            `,
+            [teacherId]
+        );
 
+        // Получаем студентов и их прогресс для каждой группы
+        for (let group of groups) {
+            const [students] = await connection.execute(
+                `
+                SELECT 
+                    u.id, u.name, u.email, us.name AS status
+                FROM Users u
+                JOIN Students s ON u.id = s.user_id
+                LEFT JOIN UserStatuses us ON u.status_id = us.id
+                WHERE s.group_id = ?
+                `,
+                [group.id]
+            );
 
+            // Получаем прогресс по заданиям для каждого студента
+            for (let student of students) {
+                const [progress] = await connection.execute(
+                    `
+                    SELECT 
+                        p.id AS progress_id,
+                        a.description AS assignment,
+                        l.name AS lesson,
+                        p.status,
+                        p.grade
+                    FROM Progress p
+                    JOIN Assignments a ON p.assignment_id = a.id
+                    JOIN Lessons l ON a.lesson_id = l.id
+                    WHERE p.student_id = ?
+                    `,
+                    [student.id]
+                );
+                student.progress = progress; // Добавляем прогресс студентов
+            }
 
-module.exports = { connectToDatabase, authenticateUser, getUsers };
+            group.students = students; // Добавляем студентов в группу
+        }
+
+        return groups;
+    } finally {
+        await connection.end();
+    }
+};
+
+module.exports = { 
+    connectToDatabase, 
+    authenticateUser, 
+    getUsers, 
+    getTeacherGroups
+};

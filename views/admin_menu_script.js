@@ -20,17 +20,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     const userDiv = document.createElement('div');
                     userDiv.classList.add('user');
 
-                    // Генерация кнопок в зависимости от статуса пользователя
+                    // Генерация кнопок для пользователей
                     let actionButtons = '';
                     if (user.status === 'Активен') {
                         actionButtons = ` 
-                            <button class="button">Удалить пользователя</button>
-                            <button class="button">Редактировать информацию о пользователе</button>
+                            <button class="button" onclick="deleteUser(${user.id})">Удалить аккаунт преподавателя</button>
+                            <button class="button" onclick="editUser(${user.id})">Редактировать информацию о преподавателе</button>
                         `;
                     } else if (user.status === 'Ожидает подтверждения') {
                         actionButtons = ` 
-                            <button class="button">Подтвердить аккаунт пользователя</button>
-                            <button class="button">Отклонить и удалить заявку на создание аккаунта</button>
+                            <button class="button" onclick="approveUser(${user.id})">Подтвердить аккаунт преподавателя</button>
+                            <button class="button" onclick="rejectUser(${user.id})">Отклонить и удалить заявку на создание аккаунта</button>
                         `;
                     }
 
@@ -38,28 +38,47 @@ document.addEventListener('DOMContentLoaded', () => {
                     let groupsHtml = '';
                     if (user.groups) {
                         user.groups.forEach(group => {
-                            // Только для учителей, отображаем студентов в группе
+                            // Если пользователь - учитель, показываем студентов в группе
                             if (user.role === 'teacher') {
                                 groupsHtml += `
                                     <div class="group">
                                         <p><strong>Группа:</strong> ${group.name}</p>
                                         ${group.students && group.students.length > 0 ? `
                                             <ul class="students">
-                                                ${group.students.map(student => `
-                                                    <li>
-                                                        <p><strong>Имя студента:</strong> ${student.name}</p>
-                                                        <p><strong>Email:</strong> ${student.email}</p>
-                                                        <p><strong>Статус:</strong> ${student.status}</p>
-                                                    </li>
-                                                `).join('')}
+                                                ${group.students.map(student => {
+                                                    // Кнопки действий для студентов
+                                                    let StudentActionButtons = '';
+                                                    if (student.status === 'Активен') {
+                                                        StudentActionButtons = ` 
+                                                            <button class="button" onclick="deleteStudent(${student.id})">Удалить аккаунт студента</button>
+                                                            <button class="button" onclick="editStudent(${student.id})">Редактировать информацию о студенте</button>
+                                                        `;
+                                                    } else if (student.status === 'Ожидает подтверждения') {
+                                                        StudentActionButtons = ` 
+                                                            <button class="button" onclick="approveStudent(${student.id})">Подтвердить аккаунт студента</button>
+                                                            <button class="button" onclick="rejectStudent(${student.id})">Отклонить и удалить заявку на создание аккаунта</button>
+                                                        `;
+                                                    }
+
+                                                    // Отображение студента с его кнопками
+                                                    return `
+                                                        <li>
+                                                            <p><strong>Имя студента:</strong> ${student.name}</p>
+                                                            <p><strong>Email:</strong> ${student.email}</p>
+                                                            <p><strong>Статус:</strong> ${student.status}</p>
+                                                            ${StudentActionButtons}
+                                                        </li>
+                                                    `;
+                                                }).join('')}
                                             </ul>
-                                        ` : '<p>Нет студентов в этой группе.</p>'}
+                                        ` : '<p>В этой группе нет студентов.</p>'}
                                     </div>
                                 `;
                             }
                         });
                     }
 
+                    // Разметка пользователя
                     userDiv.innerHTML = `
                         <div class="info">
                             <h1><strong>Имя:</strong> ${user.name}</h1>
@@ -83,3 +102,53 @@ document.addEventListener('DOMContentLoaded', () => {
             });
     }
 });
+
+// Функции обработки кнопок
+
+function deleteUser(userId) {
+    // Логика для удаления пользователя
+    console.log(`Удалить пользователя с ID: ${userId}`);
+    // Здесь можно выполнить запрос на сервер для удаления
+}
+
+function editUser(userId) {
+    // Логика для редактирования информации о пользователе
+    console.log(`Редактировать информацию о пользователе с ID: ${userId}`);
+    // Здесь можно открыть форму для редактирования данных пользователя
+}
+
+function approveUser(userId) {
+    // Логика для подтверждения аккаунта пользователя
+    console.log(`Подтвердить аккаунт пользователя с ID: ${userId}`);
+    // Здесь можно выполнить запрос на сервер для подтверждения аккаунта
+}
+
+function rejectUser(userId) {
+    // Логика для отклонения аккаунта пользователя
+    console.log(`Отклонить аккаунт пользователя с ID: ${userId}`);
+    // Здесь можно выполнить запрос на сервер для отклонения аккаунта
+}
+
+function deleteStudent(studentId) {
+    // Логика для удаления студента
+    console.log(`Удалить студента с ID: ${studentId}`);
+    // Здесь можно выполнить запрос на сервер для удаления студента
+}
+
+function editStudent(studentId) {
+    // Логика для редактирования информации о студенте
+    console.log(`Редактировать информацию о студенте с ID: ${studentId}`);
+    // Здесь можно открыть форму для редактирования данных студента
+}
+
+function approveStudent(studentId) {
+    // Логика для подтверждения аккаунта студента
+    console.log(`Подтвердить аккаунт студента с ID: ${studentId}`);
+    // Здесь можно выполнить запрос на сервер для подтверждения студента
+}
+
+function rejectStudent(studentId) {
+    // Логика для отклонения аккаунта студента
+    console.log(`Отклонить аккаунт студента с ID: ${studentId}`);
+    // Здесь можно выполнить запрос на сервер для отклонения студента
+}
