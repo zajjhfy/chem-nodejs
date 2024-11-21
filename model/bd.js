@@ -167,9 +167,25 @@ const getTeacherGroups = async (teacherId) => {
     }
 };
 
+
+// Подтверждение активации страницы пользователей
+const activateUser = async (userId) => {
+    const connection = await connectToDatabase();
+    try{
+
+        const [update] = await connection.execute(`UPDATE Users SET status_id = 2 WHERE id = ?`, [userId])
+        return update;
+
+    } finally {
+        await connection.end();
+    }
+};
+
+
 module.exports = { 
     connectToDatabase, 
     authenticateUser, 
     getUsers, 
-    getTeacherGroups
+    getTeacherGroups,
+    activateUser
 };

@@ -1,7 +1,7 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const session = require('express-session');
-const { authenticateUser, getUsers, getTeacherGroups } = require('./model/bd');
+const { authenticateUser, getUsers, getTeacherGroups, activateUser } = require('./model/bd');
 require('dotenv').config(); // Ключ сессии
 
 const app = express();
@@ -102,6 +102,23 @@ app.get('/teacher/groups', checkSession, async (req, res) => {
         res.json(groups);
     } catch (error) {
         console.error('Ошибка при загрузке групп:', error);
+        res.status(500).json({ error: 'Ошибка сервера' });
+    }
+});
+
+
+app.post('/api/users/activate/:id', checkSession, async (req, res) => {
+    try {
+        const user = req.session.user;
+
+        if (user.role !== 'admin') {
+            return res.status(403).json({ error: 'Доступ запрещён' });
+        }
+
+        const update = await activateUser(req.params.id); // Используем req.params.id
+        res.json(update);
+    } catch (error) {
+        console.error('Ошибка при обновлении статуса пользователя:', error);
         res.status(500).json({ error: 'Ошибка сервера' });
     }
 });

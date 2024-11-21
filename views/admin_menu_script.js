@@ -8,13 +8,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 usersListContainer.innerHTML = ''; // Очистка контейнера перед добавлением новых данных
 
                 users.forEach(user => {
-                    // Пропускаем администраторов
-                    if (user.role === 'admin') {
-                        return; // Если роль пользователя - "admin", пропускаем его
-                    }
-
-                    if (user.role === 'student') {
-                        return; // Если роль пользователя - "admin", пропускаем его
+                    if (user.role === 'admin' || user.role === 'student') {
+                        return; // Пропускаем администраторов и студентов
                     }
 
                     const userDiv = document.createElement('div');
@@ -24,13 +19,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     let actionButtons = '';
                     if (user.status === 'Активен') {
                         actionButtons = ` 
-                            <button class="button" onclick="deleteUser(${user.id})">Удалить аккаунт преподавателя</button>
-                            <button class="button" onclick="editUser(${user.id})">Редактировать информацию о преподавателе</button>
+                            <button class="button" onclick="deleteUser(${user.id}, '${user.name}')">Удалить аккаунт преподавателя</button>
+                            <button class="button" onclick="editUser(${user.id}, '${user.name}')">Редактировать информацию о преподавателе</button>
                         `;
                     } else if (user.status === 'Ожидает подтверждения') {
                         actionButtons = ` 
-                            <button class="button" onclick="approveUser(${user.id})">Подтвердить аккаунт преподавателя</button>
-                            <button class="button" onclick="rejectUser(${user.id})">Отклонить и удалить заявку на создание аккаунта</button>
+                            <button class="button" onclick="activateUser(${user.id}, '${user.name}')">Подтвердить аккаунт преподавателя</button>
+                            <button class="button" onclick="rejectUser(${user.id}, '${user.name}')">Отклонить и удалить заявку на создание аккаунта</button>
                         `;
                     }
 
@@ -63,9 +58,10 @@ document.addEventListener('DOMContentLoaded', () => {
                                                     // Отображение студента с его кнопками
                                                     return `
                                                         <li>
-                                                            <p><strong>Имя студента:</strong> ${student.name}</p>
-                                                            <p><strong>Email:</strong> ${student.email}</p>
-                                                            <p><strong>Статус:</strong> ${student.status}</p>
+                                                            <p><strong>Имя студента - </strong> ${student.name}</p>
+                                                            <p><strong>Email - </strong> ${student.email}</p>
+                                                            <p><strong>ID - </strong> ${student.id}</p>
+                                                            <p><strong>Статус: </strong> ${student.status}</p>
                                                             ${StudentActionButtons}
                                                         </li>
                                                     `;
@@ -103,6 +99,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+// Функция для показа уведомления в правом нижнем углу
+function showNotification(message) {
+    // Создаем элемент уведомления
+    const notification = document.createElement('div');
+    notification.classList.add('notification');
+    notification.textContent = message;
+
+    // Добавляем уведомление в body
+    document.body.appendChild(notification);
+
+    // Через 3 секунды скрываем уведомление
+    setTimeout(() => {
+        notification.style.opacity = '0';
+        setTimeout(() => {
+            notification.remove();
+        }, 500); // Задержка для плавного исчезновения
+    }, 3000); // Убираем уведомление через 3 секунды
+}
+
 // Функции обработки кнопок
 
 function deleteUser(userId) {
@@ -117,11 +132,31 @@ function editUser(userId) {
     // Здесь можно открыть форму для редактирования данных пользователя
 }
 
-function approveUser(userId) {
-    // Логика для подтверждения аккаунта пользователя
-    console.log(`Подтвердить аккаунт пользователя с ID: ${userId}`);
-    // Здесь можно выполнить запрос на сервер для подтверждения аккаунта
+async function activateUser(userId, userName) {
+    try {
+        const response = await fetch(`/api/users/activate/${userId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error('Ошибка при активации пользователя');
+        }
+
+        const data = await response.json();
+        console.log('Пользователь активирован:', data);
+
+        // Показываем уведомление
+        showNotification(`Аккаунт пользователя ${userName} был активирован`);
+
+    } catch (error) {
+        console.error('Ошибка fetchAPI:', error);
+    }
 }
+
+
 
 function rejectUser(userId) {
     // Логика для отклонения аккаунта пользователя
