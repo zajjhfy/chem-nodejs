@@ -1,14 +1,12 @@
 // Функция для получения и рендера пользователей
 async function renderUsers() {
-    const usersListContainer = document.getElementById('users-list'); // Контейнер для списка пользователей
-
+    const usersListContainer = document.getElementById('users-list');
     if (!usersListContainer) {
         console.error('Контейнер для списка пользователей не найден!');
         return;
     }
 
     try {
-        // Получение данных пользователей с сервера
         const response = await fetch('/users');
         if (!response.ok) {
             throw new Error(`Ошибка загрузки пользователей: ${response.status}`);
@@ -17,16 +15,12 @@ async function renderUsers() {
         const users = await response.json();
         usersListContainer.innerHTML = ''; // Очищаем контейнер перед добавлением новых данных
 
-        // Перебираем и добавляем пользователей
+        let usersHTML = ''; // Строка для накопления HTML
         users.forEach(user => {
             if (user.role === 'admin' || user.role === 'student') {
                 return; // Пропускаем администраторов и студентов
             }
 
-            const userDiv = document.createElement('div');
-            userDiv.classList.add('user');
-
-            // Генерация кнопок для пользователей
             let actionButtons = '';
             if (user.status === 'Активен') {
                 actionButtons = `
@@ -40,7 +34,6 @@ async function renderUsers() {
                 `;
             }
 
-            // Шаблон для каждого пользователя
             let groupsHtml = '';
             if (user.groups) {
                 user.groups.forEach(group => {
@@ -51,7 +44,6 @@ async function renderUsers() {
                                 ${group.students && group.students.length > 0 ? `
                                     <ul class="students">
                                         ${group.students.map(student => {
-                                            // Кнопки действий для студентов
                                             let StudentActionButtons = '';
                                             if (student.status === 'Активен') {
                                                 StudentActionButtons = `
@@ -83,23 +75,25 @@ async function renderUsers() {
                 });
             }
 
-            // Разметка пользователя
-            userDiv.innerHTML = `
-                <div class="info">
-                    <h1><strong>Имя:</strong> ${user.name}</h1>
-                    <p class="user-status"><strong>Статус:</strong> ${user.status}</p>
-                </div>
-                <div class="extra-info">
-                    <p><strong>ID пользователя:</strong> ${user.id}</p>
-                    <p><strong>Email:</strong> ${user.email}</p>
-                    <p><strong>Роль:</strong> ${user.role}</p>
-                    ${groupsHtml}
-                    ${actionButtons}
+            usersHTML += `
+                <div class="user">
+                    <div class="info">
+                        <h1><strong>Имя:</strong> ${user.name}</h1>
+                        <p class="user-status"><strong>Статус:</strong> ${user.status}</p>
+                    </div>
+                    <div class="extra-info">
+                        <p><strong>ID пользователя:</strong> ${user.id}</p>
+                        <p><strong>Email:</strong> ${user.email}</p>
+                        <p><strong>Роль:</strong> ${user.role}</p>
+                        ${groupsHtml}
+                        ${actionButtons}
+                    </div>
                 </div>
             `;
-
-            usersListContainer.appendChild(userDiv);
         });
+
+        // Добавляем все пользователи в DOM за один раз
+        usersListContainer.innerHTML = usersHTML;
 
     } catch (error) {
         console.error('Ошибка при загрузке пользователей:', error);
