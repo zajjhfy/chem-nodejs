@@ -6,9 +6,10 @@
     margin: 20px;
     padding: 15px;
     border-radius: 15px;
-    max-width: 50%;
+    max-width: 40%;
     background-color: bisque;
 }
+
 
 /* Стиль для уведомления */
 .notification {
@@ -24,6 +25,66 @@
     opacity: 1;
     transition: opacity 0.5s ease;
     z-index: 1000;
+}
+
+/* Базовые стили для панели редактирования */
+.edit-panel {
+    position: fixed;
+    display: inline;
+    top: 20px;
+    right: 20px;
+    width: 50%; /* Занимает 40% ширины экрана */
+    height: 95%;
+    border-radius: 20px;
+    background-color: #f4f4f4;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+    overflow-y: auto;
+    transform: translateX(100%); /* По умолчанию скрыта за экраном */
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Показ панели */
+.edit-panel.active {
+    transition: transform 0.3s ease-in-out;
+    transform: translateX(0); /* Панель становится видимой */
+}
+
+/* Заголовок панели редактирования */
+.edit-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #007bff;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Кнопка закрытия */
+.close-button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.close-button:hover {
+    color: #ccc;
+}
+
+/* Содержимое панели */
+.edit-panel-content {
+    padding: 20px;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Скрытие панели */
+.hidden {
+    display: none;
 }
 
 

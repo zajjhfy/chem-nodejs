@@ -1,4 +1,4 @@
-Drop database hype_project;
+DROP DATABASE IF EXISTS hype_project;
 CREATE DATABASE hype_project;
 USE hype_project;
 
@@ -23,9 +23,17 @@ CREATE TABLE Users (
 -- Таблица групп (Groups)
 CREATE TABLE `Groups` (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
-    teacher_id INT,
-    FOREIGN KEY (teacher_id) REFERENCES Users(id) ON DELETE SET NULL
+    name VARCHAR(255) NOT NULL
+);
+
+-- Таблица связей преподавателей и групп (TeacherGroups)
+CREATE TABLE TeacherGroups (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    teacher_id INT NOT NULL,
+    group_id INT NOT NULL,
+    FOREIGN KEY (teacher_id) REFERENCES Users(id) ON DELETE CASCADE,
+    FOREIGN KEY (group_id) REFERENCES `Groups`(id) ON DELETE CASCADE,
+    UNIQUE (teacher_id, group_id)
 );
 
 -- Таблица учеников (Students)
@@ -67,6 +75,7 @@ CREATE TABLE Progress (
     FOREIGN KEY (student_id) REFERENCES Students(id) ON DELETE CASCADE
 );
 
+-- Вставка данных в таблицу UserStatuses (статусы)
 INSERT INTO UserStatuses (name) 
 VALUES ('Ожидает подтверждения'), ('Активен');
 
@@ -78,17 +87,25 @@ VALUES
     ('student3@example.com', 'password3', 'Дмитрий Смирнов', 'student', 2),
     ('teacher1@example.com', 'password4', 'Алексей Смирнов', 'teacher', 2),
     ('teacher2@example.com', 'password5', 'Елена Викторова', 'teacher', 2),
-     ('student_@example.com', 'bruh', 'Саниск', 'student', 1),
+    ('student_@example.com', 'bruh', 'Саниск', 'student', 1),
     ('teacher_@example.com', '3447', 'Сварщик', 'teacher', 1),
-    ('admin@example.com', 'password6', 'Дедус Старший', 'admin', 2);
+    ('admin@example.com', '3447', 'Дедус Старший', 'admin', 2);
 
 -- Вставка данных в таблицу Groups (группы)
-INSERT INTO `Groups` (name, teacher_id) 
+INSERT INTO `Groups` (name) 
 VALUES 
-    ('Группа 1A', 4), 
-    ('Группа 2B', 4), 
-    ('Группа 3C', 5),
-    ('Группа 34', 7);
+    ('Группа 1A'), 
+    ('Группа 2B'), 
+    ('Группа 3C'),
+    ('Группа 34');
+
+-- Вставка данных в таблицу TeacherGroups (связь преподавателей с группами)
+INSERT INTO TeacherGroups (teacher_id, group_id)
+VALUES 
+    (4, 1),  -- Алексей Смирнов отвечает за Группа 1A
+    (4, 2),  -- Алексей Смирнов отвечает за Группа 2B
+    (5, 3),  -- Елена Викторова отвечает за Группа 3C
+    (7, 4);  -- Сварщик отвечает за Группа 34
 
 -- Вставка данных в таблицу Students (ученики)
 INSERT INTO Students (user_id, group_id) 
@@ -96,7 +113,7 @@ VALUES
     (1, 1),  -- Иван Иванов в Группа 1A
     (2, 1),  -- Мария Петрова в Группа 1A
     (3, 2),  -- Дмитрий Смирнов в Группа 2B
-    (6, 4); 
+    (6, 4);  -- Саниск в Группа 34
 
 -- Вставка данных в таблицу Lessons (уроки)
 INSERT INTO Lessons (name, group_id, teacher_id, date) 
