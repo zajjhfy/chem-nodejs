@@ -1,22 +1,154 @@
-.user_list{
+/* === Панель быстрого доступа === */
+
+/* Стили для header */
+header {
+    position: fixed; /* Фиксируем сверху */
+    top: 0;
+    left: 10%;
+    height: 20px;
+    width: 100%; /* На всю ширину экрана */
+    background-color: white; /* Прозрачный белый фон */
+    border-bottom: 2px solid black; /* Черная полоска снизу */
+    display: flex;
+    justify-content: space-between; /* Размещаем элементы по краям */
+    align-items: center; /* Вертикальное выравнивание */
+    padding: 10px 20px; /* Отступы внутри */
+}
+
+/* Список навигации в header */
+header nav {
+    display: flex; /* Горизонтальное выравнивание */
+    gap: 15px; /* Расстояние между элементами */
+}
+
+header nav a {
+    text-decoration: none; /* Убираем подчеркивание */
+    color: black; /* Цвет ссылок */
+    font-size: 16px; /* Размер текста */
+    transition: color 0.3s; /* Плавная смена цвета */
+}
+
+header nav a:hover {
+    color: #555; /* Серый цвет при наведении */
+}
+
+/* Основной стиль панели */
+.left_panel {
+    position: fixed; /* Фиксируем панель слева */
+    top: 0;
+    left: 0;
+    width: 10%; /* Ширина панели */
+    height: 100%; /* Полная высота экрана */
+    background-color: #181616; /* Цвет фона панели */
+    color: #fff;
+    display: flex;
+    flex-direction: column; /* Элементы располагаются по вертикали */
+    align-items: center; /* Выравнивание элементов */
+    padding-top: 20px; /* Отступ сверху */
+}
+
+/* Список команд */
+.left_panel_list {
+    list-style-type: none; /* Убираем маркеры списка */
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column; /* Элементы списка сверху вниз */
+    width: 100%; /* Полная ширина панели */
+}
+
+/* Элементы списка */
+.left_panel_list li {
+    margin: 10px 0; /* Отступы между элементами */
+    width: 100%;
+}
+
+/* Ссылки в панели */
+.left_panel_list a {
+    color: white;
+    text-decoration: none; /* Убираем подчеркивание */
+    font-size: 14px;
+    display: block;
+    padding: 10px;
+    text-align: center;
+    transition: background-color 0.3s; /* Анимация при наведении */
+}
+
+/* Ховер-эффект для ссылок */
+.left_panel_list a:hover {
+    background-color: #444; /* Изменение фона при наведении */
+}
+
+/* === Блок пользователей === */
+
+/* Main-container */
+
+.main{
+    margin-left: 10%;
+    padding-top: 25px;
+}
+
+/* Общий контейнер пользователей */
+.user_list {
     display: flex;
 }
 
-.user{
+/* Индивидуальный пользователь */
+.user {
     margin: 20px;
     padding: 15px;
     border-radius: 15px;
-    max-width: 40%;
-    background-color: bisque;
+    max-width: 50%;
+    background-color: transparent;
+    border-style: solid;
+    font-size: 16px;
 }
 
+/* === Кнопки === */
 
-/* Стиль для уведомления */
+/* Базовый стиль кнопок */
+.button {
+    background-color: transparent;
+    border-style: solid;
+    border-radius: 8px;
+    padding: 5px;
+    margin: 5px;
+    font-weight: bold;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    transition-duration: 0.4s;
+}
+
+/* Ховер-эффект для кнопок */
+.button:hover {
+    background-color: black;
+    color: white;
+}
+
+/* Кнопка сохранения */
+.save_button {
+    background-color: transparent;
+    border-style: solid;
+    border-radius: 8px;
+    width: 74%;
+    padding: 10px;
+    font-weight: bold;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    transition-duration: 0.4s;
+}
+
+/* Ховер-эффект для кнопки сохранения */
+.save_button:hover {
+    background-color: black;
+    color: white;
+}
+
+/* === Уведомления === */
+
 .notification {
     position: fixed;
     bottom: 20px;
     right: 20px;
-    background-color: #4CAF50;
+    background-color: #000;
     color: white;
     padding: 10px 20px;
     border-radius: 5px;
@@ -27,73 +159,251 @@
     z-index: 1000;
 }
 
-/* Базовые стили для панели редактирования */
+/* === Панель редактирования === */
+
+/* Основной стиль панели */
 .edit-panel {
     position: fixed;
-    display: inline;
+    margin-top: 33px;
     top: 20px;
     right: 20px;
-    width: 50%; /* Занимает 40% ширины экрана */
-    height: 95%;
+    width: 39.5%;
+    height: 65%;
     border-radius: 20px;
-    background-color: #f4f4f4;
-    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+    background-color: transparent;
+    border-style: solid;
     z-index: 999;
     overflow-y: auto;
-    transform: translateX(100%); /* По умолчанию скрыта за экраном */
-    transition: transform 0.3s ease-in-out;
+    transform: translateX(110%); /* По умолчанию скрыта */
+    transition: transform 0.6s ease-in-out;
 }
 
 /* Показ панели */
 .edit-panel.active {
-    transition: transform 0.3s ease-in-out;
-    transform: translateX(0); /* Панель становится видимой */
-}
-
-/* Заголовок панели редактирования */
-.edit-panel-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px;
-    background-color: #007bff;
-    color: #fff;
-    font-size: 18px;
-    font-weight: bold;
+    transform: translateX(0); /* Делаем панель видимой */
 }
 
 /* Кнопка закрытия */
 .close-button {
     background: none;
     border: none;
-    color: #fff;
+    color: #000;
     font-size: 24px;
     cursor: pointer;
 }
 
 .close-button:hover {
-    color: #ccc;
+    color: #ccc; /* Изменение цвета при наведении */
 }
 
 /* Содержимое панели */
 .edit-panel-content {
-    padding: 20px;
+    padding: 10px;
     font-size: 16px;
     color: #333;
 }
 
-/* Скрытие панели */
-.hidden {
-    display: none;
+/* === Стили для Select === */
+
+/* Обычный select */
+.select {
+    margin-left: 20%;
+    width: 74%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 2px solid black;
+    border-radius: 10px;
+    background-color: transparent;
+    color: black;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    appearance: none;
+    cursor: pointer;
 }
 
+.select:hover {
+    border-color: #555;
+}
 
+.select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Опции select */
+.select option {
+    background-color: #fff;
+    color: black;
+    padding: 10px;
+}
+
+/* Multiple select */
+.select_multi {
+    width: 74%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 2px solid black;
+    border-radius: 10px;
+    background-color: transparent;
+    color: black;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    overflow-y: auto; /* Скроллинг при большом количестве опций */
+}
+
+.select_multi:hover {
+    border-color: #555;
+}
+
+.select_multi:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+.select_multi option {
+    border-radius: 7px;
+    border-bottom: solid black;
+    background-color: #fff;
+    color: black;
+    padding: 5px 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.select_multi option:hover {
+    background-color: #000;
+    color: white;
+}
+
+.select_multi option:checked {
+    background-color: #151616;
+    color: white;
+}
+
+/* === Инпуты === */
+
+.input {
+    width: 70%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 2px solid black;
+    border-radius: 10px;
+    background-color: transparent;
+    color: black;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input:hover {
+    border-color: #555;
+}
+
+.input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+.input::placeholder {
+    color: #aaa;
+    font-style: italic;
+    transition: color 0.3s;
+}
+
+.input:focus::placeholder {
+    color: #007bff;
+}
+
+/* === Медиазапросы для адаптации === */
 @media (max-width: 678px) {
-    .user{
-        margin: 10px;
+
+    .main{
+        margin-top: 25%;
+        margin-left: 0;
+    }
+
+    /* Стили для пользователя */
+    .user {
         padding: 10px;
         border-radius: 15px;
-        max-width: 95%;
-        background-color: bisque;
+        max-width: 95%; /* Увеличиваем ширину для мобильных */
+    }
+
+    /* Стили панели редактирования */
+    .edit-panel {
+        margin-top: 25%;
+        width: 95%; /* Уменьшаем ширину для мобильных */
+        height: 70%; /* Высота панели на мобильных устройствах */
+        background-color: white;
+        transform: translateX(110%); /* По умолчанию скрыта */
+    }
+
+    .edit-panel.active {
+        transform: translateX(9px); /* Показываем панель */
+    }
+
+    /* === Стили для фиксированной панели сверху === */
+    .left_panel {
+        position: fixed; /* Панель фиксирована */
+        top: 0; /* Располагаем панель в верхней части экрана */
+        left: 0;
+        width: 100%; /* Панель занимает всю ширину экрана */
+        height: auto; /* Высота подстраивается под содержимое */
+        background-color: #181616; /* Цвет фона панели */
+        color: #fff; /* Цвет текста */
+        display: flex;
+        flex-direction: row; /* Элементы располагаются по горизонтали */
+        justify-content: space-around; /* Равномерное распределение элементов */
+        padding: 10px 0; /* Отступ сверху и снизу */
+        z-index: 1000; /* Обеспечиваем поверх других элементов */
+    }
+
+    /* Список команд */
+    .left_panel_list {
+        list-style-type: none; /* Убираем маркеры списка */
+        padding: 0;
+        margin: 0;
+        display: flex; /* Горизонтальное выравнивание */
+        flex-direction: row; /* Элементы списка располагаются в одну строку */
+        width: auto; /* Автоматическая ширина */
+        align-items: center; /* Выравнивание элементов по центру */
+    }
+
+    /* Элементы списка */
+    .left_panel_list li {
+        margin: 0 10px; /* Отступы между элементами */
+    }
+
+    /* Ссылки в панели */
+    .left_panel_list a {
+        color: white; /* Цвет текста */
+        text-decoration: none; /* Убираем подчеркивание */
+        font-size: 14px; /* Размер шрифта */
+        display: block;
+        padding: 10px;
+        text-align: center;
+        transition: background-color 0.3s; /* Анимация фона при наведении */
+    }
+
+    .left_panel_list a:hover {
+        background-color: #444; /* Изменение цвета при наведении */
+    }
+
+    .save_button{
+        width: 77.5%;
+        margin-top: 10px;
+    }
+
+    .select{
+        width: 77.5%;
+    }
+
+    .select_multi{
+        width: 77.5%;
     }
 }
+

@@ -39,7 +39,7 @@ async function renderUsers() {
                 user.groups.forEach(group => {
                     if (user.role === 'teacher') {
                         groupsHtml += `
-                            <div class="group">
+                            <div style="border-left: solid #000000; padding-left: 7px;" class="group">
                                 <p><strong>Группа:</strong> ${group.name}</p>
                                 ${group.students && group.students.length > 0 ? `
                                     <ul class="students">
@@ -58,7 +58,7 @@ async function renderUsers() {
                                             }
 
                                             return `
-                                                <li>
+                                                <li style="border-left: solid #000000; padding-left: 7px; list-style-type: none;">
                                                     <p><strong>Имя студента:</strong> ${student.name}</p>
                                                     <p><strong>Email:</strong> ${student.email}</p>
                                                     <p><strong>ID:</strong> ${student.id}</p>
@@ -78,7 +78,7 @@ async function renderUsers() {
             usersHTML += `
                 <div class="user">
                     <div class="info">
-                        <h1><strong>Имя:</strong> ${user.name}</h1>
+                        <h1 style="border-bottom: solid #000000;"><strong>${user.name}</strong></h1>
                         <p class="user-status"><strong>Статус:</strong> ${user.status}</p>
                     </div>
                     <div class="extra-info">
@@ -129,44 +129,44 @@ async function editEntity(entityId, entityType) {
         // Формируем форму в зависимости от типа объекта
         if (entityType === 'student') {
             editPanelContent.innerHTML = `
-                <h3>Редактирование студента: ${user.name}</h3>
-                <form style="display: grid;" id="edit-entity-form">
+                <h2 style="background-color: transparent; border-bottom: solid #000000;">Редактирование студента: ${user.name}</h2>
+                <form style="display:flex; flex-direction: column; text-align: left; margin-left: 15%;" id="edit-entity-form">
                     <label for="entity-name">Имя</label>
-                    <input type="text" id="entity-name" name="name" value="${user.name}" required>
+                    <input class="input" type="text" id="entity-name" name="name" value="${user.name}" required>
 
                     <label for="entity-email">Email</label>
-                    <input type="email" id="entity-email" name="email" value="${user.email}" required>
+                    <input class="input" type="email" id="entity-email" name="email" value="${user.email}" required>
 
                     <label for="entity-group">Группа</label>
-                    <select id="entity-group" name="groupId" required>
+                    <select class="select" id="entity-group" name="groupId" required>
                         ${generateGroupOptions(groups, [user.group_id])}
                     </select>
 
                     <label for="entity-password">Пароль</label>
-                    <input type="password" id="entity-password" name="password" placeholder="Введите новый пароль">
+                    <input class="input" type="password" id="entity-password" name="password" placeholder="Введите новый пароль">
 
-                    <button type="submit" class="button save-button">Сохранить изменения</button>
+                    <button type="submit" class="save_button save-button">Сохранить изменения</button>
                 </form>
             `;
         } else if (entityType === 'user') {
             editPanelContent.innerHTML = `
-                <h3>Редактирование преподавателя: ${user.name}</h3>
-                <form style="display: grid;" id="edit-entity-form">
+                <h2 style="background-color: transparent; border-bottom: solid #000000;">Редактирование преподавателя: ${user.name}</h2>
+                <form style="display:flex; flex-direction: column; text-align: left; margin-left: 15%;" id="edit-entity-form">
                     <label for="entity-name">Имя</label>
-                    <input type="text" id="entity-name" name="name" value="${user.name}" required>
+                    <input class="input" type="text" id="entity-name" name="name" value="${user.name}" required>
 
                     <label for="entity-email">Email</label>
-                    <input type="email" id="entity-email" name="email" value="${user.email}" required>
+                    <input class="input" type="email" id="entity-email" name="email" value="${user.email}" required>
 
                     <label for="entity-groups">Группы:</label>
-                    <select id="entity-groups" name="groupIds" multiple>
+                    <select class="select_multi" id="entity-groups" name="groupIds" multiple>
                         ${generateGroupOptions(groups, user.groupIds)}
                     </select>
 
                     <label for="entity-password">Пароль</label>
-                    <input type="password" id="entity-password" name="password" placeholder="Введите новый пароль">
+                    <input class="input" type="password" id="entity-password" name="password" placeholder="Введите новый пароль">
 
-                    <button type="submit" class="button save-button">Сохранить</button>
+                    <button type="submit" class="save_button save-button">Сохранить</button>
                 </form>
             `;
         }
@@ -230,10 +230,9 @@ async function editEntity(entityId, entityType) {
         } else {
             console.error('Форма редактирования не найдена');
         }
-
+        
         // Показываем панель редактирования
         editPanel.classList.add('active');
-        editPanel.classList.remove('hidden');
 
     } catch (error) {
         console.error('Ошибка при загрузке данных для редактирования:', error);

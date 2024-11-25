@@ -8,12 +8,30 @@
     <link rel="stylesheet" href="styles/admin_menu.css">
 </head>
 <body>
-    <div id="main-container">
+    <!-- Прозрачный header -->
+    <header>
+        <nav>
+            <a href="#link1">Главная</a>
+        </nav>
+    </header>
+
+    <!-- Левое меню -->
+    <div class="left_panel">
+        <h2>HYPE_LOGO</h2>
+        <ul class="left_panel_list">
+          <li><a href="#link1">Команда 1</a></li>
+          <li><a href="#link2">Команда 2</a></li>
+        </ul>
+    </div>      
+
+    <!-- Основное содержимое -->
+    <div class="main" id="main-container">
         <div class="users_list" id="users-list"></div>
     </div>
-    <div id="edit-panel" class="edit-panel hidden">
+
+    <!-- Панель редактирования -->
+    <div id="edit-panel" class="edit-panel">
         <div class="edit-panel-header">
-            <h2>Редактирование</h2>
             <button id="close-edit-panel" class="close-button">&times;</button>
         </div>
         <div class="edit-panel-content">
