@@ -1,5 +1,35 @@
 /* === Панель быстрого доступа === */
 
+.extra-info {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding-left: 10px;
+}
+
+.toggle-btn {
+    position: absolute;
+    bottom: 10px;  /* Немного отступаем от нижней части */
+    margin-top: 10px;  /* Немного отступаем от нижней части */
+    left: 50%;     /* Центрируем кнопку по горизонтали */
+    transform: translateX(-50%);  /* Подправляем, чтобы центр был точно по середине */
+    padding: 8px 16px;  /* Отступы вокруг текста */
+    background-color: white;
+    color: black;
+    border: solid;
+    cursor: pointer;
+    border-radius: 15px;  /* Закругленные углы для кнопки */
+    font-size: 13px;  /* Размер шрифта */
+}
+
+.toggle-btn:hover {
+    background-color: black;
+    color: white;
+    transition: background-color 0.5s linear 0s;
+    transition: max-height 0.3s ease;
+}
+
+
 /* Стили для header */
 header {
     position: fixed; /* Фиксируем сверху */
@@ -168,6 +198,7 @@ header nav a:hover {
     background-color: transparent;
     border-style: solid;
     font-size: 16px;
+    position: relative;
 }
 
 .group {
@@ -178,6 +209,7 @@ header nav a:hover {
     background-color: transparent;
     border-style: solid;
     font-size: 16px;
+    position: relative;
 }
 
 /* === Кнопки === */
@@ -399,12 +431,19 @@ header nav a:hover {
 @media (max-width: 678px) {
 
     .main{
-        margin-top: 25%;
+        margin-top: 15%;
         margin-left: 0;
     }
 
-    /* Стили для пользователя */
+    /* Стили для пользователей */
     .user {
+        padding: 10px;
+        border-radius: 15px;
+        max-width: 95%; /* Увеличиваем ширину для мобильных */
+    }
+
+    /* Стили для групп */
+    .group {
         padding: 10px;
         border-radius: 15px;
         max-width: 95%; /* Увеличиваем ширину для мобильных */
