@@ -67,101 +67,87 @@ async function authenticateUser(login, password) {
 }
 
 
-// Получение списка пользователей с группами и студентами
-const getUsers = async () => {
+// Получение списка пользователей
+const getDataUsers = async () => {
     const connection = await connectToDatabase();
     try {
-        const [users] = await connection.execute(`
-            SELECT u.id, u.email, u.name, us.name AS status, u.role
-            FROM Users u
-            LEFT JOIN UserStatuses us ON u.status_id = us.id
-        `);
-
-        // Для каждого учителя получаем группы и студентов
-        for (let user of users) {
-            if (user.role === 'teacher') {
-                // Получаем группы преподавателя из TeacherGroups
-                const [groups] = await connection.execute(`
-                    SELECT g.id, g.name
-                    FROM \`Groups\` g
-                    JOIN TeacherGroups tg ON g.id = tg.group_id
-                    WHERE tg.teacher_id = ?`, 
-                    [user.id]
-                );
-
-                // Для каждой группы получаем студентов
-                for (let group of groups) {
-                    const [students] = await connection.execute(`
-                        SELECT u.id, u.name, u.email, us.name AS status
-                        FROM Users u
-                        JOIN Students s ON u.id = s.user_id
-                        LEFT JOIN UserStatuses us ON u.status_id = us.id
-                        WHERE s.group_id = ?`, 
-                        [group.id]
-                    );
-
-                    group.students = students; // Добавляем студентов в группу
-                }
-
-                user.groups = groups; // Добавляем группы к информации о учителе
-            }
-        }
+        const [users] = await connection.execute(
+            `SELECT 
+                u.id,
+                u.email,
+                u.name,
+                us.name AS status,
+                u.role,
+                u.created_at,
+            JSON_ARRAYAGG(g.name) AS \`groups\`
+            FROM 
+                Users u
+            LEFT JOIN 
+                UserStatuses us ON u.status_id = us.id
+            LEFT JOIN 
+                Students s ON u.id = s.user_id
+            LEFT JOIN 
+                TeacherGroups tg ON u.id = tg.teacher_id
+            LEFT JOIN 
+                \`Groups\` g ON g.id = s.group_id OR g.id = tg.group_id
+            GROUP BY 
+                u.id
+            LIMIT 0, 1000;`
+        );
 
         return users;
+        
+    } catch (error) {
+        console.error('Ошибка при запросе данных:', error);
+        throw error;
     } finally {
         await connection.end();
     }
 };
 
 
-//Получаем группу преподавателя
-const getTeacherGroups = async (teacherId) => {
+// Получение списка групп
+const getDataGroups = async () => {
     const connection = await connectToDatabase();
     try {
-        // Получаем группы преподавателя
-        const [groups] = await connection.execute(`
-            SELECT g.id, g.name 
-            FROM \`Groups\` g
-            JOIN TeacherGroups tg ON g.id = tg.group_id
-            WHERE tg.teacher_id = ?`, 
-            [teacherId]
-        );
-
-        // Получаем студентов и их прогресс для каждой группы
-        for (let group of groups) {
-            const [students] = await connection.execute(`
-                SELECT 
-                    u.id, u.name, u.email, us.name AS status
-                FROM Users u
-                JOIN Students s ON u.id = s.user_id
-                LEFT JOIN UserStatuses us ON u.status_id = us.id
-                WHERE s.group_id = ?`, 
-                [group.id]
-            );
-
-            // Получаем прогресс студентов
-            for (let student of students) {
-                const [progress] = await connection.execute(`
-                    SELECT 
-                        p.id AS progress_id,
-                        a.description AS assignment,
-                        l.name AS lesson,
-                        p.status,
-                        p.grade
-                    FROM Progress p
-                    JOIN Assignments a ON p.assignment_id = a.id
-                    JOIN Lessons l ON a.lesson_id = l.id
-                    WHERE p.student_id = ?`, 
-                    [student.id]
-                );
-
-                student.progress = progress;
-            }
-
-            group.students = students;
-        }
-
+        const [groups] = await connection.execute(
+            `SELECT 
+                g.id AS group_id,
+                g.name AS group_name,
+                JSON_OBJECT(
+                    'id', MAX(t.id),
+                    'name', MAX(t.name),
+                    'email', MAX(t.email),
+                    'status', MAX(us.name)
+                ) AS teacher,
+                JSON_ARRAYAGG(
+                    JSON_OBJECT(
+                        'id', s_u.id,
+                        'name', s_u.name,
+                        'email', s_u.email,
+                        'status', sus.name
+                    )
+                ) AS students
+            FROM 
+                \`Groups\` g
+            LEFT JOIN 
+                TeacherGroups tg ON g.id = tg.group_id
+            LEFT JOIN 
+                Users t ON tg.teacher_id = t.id
+            LEFT JOIN 
+                UserStatuses us ON t.status_id = us.id
+            LEFT JOIN 
+                Students s ON g.id = s.group_id
+            LEFT JOIN 
+                Users s_u ON s.user_id = s_u.id
+            LEFT JOIN 
+                UserStatuses sus ON s_u.status_id = sus.id
+            GROUP BY 
+                g.id, g.name;`);
         return groups;
+    } catch (error) {
+        console.error('Ошибка при запросе данных:', error);
+        throw error;
     } finally {
         await connection.end();
     }
@@ -191,67 +177,6 @@ const deleteUserFromDB = async (userId) => {
 };
 
 
-// Получаем данные пользователя для дальнейшего редактирования и список всех доступных групп
-async function getUserDataWithGroups(userId) {
-    try {
-        const connection = await connectToDatabase();
-
-        // Запрос для получения данных пользователя с ролями и группами
-        const userQuery = `
-            SELECT u.id, u.name, u.email, u.role
-            FROM Users u
-            WHERE u.id = ?;
-        `;
-
-        const [userResult] = await connection.execute(userQuery, [userId]);
-
-        if (userResult.length === 0) {
-            throw new Error('Пользователь не найден');
-        }
-
-        const user = userResult[0];
-
-        let userGroups = [];
-        if (user.role === 'teacher') {
-            // Если пользователь — преподаватель, получаем его группы через TeacherGroups
-            const teacherGroupsQuery = `
-                SELECT g.id AS group_id, g.name AS group_name
-                FROM \`Groups\` g
-                JOIN TeacherGroups tg ON g.id = tg.group_id
-                WHERE tg.teacher_id = ?;
-            `;
-            const [teacherGroups] = await connection.execute(teacherGroupsQuery, [user.id]);
-            userGroups = teacherGroups;
-        } else if (user.role === 'student') {
-            // Если пользователь — студент, получаем его группу через Students
-            const studentGroupQuery = `
-                SELECT g.id AS group_id, g.name AS group_name
-                FROM \`Groups\` g
-                JOIN Students s ON g.id = s.group_id
-                WHERE s.user_id = ?;
-            `;
-            const [studentGroup] = await connection.execute(studentGroupQuery, [user.id]);
-            userGroups = studentGroup;
-        }
-
-        // Запрос для получения всех доступных групп (нужно для выбора на UI)
-        const groupsQuery = `
-            SELECT id, name FROM \`Groups\`;
-        `;
-        const [allGroups] = await connection.execute(groupsQuery);
-
-        return {
-            user,          // Данные пользователя
-            userGroups,    // Группы, к которым принадлежит пользователь
-            groups: allGroups // Список всех групп
-        };
-    } catch (error) {
-        console.error('Ошибка получения данных пользователя с группами:', error);
-        throw error;
-    }
-}
-
-
 // Обновляем информацию о пользователе
 const updateUser = async (id, { name, email, groupId, password }) => {
     const connection = await connectToDatabase();
@@ -276,45 +201,12 @@ const updateUser = async (id, { name, email, groupId, password }) => {
 };
 
 
-async function updateStudentGroup(studentId, groupId) {
-    console.log(`Обновление группы для студента ${studentId} на группу ${groupId}`);
-    const query = `UPDATE Students SET group_id = ? WHERE user_id = ?`;
-    const connection = await connectToDatabase();
-    await connection.execute(query, [groupId, studentId]);
-}
-
-
-
-async function addTeacherToGroup(teacherId, groupId) {
-    const query = `
-        INSERT INTO TeacherGroups (teacher_id, group_id)
-        VALUES (?, ?);
-    `;
-    const connection = await connectToDatabase();
-    await connection.execute(query, [teacherId, groupId]);
-}
-
-
-async function deleteTeacherGroups(teacherId) {
-    const query = `
-        DELETE FROM TeacherGroups
-        WHERE teacher_id = ?;
-    `;
-    const connection = await connectToDatabase();
-    await connection.execute(query, [teacherId]);
-}
-
-
 module.exports = { 
     connectToDatabase, 
     authenticateUser, 
-    getUsers, 
-    getTeacherGroups,
+    getDataUsers,
+    getDataGroups, 
     activateUser,
     deleteUserFromDB,
-    getUserDataWithGroups,
-    updateUser,
-    deleteTeacherGroups,
-    addTeacherToGroup,
-    updateStudentGroup
+    updateUser
 };

@@ -5,22 +5,29 @@ header {
     position: fixed; /* Фиксируем сверху */
     top: 0;
     left: 10%;
-    height: 20px;
-    width: 100%; /* На всю ширину экрана */
-    background-color: white; /* Прозрачный белый фон */
+    height: auto;
+    width: 90%; /* Учитываем левую панель */
+    background-color: white; /* Белый фон */
     border-bottom: 2px solid black; /* Черная полоска снизу */
-    display: flex;
-    justify-content: space-between; /* Размещаем элементы по краям */
-    align-items: center; /* Вертикальное выравнивание */
-    padding: 10px 20px; /* Отступы внутри */
+    z-index: 1000; /* Поверх остальных элементов */
+    padding: 10px 20px; /* Отступы */
 }
 
-/* Список навигации в header */
+/* Flex-контейнер для nav */
 header nav {
-    display: flex; /* Горизонтальное выравнивание */
-    gap: 15px; /* Расстояние между элементами */
+    display: flex; /* Flex для размещения по строке */
+    justify-content: space-between; /* Элементы по краям */
+    align-items: center; /* Выравнивание по вертикали */
+    width: 98%; /* На всю ширину header */
 }
 
+/* Левый блок с кнопками */
+header nav div {
+    display: flex; /* Горизонтальная линия кнопок */
+    gap: 10px; /* Расстояние между кнопками */
+}
+
+/* Ссылка справа */
 header nav a {
     text-decoration: none; /* Убираем подчеркивание */
     color: black; /* Цвет ссылок */
@@ -30,6 +37,44 @@ header nav a {
 
 header nav a:hover {
     color: #555; /* Серый цвет при наведении */
+}
+
+
+.switcher {
+	position: relative;
+	display: flex;
+    align-items: center;
+	margin: 1px 10px;
+	height: 20px;
+	width: 58px;
+	z-index: 1;
+}
+
+.switcher input {
+	visibility: hidden;
+	position: absolute;
+    margin: 10px;
+}
+
+.switcher-slider {
+	height: 100%;
+	width: 100%;
+	border-radius: 10px;
+	box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1) inset, 0 0 4px rgba(0, 0, 0, 0.5) inset, 0 2px 2px 1px rgba(0, 0, 0, 0.3) inset;
+	transition: background-color 0.2s linear 0s;
+}
+
+.switcher-slider:after {
+	transition: left 0.2s linear 0s, right 0.2s linear 0s;
+	background: linear-gradient(#D0D0D0, #FDFDFD) repeat scroll 0 0 rgba(0, 0, 0, 0);
+	content: "";
+	position: absolute;
+	top: 1px;
+	border-radius: 50%;
+	height: calc(100% - 2px);
+	width: calc(100%/3 - 1px);
+	box-shadow: 0 0 1px 1px #f4f4f4 inset, 0 0 3px 1px rgba(0, 0, 0, 0.6);
+	left: 33%;
 }
 
 /* Основной стиль панели */
@@ -74,9 +119,30 @@ header nav a:hover {
     transition: background-color 0.3s; /* Анимация при наведении */
 }
 
+.left_panel_list button{
+    color: white;
+    background-color: transparent;
+    border: none;
+    font-size: 14px;
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    cursor: pointer;
+    transition: background-color 0.3s; /* Анимация при наведении */
+}
+
+.left_panel_list button:hover{
+    background-color: #444; 
+}
+
 /* Ховер-эффект для ссылок */
 .left_panel_list a:hover {
-    background-color: #444; /* Изменение фона при наведении */
+    background-color: #444; 
+}
+
+.addGroupDialog{
+    display: grid;
 }
 
 /* === Блок пользователей === */
@@ -104,6 +170,16 @@ header nav a:hover {
     font-size: 16px;
 }
 
+.group {
+    margin: 20px;
+    padding: 15px;
+    border-radius: 15px;
+    max-width: 50%;
+    background-color: transparent;
+    border-style: solid;
+    font-size: 16px;
+}
+
 /* === Кнопки === */
 
 /* Базовый стиль кнопок */
@@ -113,6 +189,7 @@ header nav a:hover {
     border-radius: 8px;
     padding: 5px;
     margin: 5px;
+    cursor: pointer;
     font-weight: bold;
     font-family: Georgia, 'Times New Roman', Times, serif;
     transition-duration: 0.4s;

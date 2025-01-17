@@ -1,42 +1,81 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <script src="admin_menu_script.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Меню Администратора</title>
     <link rel="stylesheet" href="styles/admin_menu.css">
 </head>
 <body>
-    <!-- Прозрачный header -->
+
     <header>
         <nav>
-            <a href="#link1">Главная</a>
+            <div>
+                <button 
+                    type="button"
+                    onclick="document.getElementById('addGroup').showModal()"
+                >
+                    Добавить новую группу
+                </button> 
+
+                <select name="SortUsers" id="SortUsers">\
+                    <option value="1">Показывать всех пользователей</option>
+                    <option value="2">Показывать пользователей без группы</option>
+                    <option value="3">Показывать только пользователей в группе</option>
+                </select>
+            </div>
+            <a href="">Выйти из аккаунта</a>
         </nav>
     </header>
 
-    <!-- Левое меню -->
+    <dialog style="border-radius: 20px;" id="addGroup">
+        <form class="addGroupDialog" method="dialog">
+            <h2 style="background-color: transparent; border-bottom: solid #000000;">Меняем группу преподу</h2>
+
+            <!-- Поле ввода названия группы -->
+            <label for="GroupName">Имя препода:</label>
+            <input 
+                class="input"
+                type="text" 
+                id="GroupName" 
+                name="GroupName" 
+                placeholder="Введите название группы" 
+                required
+            >
+        
+            <!-- Селектор для выбора учителя -->
+            <label for="TeacherSelect">Группа:</label>
+            <select class="select" id="TeacherSelect" name="TeacherSelect">
+                <option value="" disabled selected>Выберите Группу</option>
+                <option value="1">Группа ВАНЯ ШОБ ТЫ СДОХ</option>
+                <option value="2">Пенис</option>
+                <option value="none">Не добавлять учителя</option>
+            </select>
+
+            <!-- Кнопки управления -->
+            <div style="margin-top: 15px; display: flex; justify-content: space-between;">
+                <button class="button" type="submit">Добавить</button>
+                <button class="button" type="button" onclick="document.getElementById('addGroup').close()">Отмена</button>
+            </div>
+        </form>
+    </dialog>
+
+   <!-- Левое меню -->
     <div class="left_panel">
         <h2>HYPE_LOGO</h2>
         <ul class="left_panel_list">
-          <li><a href="#link1">Команда 1</a></li>
-          <li><a href="#link2">Команда 2</a></li>
+            <li><button id="Users" class="">Пользователи</button></li>
+            <li><button id="Groups" class="">Группы</button></li>
         </ul>
     </div>      
 
+
+
     <!-- Основное содержимое -->
     <div class="main" id="main-container">
-        <div class="users_list" id="users-list"></div>
+        <div id="data-container"></div>
     </div>
 
-    <!-- Панель редактирования -->
-    <div id="edit-panel" class="edit-panel">
-        <div class="edit-panel-header">
-            <button id="close-edit-panel" class="close-button">&times;</button>
-        </div>
-        <div class="edit-panel-content">
-            <!-- Здесь будет содержимое окна редактирования -->
-        </div>
-    </div>
+    <script src="admin_menu_script.js"></script>
 </body>
 </html>
