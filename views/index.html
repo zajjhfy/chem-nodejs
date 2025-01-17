@@ -7,23 +7,15 @@
     <link rel="stylesheet" href="styles/index.css">
 </head>
 <body>
-    <div class="container">
+    <div class="login-screen">
         <header class="header">
             <div class="logo">
                 <h1 style="margin: auto;">HYPE_LOGO</h1>
             </div>
         </header>
-    
+        
         <main class="main">
             <div class="container_login">
-                <div class="nav">
-                    <ul class="links">
-                        <li class="signin-active"><a id="signin-active" class="btn">Sign in</a></li>
-                        <li class="signup-inactive"><a id="signup-inactive" class="btn">Sign up</a></li>
-                    </ul>
-                </div>
-        
-                <div>
                     <!-- Вход -->
                     <form id="login-form" class="form-signin">
                         <label for="label_login" class="col-form-label">Ваш логин</label>
@@ -34,20 +26,6 @@
                             <button type="submit" class="button" id="button_entering">Войти</button>
                         </div>
                     </form>
-        
-                    <!-- Регистрация -->
-                    <form id="signup-form" class="form-signup" style="display: none;">
-                        <label for="fullname">Полное имя</label>
-                        <input class="form-styling" type="text" name="fullname" placeholder="ФИО"/>
-                        <label for="email">Email</label>
-                        <input class="form-styling" type="email" name="email" placeholder="email@gmail.com"/>
-                        <label for="password">Пароль</label>
-                        <input class="form-styling" type="password" name="password" placeholder="Введите ваш пароль..."/>
-                        <label for="confirmpassword">Подтверждение пароля</label>
-                        <input class="form-styling" type="password" name="confirmpassword" placeholder="Повторите введённый пароль..."/>
-                        <button type="button" class="button btn-signup">Зарегистрироваться</button>
-                    </form>
-                </div>
             </div>
         </main>
     </div>    
