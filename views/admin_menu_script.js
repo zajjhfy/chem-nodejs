@@ -1,14 +1,15 @@
-// Функция для загрузки данных с сервера
 async function fetchData(chosenCategory) {
     try {
-        const response = await fetch('/data'); // Ожидаем ответа
+        const endpoint = chosenCategory === 'Users' ? '/users' : '/groups';
+        const response = await fetch(endpoint); // Ожидаем ответа
         const data = await response.json();   // Парсим ответ как JSON
-        if(chosenCategory === 'Users'){
-            const data_users = JSON.parse(data.users);
-            renderUsers(data_users); // Вызываем функцию вывода пользователей
-        } else if(chosenCategory === 'Groups'){
-            const data_groups = JSON.parse(data.groups);
-            renderGroups(data_groups); // Вызываем функцию вывода групп
+
+        if (chosenCategory === 'Users') {
+            const users = data.users; // Парсим JSON в массив объектов
+            renderUsers(users); // Вызываем функцию вывода пользователей
+        } else if (chosenCategory === 'Groups') {
+            const groups = data.groups; // Парсим JSON в массив объектов
+            renderGroups(groups); // Вызываем функцию вывода групп
         }
     } catch (error) {
         console.error('Ошибка при загрузке данных:', error);
@@ -31,12 +32,15 @@ function renderUsers(data) {
         usersHTML += `
             <div class="user">
                 <div class="info">
-                    <h1 style="border-bottom: solid #000000;"><strong>${user.name}</strong></h1>
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: solid #000000;">
+                        <label style="font-size: 28px;"><strong>${user.name}</strong></label>
+                        <button data-user-id="${user.id}" class="delete-btn"></button>
+                    </div>
+                    <p style="font-size:20px;"><strong>${role}</strong></p>
                     <button class="toggle-btn">Развернуть</button>
-                    <p style="size:14px;"><strong>${role}</strong></p>
                 </div>
                 <div class="extra-info">
-                <li style="border-left: solid #000000; padding-left: 7px; list-style-type: none;">
+                <li style="font-size:18px; border-left: solid #000000; padding-left: 7px; list-style-type: none;">
                     <p><strong>ID пользователя:</strong> ${user.id}</p>
                     <p><strong>Статус:</strong> ${user.status}</p>
                     <p><strong>Email:</strong> ${user.email}</p>
@@ -64,9 +68,37 @@ function renderUsers(data) {
             }
         });
     });
+
+    const deleteBtns = document.querySelectorAll('.delete-btn');
+    deleteBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+            const userId = this.getAttribute('data-user-id');
+            if (confirm('Вы уверены, что хотите удалить эту группу?')) {
+                deleteUser(userId);
+            }
+        });
+    });
 }
 
+async function deleteUser(userId) {
+    try {
+        const response = await fetch(`/deleteUser/${userId}`, {
+            method: 'DELETE',
+        });
 
+        const result = await response.json();
+
+        if (response.ok) {
+            alert('Пользователь успешно удалён: ' + result.message);
+            fetchData('Users');
+        } else {
+            alert('Ошибка удаления пользователя: ' + (result.error || 'Неизвестная ошибка'));
+        }
+    } catch (error) {
+        console.error('Ошибка:', error);
+        alert('Произошла ошибка при отправке запроса на сервер.');
+    }
+}
 
 // Функция для рендера групп
 function renderGroups(data) {
@@ -77,24 +109,32 @@ function renderGroups(data) {
     data.forEach(group => {
         let studentsHTML = group.students.map(student => `
             <div class="student">
-                <li style="border-left: solid #000000; padding-left: 7px; list-style-type: none;">
+                <li style="font-size:18px; border-left: solid #000000; padding-left: 7px; list-style-type: none;">
                     <p><strong>ID Студента:</strong> ${student.id}</p>
                     <p><strong>Имя:</strong> ${student.name}</p>
                     <p><strong>Email:</strong> ${student.email}</p>
                 </li>
             </div>
         `).join('');
-
+        
+        
         groupsHTML += `
             <div class="group">
                 <div class="info">
-                    <h1 style="border-bottom: solid #000000; margin-bottom: 5px;"><strong>${group.group_name}</strong></h1>
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: solid #000000;">
+                        <label style="font-size: 28px;"><strong>${group.group_name}</strong></label>
+                        <button data-group-id="${group.id}" class="delete-btn"></button>
+                    </div>
+                    <p><strong>ID:</strong> ${group.id}</p>
                     <button class="toggle-btn">Развернуть</button>
                 </div>
                 <div class="extra-info">
                     <div class="teacher">
-                        <h2 style="border-bottom: solid #000000;"><strong>Преподаватель</strong></h2>
-                        <li style="border-left: solid #000000; padding-left: 7px; list-style-type: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: solid #000000; margin-top: 5px;">
+                            <label style="font-size: 22px;"><strong>Преподаватель</strong></label>
+                            <button>Изменить</button>
+                        </div>
+                        <li style="font-size:18px; border-left: solid #000000; padding-left: 7px; list-style-type: none;">
                             <p><strong>ID Преподователя:</strong> ${group.teacher.id}</p>
                             <p><strong>Имя:</strong> ${group.teacher.name}</p>
                             <p><strong>Email:</strong> ${group.teacher.email}</p>
@@ -126,16 +166,83 @@ function renderGroups(data) {
             }
         });
     });
+
+    const deleteBtns = document.querySelectorAll('.delete-btn');
+    deleteBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+            const groupId = this.getAttribute('data-group-id');
+            if (confirm('Вы уверены, что хотите удалить эту группу?')) {
+                deleteGroup(groupId);
+            }
+        });
+    });
 }
 
+async function addGroup(group_name) {
+    try {
+        const response = await fetch('/addGroup', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ group_name }) 
+        });
 
+        const result = await response.json();
+
+        if (response.ok) {
+            alert('Новая группа была успешно создана: ' + result.message);
+            fetchData('Groups');
+        } else {
+            alert('Ошибка создания группы: ' + (result.error || 'Неизвестная ошибка'));
+        }
+    } catch (error) {
+        console.error('Ошибка:', error);
+        alert('Произошла ошибка при отправке запроса на сервер.');
+    }
+}
+
+async function deleteGroup(groupId) {
+    try {
+        const response = await fetch(`/deleteGroup/${groupId}`, {
+            method: 'DELETE',
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            alert('Группа успешно удалена: ' + result.message);
+            fetchData('Groups');
+        } else {
+            alert('Ошибка удаления группы: ' + (result.error || 'Неизвестная ошибка'));
+        }
+    } catch (error) {
+        console.error('Ошибка:', error);
+        alert('Произошла ошибка при отправке запроса на сервер.');
+    }
+}
 
 // Инициализация
 document.addEventListener('DOMContentLoaded', () => {
     const users = document.getElementById('Users');
     const groups = document.getElementById('Groups');
+    const addGroupForm = document.getElementById('addGroup-form');
 
     users.addEventListener('click', () => fetchData('Users'));
     groups.addEventListener('click', () => fetchData('Groups'));
+    // Обработчик отправки формы
+    addGroupForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
 
+        const groupNameInput = document.getElementById('GroupName');
+        const groupName = groupNameInput.value;
+
+        if (!groupName) {alert('Пожалуйста, введите название группы.'); return;}
+
+        await addGroup(groupName);
+
+        document.getElementById('addGroup').close();
+
+        groupNameInput.value = '';
+    });
 });

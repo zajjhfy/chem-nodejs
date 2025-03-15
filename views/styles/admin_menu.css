@@ -9,8 +9,7 @@
 
 .toggle-btn {
     position: absolute;
-    bottom: 10px;  /* Немного отступаем от нижней части */
-    margin-top: 10px;  /* Немного отступаем от нижней части */
+    bottom: 2px;  /* Немного отступаем от нижней части */
     left: 50%;     /* Центрируем кнопку по горизонтали */
     transform: translateX(-50%);  /* Подправляем, чтобы центр был точно по середине */
     padding: 8px 16px;  /* Отступы вокруг текста */
@@ -28,47 +27,6 @@
     transition: background-color 0.5s linear 0s;
     transition: max-height 0.3s ease;
 }
-
-
-/* Стили для header */
-header {
-    position: fixed; /* Фиксируем сверху */
-    top: 0;
-    left: 10%;
-    height: auto;
-    width: 90%; /* Учитываем левую панель */
-    background-color: white; /* Белый фон */
-    border-bottom: 2px solid black; /* Черная полоска снизу */
-    z-index: 1000; /* Поверх остальных элементов */
-    padding: 10px 20px; /* Отступы */
-}
-
-/* Flex-контейнер для nav */
-header nav {
-    display: flex; /* Flex для размещения по строке */
-    justify-content: space-between; /* Элементы по краям */
-    align-items: center; /* Выравнивание по вертикали */
-    width: 98%; /* На всю ширину header */
-}
-
-/* Левый блок с кнопками */
-header nav div {
-    display: flex; /* Горизонтальная линия кнопок */
-    gap: 10px; /* Расстояние между кнопками */
-}
-
-/* Ссылка справа */
-header nav a {
-    text-decoration: none; /* Убираем подчеркивание */
-    color: black; /* Цвет ссылок */
-    font-size: 16px; /* Размер текста */
-    transition: color 0.3s; /* Плавная смена цвета */
-}
-
-header nav a:hover {
-    color: #555; /* Серый цвет при наведении */
-}
-
 
 .switcher {
 	position: relative;
@@ -181,7 +139,6 @@ header nav a:hover {
 
 .main{
     margin-left: 10%;
-    padding-top: 25px;
 }
 
 /* Общий контейнер пользователей */
@@ -396,7 +353,7 @@ header nav a:hover {
 /* === Инпуты === */
 
 .input {
-    width: 70%;
+    width: auto;
     padding: 10px;
     margin: 10px 0;
     border: 2px solid black;
@@ -425,6 +382,65 @@ header nav a:hover {
 
 .input:focus::placeholder {
     color: #007bff;
+}
+
+.floating-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: #000;
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: background-color 0.3s;
+}
+
+.floating-button:hover {
+    background-color: #333;
+}
+
+.floating-button:active {
+    background-color: #444;
+}
+
+.delete-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%; /* Делаем кнопку круглой */
+    border: 2px solid black; /* Чёрная рамка */
+    background-color: transparent; /* Прозрачный фон */
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* Плавное изменение цвета при наведении */
+}
+
+.delete-btn::before,
+.delete-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px; /* Длина креста */
+    height: 2px; /* Толщина креста */
+    background-color: black; /* Цвет креста */
+    transform: translate(-50%, -50%) rotate(45deg); /* Поворот для создания креста */
+}
+
+.delete-btn::after {
+    transform: translate(-50%, -50%) rotate(-45deg); /* Поворот для создания креста */
+}
+
+.delete-btn:hover,
+.delete-btn:active {
+    background-color: red; /* Красный фон при наведении или нажатии */
 }
 
 /* === Медиазапросы для адаптации === */
@@ -491,7 +507,7 @@ header nav a:hover {
 
     /* Элементы списка */
     .left_panel_list li {
-        margin: 0 10px; /* Отступы между элементами */
+        margin: 0 5px; /* Отступы между элементами */
     }
 
     /* Ссылки в панели */
