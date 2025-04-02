@@ -222,11 +222,43 @@ async function deleteGroup(groupId) {
     }
 }
 
+async function logOut(logoutBtn){
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            
+            try {
+                const response = await fetch('/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const result = await response.json();
+                
+                if (response.ok) {
+                    // Перенаправляем на страницу входа после успешного выхода
+                    window.location.href = result.redirectUrl || '/index.html';
+                } else {
+                    alert('Ошибка при выходе: ' + (result.error || 'Неизвестная ошибка'));
+                }
+            } catch (error) {
+                console.error('Ошибка:', error);
+                alert('Произошла ошибка при отправке запроса на сервер.');
+            }
+        });
+    }
+}
+
 // Инициализация
 document.addEventListener('DOMContentLoaded', () => {
     const users = document.getElementById('Users');
     const groups = document.getElementById('Groups');
     const addGroupForm = document.getElementById('addGroup-form');
+    const logoutBtn = document.getElementById('logout');
+
+    logOut(logoutBtn);
 
     users.addEventListener('click', () => fetchData('Users'));
     groups.addEventListener('click', () => fetchData('Groups'));

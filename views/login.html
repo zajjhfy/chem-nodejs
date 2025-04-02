@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизейшн</title>
+    <link rel="stylesheet" href="styles/login.css">
+    <link rel="icon" href="./src/logo_white_theme.png">
+</head>
+<body>
+    <div class="login-screen">
+        <header class="header">
+            <div class="logo">
+                <h1 style="margin: auto;">HYPE_LOGO</h1>
+            </div>
+        </header>
+        
+        <main class="main">
+            <div class="container_login">
+                    <!-- Вход -->
+                    <form id="login-form" class="form-signin">
+                        <label for="label_login" class="col-form-label">Ваш логин</label>
+                        <input type="login" name="login" class="form-control" placeholder="Введите ваш email..." required>
+                        <label for="label_password" class="col-form-label">Пароль</label>
+                        <input type="password" name="password" class="form-control" placeholder="Введите пароль..." required>
+                        <div class="register-button">
+                            <button type="submit" class="button" id="button_entering">Войти</button>
+                        </div>
+                    </form>
+            </div>
+        </main>
+    </div>    
+    <script src="login_script.js"></script>
+</body>
+</html>

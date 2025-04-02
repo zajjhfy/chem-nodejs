@@ -195,6 +195,42 @@ class DataBase {
             return result;
         });
     }
+
+    async getChapter(){
+        return this.withConnection(async (connection) =>{
+            const [result] = await connection.execute(`SELECT * FROM Chapters ORDER BY order_number`);
+            return result;
+        })
+        
+    }
+
+    async getLessonsAndGrade(studentId, chapter){
+        return this.withConnection(async (connection) =>{
+            const [result] = await connection.execute(`
+                SELECT 
+                    l.id, l.name, l.order_number, 
+                    lt.name as type, l.max_score,
+                    sr.score as student_score,
+                    sr.completed_at
+                FROM Lessons l
+                JOIN LessonTypes lt ON l.type_id = lt.id
+                LEFT JOIN StudentLessonResults sr ON 
+                    l.id = sr.lesson_id AND sr.student_id = ?
+                WHERE l.chapter_id = ?
+                ORDER BY l.order_number
+            `,
+            [studentId, chapter]
+            );
+            return result;
+        })
+    }
+
+    async getAccountInfo(userId){
+        return this.withConnection(async (connection) =>{
+            const [result] = await connection.execute(`SELECT * FROM Users WHERE id = ?;`, [userId]);
+            return result;
+        })
+    }
 }
 
 module.exports = DataBase;

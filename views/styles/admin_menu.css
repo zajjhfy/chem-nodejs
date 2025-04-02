@@ -97,7 +97,7 @@
 }
 
 /* Ссылки в панели */
-.left_panel_list a {
+.left_panel_list  {
     color: white;
     text-decoration: none; /* Убираем подчеркивание */
     font-size: 14px;
@@ -120,12 +120,24 @@
     transition: background-color 0.3s; /* Анимация при наведении */
 }
 
-.left_panel_list button:hover{
+.logout_button{
+    color: white;
+    background-color: transparent;
+    border: none;
+    font-size: 14px;
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    cursor: pointer;
+    transition: background-color 0.3s; /* Анимация при наведении */
+}
+
+.logout_button:hover{
     background-color: #444; 
 }
 
-/* Ховер-эффект для ссылок */
-.left_panel_list a:hover {
+.left_panel_list button:hover{
     background-color: #444; 
 }
 

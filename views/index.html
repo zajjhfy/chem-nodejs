@@ -1,35 +1,99 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Сайт хайпового приложения по виар курсам</title>
+    <title>VR Курсы - HYPE_LOGO</title>
     <link rel="stylesheet" href="styles/index.css">
     <link rel="icon" href="./src/logo_white_theme.png">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="login-screen">
-        <header class="header">
-            <div class="logo">
-                <h1 style="margin: auto;">HYPE_LOGO</h1>
-            </div>
-        </header>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const login = document.getElementById('login');
+            login.addEventListener('click', () => {
+                window.location.href = '/login.html';
+            });
+        });
+    </script>
+
+    <div class="content">
         
-        <main class="main">
-            <div class="container_login">
-                    <!-- Вход -->
-                    <form id="login-form" class="form-signin">
-                        <label for="label_login" class="col-form-label">Ваш логин</label>
-                        <input type="login" name="login" class="form-control" placeholder="Введите ваш email..." required>
-                        <label for="label_password" class="col-form-label">Пароль</label>
-                        <input type="password" name="password" class="form-control" placeholder="Введите пароль..." required>
-                        <div class="register-button">
-                            <button type="submit" class="button" id="button_entering">Войти</button>
-                        </div>
-                    </form>
+        <div class="header">
+            <h1 class="logo">HYPE_LOGO</h1>
+            <div class="nav-container">
+                <nav class="nav-buttons">
+                    <a href="#about-project" class="nav-button">О проекте</a>
+                    <a href="#about-vr" class="nav-button">О VR-приложении</a>
+                    <a href="#about-course" class="nav-button">О курсе и уроках</a>
+                </nav>
+                <button class="login_button" id="login">Войти</button>
             </div>
-        </main>
-    </div>    
-    <script src="index_script.js"></script>
+        </div>
+
+        <div class="main">
+            <!-- Секция "О проекте" -->
+            <section id="about-project" class="section">
+                <div class="section-container">
+                    <h2 class="section-title">О проекте</h2>
+                    <div class="section-content">
+                        <p class="section-text">HYPE_LOGO - это платформа для обучения в виртуальной реальности. Наш проект представляет собой комплекс VR лекций и тестовых заданий, результат которых можно отслеживать прямо на сайте.</p>
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <h3>Функционал сайта</h3>
+                                <ul class="features">
+                                    <li>Текстовый формат лекций</li>
+                                    <li>Создание заметок/подсказок</li>
+                                    <li>Прохождение тестов для закрепления материала</li>
+                                    <li>Отслеживание результатов своих трудов</li>
+                                    <li>Чат с куратором</li>
+                                </ul>
+                            </div>
+                            <div class="feature-card">
+                                <h3>Функционал VR-приложения</h3>
+                                <ul class="features">
+                                    <li>Интерактивное окружение</li>
+                                    <li>Лекции в игровом формате, где для продвижения дальше нужно будет работать своими руками</li>
+                                    <li>Устал думать</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция "О VR-приложении" -->
+            <section id="about-vr" class="section vr-section">
+                <div class="section-container">
+                    <h2 class="section-title">О VR-приложении</h2>
+                    <div class="section-content">
+                        <p class="section-text">Наше приложение предоставляет уникальный иммерсивный опыт обучения с полным погружением в виртуальную среду.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция "О курсе и уроках" -->
+            <section id="about-course" class="section course-section">
+                <div class="section-container">
+                    <h2 class="section-title">О курсе и уроках</h2>
+                    <div class="section-content">
+                        <div class="course-cards">
+                            <div class="course-card">
+                                <h3>Базовый курс</h3>
+                                <p>12 уроков по основам VR</p>
+                                <button class="course-button">Подробнее</button>
+                            </div>
+                            <div class="course-card">
+                                <h3>Продвинутый</h3>
+                                <p>20 уроков с углублённым изучением</p>
+                                <button class="course-button">Подробнее</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
 </body>
 </html>

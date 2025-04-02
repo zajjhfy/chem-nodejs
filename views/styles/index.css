@@ -1,97 +1,190 @@
-/* Общий стиль */
+/*
+--matt-black: #181818;
+--matt-black_hover: #303030;
+--grey: #8E8E8E;
+--matt-white: #EDEDED;
+*/
+
+/* Общие стили */
 body {
+    background-color: #000000;
+    font-family: 'Roboto', sans-serif;
     margin: 0;
     padding: 0;
-    font-family: Arial, sans-serif;
-    background-color: #ffffff;
-    color: #ffffff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-}
-
-.login-screen {
-    width: 100%;
-    max-width: 400px;
-    background-color: #1e1e1e;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(3, 4, 4, 0.7);
-    overflow: hidden;
+    color: white;
+    line-height: 1.6;
 }
 
 .header {
-    text-align: center;
-    padding: 20px 0;
-    background-color: #292929;
-    border-bottom: 1px solid #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px auto; 
+    padding: 12px 24px;
+    color: white;
+    background-color: #181818;
+    border-radius: 18px;
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    max-width: 1200px; 
+    width: calc(100% - 120px); 
 }
 
-.logo h1 {
+.logo {
     font-size: 24px;
+    font-weight: 700;
     margin: 0;
-    color: #ffffff;
-    letter-spacing: 2px;
 }
 
-.main {
-    padding: 20px;
-}
-
-.container_login {
+.nav-container {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-buttons {
+    display: flex;
     gap: 15px;
 }
 
-.form-signin {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+.nav-button {
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
 }
 
-.col-form-label {
-    font-size: 14px;
-    color: #ffffff;
+.nav-button:hover {
+    background-color: #303030;
+    transform: translateY(-2px);
 }
 
-.form-control {
-    padding: 10px;
-    font-size: 14px;
-    border: 1px solid #444;
-    border-radius: 5px;
-    background-color: #2a2a2a;
-    color: #ffffff;
-}
-
-.form-control::placeholder {
-    color: #999;
-}
-
-.form-control:focus {
-    outline: none;
-    border-color: #555;
-}
-
-.register-button {
-    text-align: center;
-}
-
-.button {
-    padding: 10px 20px;
+.login_button {
+    font-family: 'Roboto', sans-serif;
     font-size: 16px;
-    color: #ffffff;
-    background-color: #444;
+    padding: 8px 20px;
+    border-radius: 18px;
+    background-color: #181818;
+    color: white;
     border: none;
-    border-radius: 5px;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    min-width: 80px;
 }
 
-.button:hover {
-    background-color: #555;
+.login_button:hover {
+    background-color: #303030;
+    transform: translateY(-2px);
 }
 
-.button:active {
-    background-color: #666;
+/* Новые стили для секций */
+.main {
+    padding: 0;
+    margin-top: 20px;
+}
+
+.section {
+    padding-top: 60px;
+    min-height: 95vh;
+    display: flex;
+    position: relative;
+}
+
+.section:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #3d3d3f, transparent);
+}
+
+.section-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 2.8rem;
+    margin-bottom: 40px;
+    position: relative;
+    display: inline-block;
+    border-bottom: solid white;
+}
+
+
+.section-text {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin-bottom: 40px;
+}
+
+/* Стили для карточек */
+.features-grid, .course-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.feature-card, .course-card {
+    background: #181818;
+    padding: 30px;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover, .course-card:hover {
+    transform: translateY(-10px);
+}
+
+.feature-card h3, .course-card h3 {
+    color: #88d3ce;
+    margin-top: 0;
+}
+
+.course-button {
+    background: linear-gradient(90deg, #6e45e2, #88d3ce);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-weight: 500;
+    margin-top: 15px;
+}
+
+
+.features {
+    list-style-type: none;
+    padding: 0;
+}
+
+.features li {
+    padding: 10px 0;
+    position: relative;
+    padding-left: 30px;
+}
+
+.features li::before {
+    content: '✓';
+    color: #6e45e2;
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+.course-section {
+    background-color: #000000;
+}
+
+html {
+    scroll-behavior: smooth;
 }

@@ -1,0 +1,545 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    color: #EDEDED;
+    background-color: #1d1d1f;
+    margin: 0;
+    padding: 0;
+}
+
+.main {
+    padding-left: 110px;
+    padding-top: 28px;
+    transition: padding-left 0.3s ease;
+}
+
+.left_panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 85px;
+    height: 100%;
+    background-color: #1d1d1f;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 1000;
+    border-right: 1px solid #616161;
+}
+
+.left_panel_list {
+    list-style-type: none;
+    padding: 0;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.left_panel_list li {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 10px 0;
+    user-select: none;
+}
+
+.left_panel_list button {
+    position: relative;
+    background-color: transparent;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 8px;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.left_panel_list button:hover {
+    background-color: #2d2d2f;
+}
+
+.left_panel_list button img {
+    width: 35px;
+    height: 35px;
+}
+
+.left_panel_list button::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-left: 15px;
+    padding: 6px 12px;
+    background-color: #2d2d2f;
+    color: #EDEDED;
+    border-radius: 4px;
+    font-size: 14px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    pointer-events: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.left_panel_list button:hover::after {
+    opacity: 1;
+    visibility: visible;
+    margin-left: 20px;
+}
+
+.account-card {
+    position: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: column;
+    top: 67%;
+    left: -200px;
+    width: 215px;
+    height: 275px;
+    background-color: #252527;
+    transition: left 0.3s ease-in-out;
+    z-index: 999;
+    overflow-y: auto;
+    border-radius: 20px;
+    border: 1px solid #616161;
+    padding: 20px;
+}
+
+.account-card.open {
+    left: 100px;
+}
+
+.logout-button{
+    font-family: 'Roboto', sans-serif;
+    color: #EDEDED;
+    background-color: #252527;
+    text-decoration: none;
+    padding: 8px 16px;
+    font-size: 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.logout-button:hover {
+    background-color: #303030;
+}
+
+.slider {
+    position: fixed;
+    top: 0;
+    left: -400px;
+    width: 400px;
+    height: 100%;
+    background-color: #252527;
+    transition: left 0.3s ease-in-out;
+    z-index: 999;
+    overflow-y: auto;
+    padding-top: 20px;
+}
+
+.slider.open {
+    left: 85px;
+}
+
+.slider h3 {
+    padding: 0 20px;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.lessons-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 600px;
+}
+
+.lessons-list li {
+    background-color: #252527;
+    color: #EDEDED;
+    border: 1px solid #616161;
+    padding: 12px 20px;
+    margin: 8px 0;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border-radius: 8px;
+    text-align: center;
+    width: 70%;
+    max-width: 500px;
+}
+
+.lessons-list li:hover {
+    background-color: #2d2d2f;
+    transform: scale(1.05);
+}
+
+
+.chapters-list, .lessons-container {
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+.lessons-container {
+    position: relative;
+}
+
+.chapters-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 600px;
+}
+
+.chapter-item {
+    background-color: #252527;
+    color: #EDEDED;
+    border: 1px solid #616161;
+    padding: 12px 20px;
+    margin: 8px 0;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border-radius: 8px;
+    text-align: center;
+    width: 70%;
+    max-width: 500px;
+}
+
+.chapter-item:hover {
+    background-color: #2d2d2f;
+    transform: scale(1.05);
+}
+
+#back-to-chapters {
+    background-color: #252527;
+    border: 1px solid #616161;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 12px 20px;
+    margin: 10px auto;
+    display: none;
+    border-radius: 8px;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    max-width: 500px;
+}
+
+#back-to-chapters:hover {
+    background-color: #2d2d2f;
+    transform: scale(1.05);
+}
+
+
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 998;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Стили для слайдера заметок */
+.notes-slider {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100%;
+    background-color: #252527;
+    z-index: 1001;
+    transition: right 0.3s ease;
+    overflow-y: auto;
+    box-shadow: -2px 0 15px rgba(0, 0, 0, 0.3);
+}
+
+.notes-slider.open {
+    right: 0;
+}
+
+.notes-header {
+    padding: 20px;
+    border-bottom: 1px solid #333;
+    position: sticky;
+    top: 0;
+    background-color: #252527;
+    z-index: 1;
+}
+
+.notes-header h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.notes-list {
+    padding: 20px;
+}
+
+.note-item {
+    background-color: #2d2d2f;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.note-item:hover {
+    background-color: #333;
+    border-left: 3px solid #4CAF50;
+    transform: translateX(5px);
+}
+
+.note-item h4 {
+    margin: 0 0 8px 0;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.note-item p {
+    margin: 0 0 5px 0;
+    color: #bbb;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.note-item small {
+    color: #777;
+    font-size: 0.8rem;
+}
+
+.empty-notes {
+    color: #777;
+    text-align: center;
+    padding: 40px 20px;
+    font-style: italic;
+}
+
+/* Стили для редактора заметок */
+.note-editor-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1002;
+    justify-content: center;
+    align-items: center;
+}
+
+.note-editor {
+    background-color: #252527;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+.editor-header {
+    padding: 15px 20px;
+    background-color: #2d2d2f;
+    display: flex;
+    align-items: center;
+}
+
+#note-title {
+    flex: 1;
+    padding: 10px;
+    font-size: 1.1rem;
+    background-color: transparent;
+    color: #fff;
+    border: none;
+    outline: none;
+    border-bottom: 1px solid #444;
+}
+
+#note-title:focus {
+    border-bottom-color: #4CAF50;
+}
+
+#save-status {
+    margin-left: 15px;
+    font-size: 0.9rem;
+    color: #4CAF50;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+#save-status.visible {
+    opacity: 1;
+}
+
+#note-content {
+    flex: 1;
+    padding: 20px;
+    background-color: #252527;
+    color: #fff;
+    border: none;
+    resize: none;
+    outline: none;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    min-height: 300px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .slider,
+    .notes-slider {
+        width: 85%;
+    }
+    
+    .slider.open {
+        left: 0;
+    }
+    
+    .main {
+        padding-left: 0;
+    }
+    
+    .left_panel {
+        width: 60px;
+    }
+    
+    .left_panel_list button {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .left_panel_list button::after {
+        display: none;
+    }
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.note-item {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.note-editor-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1100;
+    justify-content: center;
+    align-items: center;
+}
+
+.note-editor {
+    background-color: #2d2d2f;
+    width: 90%;
+    max-width: 700px;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+}
+
+.editor-header {
+    padding: 15px;
+    background-color: #252525;
+    border-bottom: 1px solid #444;
+}
+
+#note-title {
+    width: 100%;
+    padding: 10px;
+    font-size: 1.2em;
+    background: transparent;
+    color: white;
+    border: none;
+    outline: none;
+}
+
+#note-content {
+    flex: 1;
+    padding: 15px;
+    background-color: #2d2d2f;
+    color: white;
+    border: none;
+    resize: none;
+    outline: none;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1em;
+    line-height: 1.6;
+}
+
+.editor-actions {
+    padding: 10px 15px;
+    background-color: #252525;
+    border-top: 1px solid #444;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-delete {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-delete:hover {
+    background-color: #d32f2f;
+}
+
+/* Анимация появления */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.note-editor {
+    animation: fadeIn 0.3s ease-out;
+}
+

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курс химии</title>
+    <link rel="stylesheet" href="styles/student_kurs.css">
+    <link rel="icon" href="./src/logo_white_theme.png">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="left_panel">
+        <ul class="left_panel_list">
+            <li><button id="toggle-slider" data-tooltip="Программа"><img src="./src/check_lessons_icon.png"></button></li>
+            <li><button id="toggle-notes" data-tooltip="Мои заметки"><img src="./src/create_bookmark.png"></button></li>
+        </ul>
+        <ul class="left_panel_list">
+            <li><button id="account-button" data-tooltip="Аккаунт"><img src="./src/account_icon.png"></button></li>
+        </ul>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+ 
+    <div class="slider" id="slider">
+        <h3>Программа курса</h3>
+        <ul class="chapters-list" id="chapters-list"></ul>
+        <div class="lessons-container" id="lessons-container">
+            <ul class="lessons-list" id="lessons-list"></ul>
+            <button id="back-to-chapters">← Назад</button>
+        </div>
+    </div>
+    
+
+    <div class="account-card" id="account-card">
+        <div style="display: flex; align-items: center; flex-direction: column;">
+            <img style="height: 70px; width: 70px;" src="./src/account_icon.png">
+            <div id="account-info"></div>
+        </div>
+        <button class = "logout-button" id="logout">Выход</button>
+    </div>
+
+    <div class="notes-slider" id="notes-slider">
+        <div class="notes-header">
+            <h3>Мои заметки</h3>
+        </div>
+        <div class="notes-list" id="notes-list"></div>
+    </div>
+
+    <div class="main" id="main-container">
+        <div id="lessons-container">
+            <h1 id="current-lesson-title">Выберите урок</h1>
+            <div id="lesson-content">
+                <p>Для начала работы выберите урок из списка слева</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="note-editor-overlay" id="note-editor-overlay">
+        <div class="note-editor">
+            <div class="editor-header">
+                <input type="text" id="note-title" placeholder="Заголовок заметки">
+            </div>
+            <textarea id="note-content" placeholder="Содержание заметки..."></textarea>
+        </div>
+    </div>
+
+    <script src="student_kurs_script.js"></script>
+</body>
+</html>
