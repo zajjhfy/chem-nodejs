@@ -1,78 +1,90 @@
-document.addEventListener('DOMContentLoaded', async () => {
-    const teacherGroupsContainer = document.getElementById('teacher-groups');
+const toggleChatButton = document.getElementById('chat-button');
+const chat_slider = document.getElementById('chat');
 
+async function updateChatMessages() {
     try {
-        // Отправляем запрос на сервер, чтобы получить группы преподавателя
-        const response = await fetch('/teacher/groups');
-        if (!response.ok) {
-            throw new Error(`Ошибка сервера: ${response.status}`);
-        }
+        const response = await fetch('/api/chat');
+        if (!response.ok) throw new Error('Ошибка загрузки чата');
+        
+        const chatData = await response.json();
+        const messagesContainer = document.getElementById('messages');
+        messagesContainer.innerHTML = '';
 
-        const groups = await response.json();
-
-        if (groups.length === 0) {
-            teacherGroupsContainer.innerHTML = '<p>У вас пока нет групп.</p>';
-            return;
-        }
-
-        // Очищаем контейнер и начинаем рендеринг
-        teacherGroupsContainer.innerHTML = '';
-        groups.forEach(group => {
-            const groupDiv = document.createElement('div');
-            groupDiv.classList.add('group');
-
-            // Рендерим студентов группы
-            let studentsHtml = '';
-            if (group.students && group.students.length > 0) {
-                studentsHtml = `
-                    <ul class="students">
-                        ${group.students.map(student => {
-                            const progressHtml = student.progress && student.progress.length > 0
-                                ? `
-                                    <ul class="progress">
-                                        ${student.progress.map(task => `
-                                            <li>
-                                                <p><strong>Урок:</strong> ${task.lesson}</p>
-                                                <p><strong>Задание:</strong> ${task.assignment}</p>
-                                                <p><strong>Статус:</strong> ${task.status}</p>
-                                                <p><strong>Оценка:</strong> ${task.grade || 'Нет'}</p>
-                                            </li>
-                                        `).join('')}
-                                    </ul>
-                                `
-                                : '<p>Прогресс отсутствует.</p>';
-
-                            return `
-                                <li>
-                                    <p><strong>Имя:</strong> ${student.name}</p>
-                                    <p><strong>Email:</strong> ${student.email}</p>
-                                    <p><strong>Статус:</strong> ${student.status}</p>
-                                    <p><strong>Прогресс:</strong></p>
-                                    ${progressHtml}
-                                </li>
-                            `;
-                        }).join('')}
-                    </ul>
-                `;
-            } else {
-                studentsHtml = '<p>В этой группе нет студентов.</p>';
+        if (chatData.currentChat && Array.isArray(chatData.currentChat.messages)) {
+            if (chatData.currentChat.messages.length === 0) {
+                messagesContainer.textContent = 'Сообщений пока нет.';
+                return;
             }
 
-            // Формируем HTML группы
-            groupDiv.innerHTML = `
-                <div class="group-header">
-                    <h2>${group.name}</h2>
-                </div>
-                <div class="group-students">
-                    <h3>Студенты:</h3>
-                    ${studentsHtml}
-                </div>
-            `;
+            chatData.currentChat.messages.forEach(msg => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = msg.senderId === chatData.currentChat.participants.sender.id ? 
+                    'chat-message my-message' : 'chat-message other-message';
+                
+                const senderName = msg.senderId === chatData.currentChat.participants.sender.id ? 
+                    'Вы' : msg.senderName || 'Учитель';
+                
+                messageDiv.innerHTML = `
+                    <div class="message-header">
+                        <strong>${senderName}</strong>
+                        <span class="message-time">${new Date(msg.sentAt).toLocaleTimeString()}</span>
+                    </div>
+                    <div class="message-text">${msg.text}</div>
+                `;
+                messagesContainer.appendChild(messageDiv);
+            });
 
-            teacherGroupsContainer.appendChild(groupDiv);
-        });
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        } else {
+            messagesContainer.textContent = 'Ошибка загрузки сообщений';
+        }
     } catch (error) {
-        console.error('Ошибка при загрузке данных:', error);
-        teacherGroupsContainer.innerHTML = '<p>Не удалось загрузить данные.</p>';
+        console.error('Ошибка загрузки сообщений:', error);
+        document.getElementById('messages').textContent = 'Ошибка загрузки чата';
     }
+}
+
+function toggleChat() {
+    chat_slider.classList.toggle('open');
+    updateChatMessages();
+}
+
+function init() {
+    toggleChatButton.addEventListener('click', toggleChat);
+
+
+    document.getElementById('chat-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+    
+        const messageInput = document.getElementById('message-text');
+        const messageText = messageInput.value.trim();
+    
+        if (messageText === '') return;
+    
+        try {
+            const response = await fetch('/api/chat/message', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ message: messageText }),
+                credentials: 'include'
+            });
+    
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.error || 'Ошибка отправки');
+            }
+    
+            messageInput.value = '';
+            await updateChatMessages();
+        } catch (error) {
+            console.error('Ошибка отправки сообщения:', error);
+            alert(error.message || 'Не удалось отправить сообщение');
+        }
+    }); 
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    init();
 });

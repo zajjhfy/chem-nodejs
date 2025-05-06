@@ -2,6 +2,7 @@ DROP DATABASE IF EXISTS hype_project;
 CREATE DATABASE hype_project;
 USE hype_project;
 
+-- Создание таблиц
 CREATE TABLE UserStatuses (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(50) NOT NULL
@@ -40,44 +41,61 @@ CREATE TABLE Students (
     FOREIGN KEY (group_id) REFERENCES `Groups`(id) ON DELETE SET NULL
 );
 
--- Таблица для глав (разделов) уроков (теперь без привязки к группам)
+CREATE TABLE Chats (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    teacher_id INT NOT NULL,
+    student_id INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    last_message_at TIMESTAMP NULL,
+    FOREIGN KEY (teacher_id) REFERENCES Users(id) ON DELETE CASCADE,
+    FOREIGN KEY (student_id) REFERENCES Students(id) ON DELETE CASCADE,
+    UNIQUE (teacher_id, student_id)
+);
+
+CREATE TABLE Messages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    chat_id INT NOT NULL,
+    sender_id INT NOT NULL,
+    message TEXT NOT NULL,
+    sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    is_read BOOLEAN DEFAULT FALSE,
+    FOREIGN KEY (chat_id) REFERENCES Chats(id) ON DELETE CASCADE,
+    FOREIGN KEY (sender_id) REFERENCES Users(id) ON DELETE CASCADE
+);
+
 CREATE TABLE Chapters (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
-    order_number INT NOT NULL -- Порядковый номер главы в курсе
+    order_number INT NOT NULL
 );
 
--- Типы уроков
 CREATE TABLE LessonTypes (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(50) NOT NULL UNIQUE, -- 'lecture', 'practice', 'test'
-    can_have_grade BOOLEAN NOT NULL DEFAULT TRUE -- может ли иметь оценку
+    name VARCHAR(50) NOT NULL UNIQUE,
+    can_have_grade BOOLEAN NOT NULL DEFAULT TRUE
 );
 
--- Таблица уроков (теперь без привязки к группам)
 CREATE TABLE Lessons (
     id INT AUTO_INCREMENT PRIMARY KEY,
     chapter_id INT NOT NULL,
     type_id INT NOT NULL,
     name VARCHAR(255) NOT NULL,
-    order_number DECIMAL(5,2) NOT NULL, -- Номер урока в главе (например 1.1, 1.2 и т.д.)
+    order_number DECIMAL(5,2) NOT NULL,
     description TEXT,
-    max_score INT, -- максимальный балл (NULL если урок без оценки)
     FOREIGN KEY (chapter_id) REFERENCES Chapters(id) ON DELETE CASCADE,
     FOREIGN KEY (type_id) REFERENCES LessonTypes(id)
 );
 
--- Таблица с результатами учеников
 CREATE TABLE StudentLessonResults (
     id INT AUTO_INCREMENT PRIMARY KEY,
     lesson_id INT NOT NULL,
     student_id INT NOT NULL,
-    score INT, -- набранные баллы (NULL если еще не выполнено)
-    completed_at TIMESTAMP NULL, -- когда завершено (NULL если не завершено)
-    details JSON, -- дополнительные детали (например, ответы на вопросы теста)
+    grade ENUM('Зачёт', 'Не зачёт') NOT NULL,
+    completed_at TIMESTAMP NULL,
+    details JSON,
     FOREIGN KEY (lesson_id) REFERENCES Lessons(id) ON DELETE CASCADE,
     FOREIGN KEY (student_id) REFERENCES Students(id) ON DELETE CASCADE,
-    UNIQUE (lesson_id, student_id) -- чтобы не было дубликатов
+    UNIQUE (lesson_id, student_id)
 );
 
 -- Вставка начальных данных
@@ -104,61 +122,135 @@ VALUES
 
 INSERT INTO TeacherGroups (teacher_id, group_id)
 VALUES 
-    (4, 1),  -- Алексей Смирнов отвечает за Группа 1A
-    (4, 2),  -- Алексей Смирнов отвечает за Группа 2B
-    (5, 3),  -- Елена Викторова отвечает за Группа 3C
-    (7, 4);  -- Сварщик отвечает за Группа 34
+    (4, 1),
+    (4, 2),
+    (5, 3),
+    (7, 4);
 
 INSERT INTO Students (user_id, group_id) 
 VALUES 
-    (1, 1),  -- Иван Иванов в Группа 1A
-    (2, 1),  -- Мария Петрова в Группа 1A
-    (3, 2),  -- Дмитрий Смирнов в Группа 2B
-    (6, 4);  -- Саниск в Группа 34
+    (1, 1),
+    (2, 1),
+    (3, 2),
+    (6, 4);
 
--- Добавляем типы уроков
 INSERT INTO LessonTypes (name, can_have_grade) VALUES
-    ('lecture', FALSE),  -- Лекция
-    ('practice', TRUE),  -- Практическое задание
-    ('test', TRUE);      -- Тест
+    ('lecture', FALSE),
+    ('practice', TRUE),
+    ('test', TRUE);
 
--- Добавляем главы (теперь общие для всех)
 INSERT INTO Chapters (name, order_number) VALUES
     ('Основы химии', 1),
     ('Химические реакции', 2),
     ('Органическая химия', 3),
     ('Неорганическая химия', 4);
 
--- Добавляем уроки (теперь общие для всех)
-INSERT INTO Lessons (chapter_id, type_id, name, order_number, description, max_score) VALUES
-    -- Глава 1: Основы химии
-    (1, 1, 'Вещество', 1.1, 'Основные понятия о веществах', NULL),
-    (1, 3, 'Тест по теме "Вещество"', 1.2, 'Базовые вопросы о веществах и их свойствах', 20),
-    (1, 2, 'Практическая работа №1', 1.3, 'Определение физических свойств веществ', 15),
-    (1, 1, 'Физические и химические превращения', 1.4, 'Различия между физическими и химическими явлениями', NULL),
-    
-    -- Глава 2: Химические реакции
-    (2, 1, 'Атомы и молекулы', 2.1, 'Строение вещества на микроуровне', NULL),
-    (2, 3, 'Тест по теме "Атомы и молекулы"', 2.2, 'Основы атомно-молекулярного учения', 30),
-    (2, 2, 'Практическая работа №2', 2.3, 'Наблюдение химических реакций', 20),
-    
-    -- Глава 3: Органическая химия
-    (3, 1, 'Введение в органическую химию', 3.1, 'Основные классы органических соединений', NULL),
-    (3, 2, 'Практическая работа №3', 3.2, 'Идентификация органических веществ', 25);
+INSERT INTO Lessons (chapter_id, type_id, name, order_number, description) VALUES
+    (1, 1, 'Вещество', 1.1, 'Основные понятия о веществах'),
+    (1, 3, 'Тест по теме "Вещество"', 1.2, 'Базовые вопросы о веществах и их свойствах'),
+    (1, 2, 'Практическая работа №1', 1.3, 'Определение физических свойств веществ'),
+    (1, 1, 'Физические и химические превращения', 1.4, 'Различия между физическими и химическими явлениями'),
+    (2, 1, 'Типы реакций', 2.1, 'Люблю котят и пирожки! <3'),
+    (2, 1, 'Реакция соединения', 2.2, 'Лекция о реакции соединения на примере горения серы в кислороде.'),
+    (2, 2, 'Реакция соединения', 2.2, 'Практическое занятие с реакцией соединения на примере горения серы в кислороде.'),
+    (2, 1, 'Реакция разложения', 2.3, 'Реакция разложения на примере нагревания перманганата калия для разложения его на кислород.'),
+    (2, 2, 'Реакция разложения', 2.3, 'Практическое занятие с реакцией соединения на примере нагревания перманганата калия для разложения его на кислород.'),
+    (2, 1, 'Реакция замещения', 2.4, 'Реакция соединения на примере горения серы в кислороде.'),
+    (2, 2, 'Реакция замещения', 2.4, 'Практическое занятие с реакцией соединения на примере горения серы в кислороде.'),
+    (2, 1, 'Реакция обмена', 2.5, 'Реакция соединения на примере горения серы в кислороде.'),
+    (2, 2, 'Реакция обмена ', 2.5, 'Практическое занятие с реакцией соединения на примере горения серы в кислороде.'),
+    (3, 1, 'Введение в органическую химию', 3.1, 'Основные классы органических соединений'),
+    (3, 2, 'Практическая работа №3', 3.2, 'Идентификация органических веществ');
 
--- Добавляем результаты учеников
-INSERT INTO StudentLessonResults (lesson_id, student_id, score, completed_at) VALUES
-    -- Результаты Ивана (student_id = 1)
-    (2, 1, 18, '2024-11-01 14:30:00'), -- Тест по веществу
-    (3, 1, 14, '2024-11-03 10:15:00'), -- Практическая работа №1
+INSERT INTO StudentLessonResults (lesson_id, student_id, grade, completed_at) VALUES
+    (5, 1, 'Зачёт', '2024-11-01 14:30:00');
+
+-- Создание процедур и триггеров для автоматического создания чатов
+DELIMITER //
+
+CREATE PROCEDURE CreateGroupChats(IN group_id_param INT)
+BEGIN
+    DECLARE done INT DEFAULT FALSE;
+    DECLARE student_id_val INT;
+    DECLARE teacher_id_val INT;
     
-    -- Результаты Марии (student_id = 2)
-    (2, 2, 15, '2024-11-01 15:20:00'),
-    (3, 2, 12, '2024-11-04 09:30:00'),
+    DECLARE student_cursor CURSOR FOR
+        SELECT id FROM Students WHERE group_id = group_id_param;
     
-    -- Результаты Дмитрия (student_id = 3)
-    (2, 3, 16, '2024-11-02 16:40:00'),
-    (6, 3, 25, '2024-11-10 11:20:00'),
+    DECLARE teacher_cursor CURSOR FOR
+        SELECT teacher_id FROM TeacherGroups WHERE group_id = group_id_param;
     
-    -- Результаты Саниска (student_id = 4)
-    (3, 4, 10, '2024-11-05 12:00:00');
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+    
+    OPEN student_cursor;
+    student_loop: LOOP
+        FETCH student_cursor INTO student_id_val;
+        IF done THEN
+            LEAVE student_loop;
+        END IF;
+        
+        OPEN teacher_cursor;
+        teacher_loop: LOOP
+            FETCH teacher_cursor INTO teacher_id_val;
+            IF done THEN
+                SET done = FALSE;
+                LEAVE teacher_loop;
+            END IF;
+            
+            INSERT IGNORE INTO Chats (teacher_id, student_id, created_at)
+            VALUES (teacher_id_val, student_id_val, NOW());
+        END LOOP teacher_loop;
+        CLOSE teacher_cursor;
+        SET done = FALSE;
+    END LOOP student_loop;
+    CLOSE student_cursor;
+END//
+
+CREATE TRIGGER after_student_insert
+AFTER INSERT ON Students
+FOR EACH ROW
+BEGIN
+    CALL CreateGroupChats(NEW.group_id);
+END//
+
+CREATE TRIGGER after_student_update
+AFTER UPDATE ON Students
+FOR EACH ROW
+BEGIN
+    IF NEW.group_id != OLD.group_id OR (NEW.group_id IS NULL AND OLD.group_id IS NOT NULL) OR (NEW.group_id IS NOT NULL AND OLD.group_id IS NULL) THEN
+        DELETE c FROM Chats c
+        JOIN TeacherGroups tg ON c.teacher_id = tg.teacher_id
+        WHERE c.student_id = NEW.id AND tg.group_id = OLD.group_id;
+        
+        IF NEW.group_id IS NOT NULL THEN
+            CALL CreateGroupChats(NEW.group_id);
+        END IF;
+    END IF;
+END//
+
+CREATE PROCEDURE InitializeAllChats()
+BEGIN
+    DECLARE group_id_val INT;
+    DECLARE done INT DEFAULT FALSE;
+    
+    DECLARE group_cursor CURSOR FOR
+        SELECT id FROM `Groups`;
+    
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+    
+    OPEN group_cursor;
+    group_loop: LOOP
+        FETCH group_cursor INTO group_id_val;
+        IF done THEN
+            LEAVE group_loop;
+        END IF;
+        
+        CALL CreateGroupChats(group_id_val);
+    END LOOP group_loop;
+    CLOSE group_cursor;
+END//
+
+DELIMITER ;
+
+-- Инициализация существующих чатов
+CALL InitializeAllChats();

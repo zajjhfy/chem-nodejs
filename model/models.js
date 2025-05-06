@@ -1,9 +1,12 @@
 class Chapter {
-    constructor(id, name, orderNumber) {
+    constructor(id, name, orderNumber, type, maxScore, studentScore = null, description = '') {
         this.id = id;
         this.name = name;
         this.orderNumber = orderNumber;
-        this.lessons = [];
+        this.type = type;
+        this.maxScore = maxScore;
+        this.studentScore = studentScore;
+        this.description = description;
     }
 
     addLesson(lesson) {

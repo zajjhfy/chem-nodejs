@@ -68,6 +68,17 @@ class DataBase {
         });
     }
 
+    async markLessonComplete(studentId, lessonId, grade){
+        return this.withConnection(async (connection) => {
+            const[lesson] = await connection.execute(
+                `UPDATE StudentLessonResults
+                    SET grade = ?
+                    WHERE lesson_id = ? AND student_id = ?;`,
+                    [grade, lessonId, studentId]);
+            return lesson;
+        });
+    }
+
     async getDataUsers() {
         return this.withConnection(async (connection) => {
             const [users] = await connection.execute(
@@ -204,13 +215,14 @@ class DataBase {
         
     }
 
-    async getLessonsAndGrade(studentId, chapter){
-        return this.withConnection(async (connection) =>{
+    async getLessonsAndGrade(studentId, chapter) {
+        return this.withConnection(async (connection) => {
             const [result] = await connection.execute(`
                 SELECT 
                     l.id, l.name, l.order_number, 
-                    lt.name as type, l.max_score,
-                    sr.score as student_score,
+                    lt.name as type,
+                    l.description,
+                    IFNULL(sr.grade, 'Не зачёт') AS student_grade, 
                     sr.completed_at
                 FROM Lessons l
                 JOIN LessonTypes lt ON l.type_id = lt.id
@@ -218,18 +230,96 @@ class DataBase {
                     l.id = sr.lesson_id AND sr.student_id = ?
                 WHERE l.chapter_id = ?
                 ORDER BY l.order_number
-            `,
-            [studentId, chapter]
-            );
+            `, [studentId, chapter]);
+    
             return result;
-        })
+        });
     }
+     
 
     async getAccountInfo(userId){
         return this.withConnection(async (connection) =>{
             const [result] = await connection.execute(`SELECT * FROM Users WHERE id = ?;`, [userId]);
             return result;
         })
+    }
+
+    async getStudentChat(studentUserId) {
+        return this.withConnection(async (conn) => {
+            const [result] = await conn.execute(`
+                SELECT c.id, c.teacher_id, u.name as teacher_name
+                FROM Chats c
+                JOIN Users u ON c.teacher_id = u.id
+                WHERE c.student_id = (SELECT id FROM Students WHERE user_id = ?)
+                LIMIT 1
+            `, [studentUserId]);
+            return result[0] || null;
+        });
+    }
+
+    async getTeacherChats(teacherId) {
+        return this.withConnection(async (conn) => {
+            const [result] = await conn.execute(`
+                SELECT 
+                    c.id, 
+                    c.student_id, 
+                    s.user_id as student_user_id,
+                    u.name as student_name,
+                    s.id as student_db_id
+                FROM Chats c
+                JOIN Students s ON c.student_id = s.id
+                JOIN Users u ON s.user_id = u.id
+                WHERE c.teacher_id = ?
+            `, [teacherId]);
+            return result;
+        });
+    }
+
+    async getChatData(chatId) {
+        return this.withConnection(async (conn) => {
+            const [result] = await conn.execute(`
+                SELECT 
+                    c.id,
+                    c.teacher_id,
+                    c.student_id,
+                    s.id as student_db_id,
+                    s.user_id as student_user_id
+                FROM Chats c
+                LEFT JOIN Students s ON c.student_id = s.id
+                WHERE c.id = ?
+                LIMIT 1
+            `, [chatId]);
+            return result[0] || null;
+        });
+    }
+
+    async getMessages(chatId){
+        return this.withConnection(async (connection) =>{
+            const [result] = await connection.execute(`
+                SELECT m.*, u.name AS sender_name, u.role AS sender_role
+                    FROM Messages m
+                    JOIN Users u ON m.sender_id = u.id
+                WHERE m.chat_id = ?
+                ORDER BY m.sent_at ASC;`, [chatId]);
+            return result;
+        })
+    }
+
+    async saveMessage(chatId, senderId, message) {
+        return this.withConnection(async (connection) => {
+            const [result] = await connection.execute(`
+                INSERT INTO Messages (chat_id, sender_id, message)
+                VALUES (?, ?, ?)
+            `, [chatId, senderId, message]);
+
+            await connection.execute(`
+                UPDATE Chats 
+                SET last_message_at = CURRENT_TIMESTAMP
+                WHERE id = ?
+            `, [chatId]);
+
+            return result;
+        });
     }
 }
 

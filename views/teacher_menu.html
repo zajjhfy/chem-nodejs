@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <script src="teacher_menu_script.js"></script>
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Меню учителя</title>
@@ -13,16 +13,25 @@
         <nav>
             <ul>
                 <li><a href="/index.html">Выход</a></li>
+                <li><button id="chat-button" data-tooltip="Чат с куратором"><img src="./src/chat_icon.png"></button></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <section id="teacher-groups">
-            <!-- Сюда будет загружаться информация из JS -->
-            <p>Загрузка данных...</p>
-        </section>        
+        <div class='chat' id="chat">
+            <div class='chat-messages'>
+                <div class='chat-messages__content' id='messages'>
+                    Загрузка...
+                </div>
+            </div>
+            <div class='chat-input'>
+                <form method='post' id='chat-form'>
+                    <input type='text' id='message-text' class='chat-form__input' placeholder='Введите сообщение'> <input type='submit' class='chat-form__submit' value='=>'>
+                </form>
+            </div>
+        </div>    
     </main>
-
+    <script src="teacher_menu_script.js"></script>
 </body>
 </html>
