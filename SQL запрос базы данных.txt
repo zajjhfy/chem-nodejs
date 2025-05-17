@@ -1,6 +1,6 @@
-DROP DATABASE IF EXISTS hype_project;
-CREATE DATABASE hype_project;
-USE hype_project;
+DROP DATABASE IF EXISTS dbChemLecture;
+CREATE DATABASE dbChemLecture;
+USE dbChemLecture;
 
 -- Создание таблиц
 CREATE TABLE UserStatuses (
@@ -71,8 +71,7 @@ CREATE TABLE Chapters (
 
 CREATE TABLE LessonTypes (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(50) NOT NULL UNIQUE,
-    can_have_grade BOOLEAN NOT NULL DEFAULT TRUE
+    name VARCHAR(50) NOT NULL UNIQUE
 );
 
 CREATE TABLE Lessons (
@@ -109,8 +108,9 @@ VALUES
     ('student3@example.com', 'password3', 'Дмитрий Смирнов', 'student', 2),
     ('teacher1@example.com', 'password4', 'Алексей Смирнов', 'teacher', 2),
     ('teacher2@example.com', 'password5', 'Елена Викторова', 'teacher', 2),
-    ('student_@example.com', 'bruh', 'Саниск', 'student', 1),
-    ('teacher_@example.com', '3447', 'Сварщик', 'teacher', 1),
+    ('student_@example.com', 'bruh', 'Александр Шмидт', 'student', 1),
+    ('teacher_@example.com', 'ruster', 'Артём Безменов', 'teacher', 2),
+    ('larek@example.com', 'LAREK', 'Илья Ларионов', 'student', 1),
     ('admin@example.com', '3447', 'Дедус Старший', 'admin', 2);
 
 INSERT INTO `Groups` (name) 
@@ -134,10 +134,10 @@ VALUES
     (3, 2),
     (6, 4);
 
-INSERT INTO LessonTypes (name, can_have_grade) VALUES
-    ('lecture', FALSE),
-    ('practice', TRUE),
-    ('test', TRUE);
+INSERT INTO LessonTypes (name) VALUES
+    ('lecture'),
+    ('practice'),
+    ('test');
 
 INSERT INTO Chapters (name, order_number) VALUES
     ('Основы химии', 1),

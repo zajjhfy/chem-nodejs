@@ -1,37 +1,78 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
-    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Меню учителя</title>
-    <link rel="stylesheet" href="styles/teacher_menu.css"> <!-- Ссылка на CSS файл -->
+    <title>Курс химии</title>
+    <link rel="stylesheet" href="styles/teacher_menu.css">
+    <link rel="icon" href="./src/logo_white_theme.png">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
-<body>
-    <header>
-        <h1>Добро пожаловать, учитель!</h1>
-        <nav>
-            <ul>
-                <li><a href="/index.html">Выход</a></li>
-                <li><button id="chat-button" data-tooltip="Чат с куратором"><img src="./src/chat_icon.png"></button></li>
-            </ul>
-        </nav>
-    </header>
 
-    <main>
-        <div class='chat' id="chat">
-            <div class='chat-messages'>
-                <div class='chat-messages__content' id='messages'>
-                    Загрузка...
-                </div>
+<body>
+    <div class="left_panel">
+        <ul class="left_panel_list">
+            <li><button id="toggle-slider" data-tooltip="Программа"><img src="./src/check_lessons_icon.png"></button></li>
+        </ul>
+        <ul class="left_panel_list">
+            <li><button id="chat-button" data-tooltip="Чат с группой"><img src="./src/chat_icon.png"></button></li>
+            <li><button id="account-button" data-tooltip="Аккаунт"><img src="./src/account_icon.png"></button></li>
+        </ul>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="slider" id="slider">
+        <h3>Программа курса</h3>
+        <ul class="chapters-list" id="chapters-list"></ul>
+        <div class="lessons-container" id="lessons-container">
+            <ul class="lessons-list" id="lessons-list"></ul>
+            <button id="back-to-chapters">← Назад</button>
+        </div>
+    </div>
+
+    <div class='chat' id="chat">
+        <div class='chat-header' id="chat-header">
+            <h3>Чаты со студентами</h3>
+        </div>
+        <div class='chat-list-container'>
+            <div class='chat-list' id="chat-list"></div>
+        </div>
+        <div class='chat-messages'>
+            <div class='chat-messages__content' id='messages'>
+                Выберите чат для общения
             </div>
-            <div class='chat-input'>
-                <form method='post' id='chat-form'>
-                    <input type='text' id='message-text' class='chat-form__input' placeholder='Введите сообщение'> <input type='submit' class='chat-form__submit' value='=>'>
-                </form>
+        </div>
+        <div class='chat-input'>
+            <form method='post' id='chat-form'>
+                <input type='text' id='message-text' class='chat-form__input' placeholder='Введите сообщение'>
+                <input type='submit' class='chat-form__submit' value='=>'>
+            </form>
+        </div>
+    </div>
+
+    <div class="account-card" id="account-card">
+        <div style="display: flex; align-items: center; flex-direction: column;">
+            <img style="height: 70px; width: 70px;" src="./src/account_icon.png">
+            <div id="account-info"></div>
+        </div>
+        <button class="logout-button" id="logout">Выход</button>
+    </div>
+
+    <div class="main" id="main-container">
+        <div id="lessons-container">
+            <h1 id="current-lesson-title"></h1>
+            <div id="lesson-content">
+                <p></p>
             </div>
-        </div>    
-    </main>
+        </div>
+        <div id="students-container">
+        
+        </div>
+    </div>
+
     <script src="teacher_menu_script.js"></script>
 </body>
+
 </html>

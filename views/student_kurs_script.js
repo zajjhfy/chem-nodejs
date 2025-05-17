@@ -1,4 +1,41 @@
-// Общие элементы
+/**
+ * @file student_kurs_script.js
+ * @module studentKursScript
+ * @description Скрипт для страницы курса студента: управление слайдами, уроками, чатом и подтверждением VR-кода.
+ * @author Артём Зубарев
+ * @version 1.0.0
+ */
+
+/**
+ * @typedef {Object} Elements
+ * @property {HTMLElement} toggleSliderButton
+ * @property {HTMLElement} toggleNotesButton
+ * @property {HTMLElement} toggleAccountButton
+ * @property {HTMLElement} toggleChatButton
+ * @property {HTMLElement} slider
+ * @property {HTMLElement} account_card
+ * @property {HTMLElement} chat_slider
+ * @property {HTMLElement} notesSlider
+ * @property {HTMLElement} overlay
+ * @property {HTMLElement} chaptersList
+ * @property {HTMLElement} lessonsContainer
+ * @property {HTMLElement} lessonsList
+ * @property {HTMLElement} backToChaptersButton
+ * @property {HTMLElement} lessonContent
+ * @property {HTMLElement} mainContainer
+ * @property {HTMLElement} logoutBtn
+ * @property {HTMLElement} messagesContainer
+ * @property {HTMLInputElement} messageInput
+ * @property {HTMLFormElement} chatForm
+ * @property {HTMLElement} vrCodeBlock
+ * @property {HTMLElement} vrCodeElement
+ * @property {HTMLElement} timerElement
+ */
+
+/**
+ * @type {Elements}
+ * @description Ссылка на все ключевые элементы страницы.
+ */
 const elements = {
     toggleSliderButton: document.getElementById('toggle-slider'),
     toggleNotesButton: document.getElementById('toggle-notes'),
@@ -24,14 +61,19 @@ const elements = {
     timerElement: document.createElement('div')
 };
 
-// Общая функция для загрузки данных
+/**
+ * Универсальная функция получения данных от сервера
+ * @param {string} url - URL API-запроса
+ * @param {RequestInit} [options={}] - Настройки запроса (опционально)
+ * @returns {Promise<any>} - Результат ответа в JSON
+ */
 async function fetchData(url, options = {}) {
     try {
         const response = await fetch(url, {
             credentials: 'include',
             ...options
         });
-        
+
         if (!response.ok) throw new Error(`Ошибка загрузки: ${response.status}`);
         return await response.json();
     } catch (error) {
@@ -40,7 +82,7 @@ async function fetchData(url, options = {}) {
     }
 }
 
-// Управление слайдерами
+/** @type {Object<string, HTMLElement>} */
 const sliders = {
     slider: elements.slider,
     notesSlider: elements.notesSlider,
@@ -48,6 +90,12 @@ const sliders = {
     chat_slider: elements.chat_slider
 };
 
+/**
+ * @function toggleSlider
+ * @description Открывает или закрывает указанный слайдер, закрывая все остальные.
+ * При открытии чат-слайдера автоматически обновляет сообщения.
+ * @param {'slider'|'account_card'|'chat_slider'} sliderName - Имя слайдера.
+ */
 function toggleSlider(sliderName) {
     // Закрываем все слайдеры кроме текущего
     Object.entries(sliders).forEach(([name, slider]) => {
@@ -61,20 +109,26 @@ function toggleSlider(sliderName) {
     // Управляем overlay
     const isAnyOpen = Object.values(sliders).some(s => s.classList.contains('open'));
     elements.overlay.classList.toggle('active', isAnyOpen);
-    
+
     // Обновляем чат если он открыт
     if (sliderName === 'chat_slider' && sliders.chat_slider.classList.contains('open')) {
         updateChatMessages();
     }
 }
 
-// Закрытие всех слайдеров
+/**
+ * @function closeAllSliders
+ * @description Закрывает все слайдеры и скрывает оверлей.
+ */
 function closeAllSliders() {
     Object.values(sliders).forEach(slider => slider.classList.remove('open'));
     elements.overlay.classList.remove('active');
 }
 
-// Загрузка и отображение контента курса
+/**
+ * @function loadCourseContent
+ * @description Загружает содержание курса с сервера и рендерит его.
+ */
 async function loadCourseContent() {
     try {
         const chapters = await fetchData('/api/course-content');
@@ -84,6 +138,11 @@ async function loadCourseContent() {
     }
 }
 
+/**
+ * @function renderCourseContent
+ * @description Отрисовывает список глав курса.
+ * @param {Array<Object>} chapters - Массив объектов глав.
+ */
 function renderCourseContent(chapters) {
     elements.chaptersList.innerHTML = '';
     elements.lessonsList.innerHTML = '';
@@ -117,10 +176,21 @@ function showLessons(chapter) {
     }, 300);
 }
 
+/**
+ * @function formatLessonNumber
+ * @description Убирает завершающий ноль из номера урока.
+ * @param {string} order_number - Номер урока (строка).
+ * @returns {string} Отформатированный номер.
+ */
 function formatLessonNumber(order_number) {
     return order_number.replace(/0$/, '');
 }
 
+/**
+ * @function renderLessons
+ * @description Отрисовывает список уроков для главы.
+ * @param {Object} chapter - Объект главы, содержит массив lessons.
+ */
 function renderLessons(chapter) {
     elements.lessonsList.innerHTML = '';
     chapter.lessons.forEach(lesson => {
@@ -133,17 +203,21 @@ function renderLessons(chapter) {
     });
 }
 
-// Загрузка и отображение урока
+/**
+ * @function loadLesson
+ * @description Загружает и отображает содержимое выбранного урока.
+ * @param {Object} lesson - Объект урока.
+ */
 async function loadLesson(lesson) {
     try {
         const formattedNumber = formatLessonNumber(lesson.order_number);
         const scoreHTML = lesson.student_grade === 'Зачёт' ? `${lesson.student_grade}` : 'Вы ещё не проходили этот урок';
-    
-        document.getElementById('current-lesson-title').textContent = 
+
+        document.getElementById('current-lesson-title').textContent =
             `${formattedNumber} ${lesson.name} (${getLessonTypeName(lesson.type)}) - ${scoreHTML}`;
-        
+
         const { content } = await fetchData(`/api/lessons/${lesson.id}/content`);
-        
+
         elements.lessonContent.innerHTML = createLessonHTML(lesson, content);
         closeAllSliders();
     } catch {
@@ -165,6 +239,14 @@ function getLessonTypeName(type) {
     return types[type] || type;
 }
 
+/**
+ * @function createLessonHTML
+ * @description Оборачивает сгенерированный HTML-контент урока
+ * в контейнер с data-атрибутом lesson-id.
+ * @param {Object} lesson - Объект урока.
+ * @param {Object} content - Контент урока.
+ * @returns {string} HTML-строка.
+ */
 function createLessonHTML(lesson, content) {
     return `
         <div class="lesson-content">
@@ -173,6 +255,12 @@ function createLessonHTML(lesson, content) {
     `;
 }
 
+/**
+ * @function renderLessonContent
+ * @description Генерирует HTML по блокам контента урока.
+ * @param {Object} content - Контент урока с массивом blocks.
+ * @returns {string} HTML-строка.
+ */
 function renderLessonContent(content) {
     if (!content || !Array.isArray(content.blocks)) {
         return '<div class="lesson-content-container"><p>Контент урока отсутствует или некорректен</p></div>';
@@ -244,7 +332,10 @@ function renderBlock(block) {
     }
 }
 
-
+/**
+ * @function loadAccountInfo
+ * @description Загружает и отображает информацию об аккаунте студента.
+ */
 async function loadAccountInfo() {
     try {
         const accInfo = await fetchData('/api/account-info');
@@ -256,6 +347,11 @@ async function loadAccountInfo() {
     }
 }
 
+/**
+ * @function renderAccountInfo
+ * @description Отрисовывает карточку с информацией о пользователе и код для авторизации VR-устройства.
+ * @param {Object} user - Данные пользователя.
+ */
 async function renderAccountInfo(user) {
     const status = user.status_id == 2 ? 'Активен' : 'Ожидает активации';
     document.getElementById('account-info').innerHTML = `
@@ -264,13 +360,19 @@ async function renderAccountInfo(user) {
         <p><strong>Студент</strong></p>
         <p><strong>Статус - ${status}</strong></p>
     `;
-    
+
     // Загружаем VR-код из сессии
     if (user.role === 'student') {
         await loadVrCode();
     }
 }
 
+/**
+ * @function loadVrCode
+ * @description Асинхронно загружает VR-код с сервера и отображает его, если получен успешно.
+ * @throws {Error} Если не удаётся получить данные от сервера.
+ * @returns {Promise<void>}
+ */
 async function loadVrCode() {
     try {
         const { code, expiresIn } = await fetchData('/api/get-verify-code');
@@ -282,31 +384,41 @@ async function loadVrCode() {
     }
 }
 
-// Показ кода с таймером
+/**
+ * @function showVrCode
+ * @description Показывает VR-код и запускает обратный отсчёт времени действия кода.
+ * @param {string} code - Верификационный код, который нужно отобразить.
+ * @param {number} expiresIn - Время жизни кода в миллисекундах.
+ */
 function showVrCode(code, expiresIn) {
     elements.vrCodeElement.textContent = code;
     elements.vrCodeBlock.style.display = 'flex';
-    
+
     elements.timerElement.style.fontSize = '12px';
     elements.vrCodeBlock.appendChild(elements.timerElement);
-    
+
     const updateTimer = () => {
         const secondsLeft = Math.round(expiresIn / 1000);
         elements.timerElement.textContent = `Истекает через: ${secondsLeft} сек`;
         expiresIn -= 1000;
-        
+
         if (expiresIn <= 0) {
             elements.vrCodeBlock.style.display = 'none';
             clearInterval(interval);
         }
     };
-    
+
     const interval = setInterval(updateTimer, 1000);
     updateTimer();
 }
 
 
-// Управление чатом
+/**
+ * @function updateChatMessages
+ * @description Загружает и обновляет список сообщений текущего чата. Отображает сообщение об ошибке в случае неудачи.
+ * @throws {Error} Если не удаётся получить данные от сервера.
+ * @returns {Promise<void>}
+ */
 async function updateChatMessages() {
     try {
         const chatData = await fetchData('/api/chat');
@@ -320,7 +432,7 @@ async function updateChatMessages() {
         chatData.currentChat.messages.forEach(msg => {
             const isMyMessage = msg.senderId === chatData.currentChat.participants.sender.id;
             const senderName = isMyMessage ? 'Вы' : msg.senderName || 'Учитель';
-            
+
             const messageDiv = document.createElement('div');
             messageDiv.className = `chat-message ${isMyMessage ? 'my-message' : 'other-message'}`;
             messageDiv.innerHTML = `
@@ -339,20 +451,27 @@ async function updateChatMessages() {
     }
 }
 
+/**
+ * @function sendMessage
+ * @description Отправляет новое сообщение в чат и обновляет список сообщений.
+ * @param {Event} e - Событие отправки формы.
+ * @throws {Error} Если не удаётся отправить сообщение на сервер.
+ * @returns {Promise<void>}
+ */
 async function sendMessage(e) {
     e.preventDefault();
     const messageText = elements.messageInput.value.trim();
     if (!messageText) return;
 
     elements.messageInput.disabled = true;
-    
+
     try {
         await fetchData('/api/chat/message', {
             method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({message: messageText})
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: messageText })
         });
-        
+
         elements.messageInput.value = '';
         updateChatMessages();
     } catch (error) {
@@ -362,14 +481,19 @@ async function sendMessage(e) {
     }
 }
 
-// Выход из системы
+/**
+ * @function logOut
+ * @description Выполняет выход пользователя из системы и перенаправляет на главную страницу, если указан redirectUrl.
+ * @throws {Error} Если не удаётся выполнить выход с сервера.
+ * @returns {Promise<void>}
+ */
 async function logOut() {
     try {
         const result = await fetchData('/logout', {
             method: 'POST',
-            headers: {'Content-Type': 'application/json'}
+            headers: { 'Content-Type': 'application/json' }
         });
-        
+
         if (result.redirectUrl) {
             window.location.href = result.redirectUrl;
         }
@@ -378,7 +502,10 @@ async function logOut() {
     }
 }
 
-// Инициализация
+/**
+ * @function init
+ * @description Инициализирует интерфейс: навешивает обработчики событий, запускает таймер обновления чата, загружает данные пользователя и курса.
+ */
 function init() {
     // Обработчики событий
     elements.toggleSliderButton.addEventListener('click', () => toggleSlider('slider'));
@@ -386,17 +513,17 @@ function init() {
     elements.toggleAccountButton.addEventListener('click', () => toggleSlider('account_card'));
     elements.toggleChatButton.addEventListener('click', () => toggleSlider('chat_slider'));
     elements.overlay.addEventListener('click', closeAllSliders);
-    
+
     elements.backToChaptersButton.addEventListener('click', () => {
         elements.lessonsContainer.style.transform = 'translateX(100%)';
         elements.lessonsContainer.style.opacity = '0';
-    
+
         setTimeout(() => {
             elements.lessonsContainer.style.display = 'none';
             elements.backToChaptersButton.style.display = 'none';
             elements.chaptersList.style.display = 'block';
             elements.chaptersList.style.transform = 'translateX(-100%)';
-    
+
             setTimeout(() => {
                 elements.chaptersList.style.transform = 'translateX(40px)';
                 elements.chaptersList.style.opacity = '1';
@@ -413,6 +540,10 @@ function init() {
 
     // Обновление чата
     let chatUpdateInterval;
+    /**
+     * @function startChatUpdater
+     * @description Запускает периодическое обновление сообщений в чате при открытом окне чата.
+     */
     function startChatUpdater() {
         chatUpdateInterval = setInterval(() => {
             if (elements.chat_slider.classList.contains('open')) {

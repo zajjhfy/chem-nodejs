@@ -1,0 +1,19 @@
+{
+  "source": {
+    "include": ["model", "server.js", "views"],
+    "exclude": ["model/group.js", "model/user.js", "node_modules"]
+  },
+  "opts": {
+    "destination": "./docs",
+    "recurse": true,
+    "template": "node_modules/minami"
+  },
+  "plugins": [],
+  "templates": {
+    "cleverLinks": true,
+    "monospaceLinks": true,
+    "default": {
+      "includeDate": false
+    }
+  }
+}

@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>server.js - Documentation</title>
+
+    <script src="scripts/prettify/prettify.js"></script>
+    <script src="scripts/prettify/lang-css.js"></script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+<body>
+
+<input type="checkbox" id="nav-trigger" class="nav-trigger" />
+<label for="nav-trigger" class="navicon-button x">
+  <div class="navicon"></div>
+</label>
+
+<label for="nav-trigger" class="overlay"></label>
+
+<nav>
+    <li class="nav-link nav-home-link"><a href="index.html">Home</a></li><li class="nav-heading">Classes</li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="Chapter.html">Chapter</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="Chapter.html#addLesson">addLesson</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="Chapter.html#toHTML">toHTML</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="Chat.html">Chat</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="Chat.html#init">init</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="Chat.html#loadChat">loadChat</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="Chat.html#sendMessage">sendMessage</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="Chat.html#toJSON">toJSON</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="DataBase.html">DataBase</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="DataBase.html#authenticateUser">authenticateUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="DataBase.html#connectToDatabase">connectToDatabase</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="DataBase.html#getDataGroups">getDataGroups</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="DataBase.html#getDataUsers">getDataUsers</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="DataBase.html#withConnection">withConnection</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="Lesson.html">Lesson</a></span></li><li class="nav-heading">Modules</li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-Server.html">Server</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~DELETE/groups/:groupId">DELETE /groups/:groupId</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~DELETE/users/:userId">DELETE /users/:userId</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/account-info">GET /api/account-info</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/chat">GET /api/chat</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/course-content">GET /api/course-content</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/get-verify-code">GET /api/get-verify-code</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/get-verify-code">GET /api/get-verify-code</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/lessons/:lessonId/content">GET /api/lessons/:lessonId/content</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/teacher/grades">GET /api/teacher/grades</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/groups">GET /groups</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/users">GET /users</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~POST/api/chat/active">POST /api/chat/active</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~POST/api/chat/message">POST /api/chat/message</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~POST/api/lesson/complete">POST /api/lesson/complete</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~POST/login">POST /login</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~POST/logout">POST /logout</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~authenticateToken">authenticateToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~createGroup">createGroup</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~handleError">handleError</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~onServerError">onServerError</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~requireAuth">requireAuth</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~requireRole">requireRole</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~startServer">startServer</a></span></li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-adminMenuScript.html">adminMenuScript</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~addGroup">addGroup</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~deleteGroup">deleteGroup</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~deleteUser">deleteUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~fetchData">fetchData</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~logOut">logOut</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~renderGroups">renderGroups</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~renderUsers">renderUsers</a></span></li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-loginScript.html">loginScript</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-loginScript.html#~onDOMContentLoaded">onDOMContentLoaded</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-loginScript.html#~onSubmitLoginForm">onSubmitLoginForm</a></span></li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-mainMenuScript.html">mainMenuScript</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-mainMenuScript.html#~onDOMContentLoaded">onDOMContentLoaded</a></span></li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-studentKursScript.html">studentKursScript</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~closeAllSliders">closeAllSliders</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~createLessonHTML">createLessonHTML</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~fetchData">fetchData</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~formatLessonNumber">formatLessonNumber</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~init">init</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~loadAccountInfo">loadAccountInfo</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~loadCourseContent">loadCourseContent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~loadLesson">loadLesson</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~loadVrCode">loadVrCode</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~logOut">logOut</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~renderAccountInfo">renderAccountInfo</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~renderCourseContent">renderCourseContent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~renderLessonContent">renderLessonContent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~renderLessons">renderLessons</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~sendMessage">sendMessage</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~showVrCode">showVrCode</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~startChatUpdater">startChatUpdater</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~toggleSlider">toggleSlider</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~updateChatMessages">updateChatMessages</a></span></li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-teacherMenuScript.html">teacherMenuScript</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~closeAllSliders">closeAllSliders</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~createLessonHTML">createLessonHTML</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~fetchData">fetchData</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~formatLessonNumber">formatLessonNumber</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~init">init</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~loadAccountInfo">loadAccountInfo</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~loadCourseContent">loadCourseContent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~loadLesson">loadLesson</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~logOut">logOut</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~renderAccountInfo">renderAccountInfo</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~renderChatList">renderChatList</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~renderCourseContent">renderCourseContent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~renderLessonContent">renderLessonContent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~renderLessons">renderLessons</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~renderStudentResults">renderStudentResults</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~sendMessage">sendMessage</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~setupCollapsibleLesson">setupCollapsibleLesson</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~showLessons">showLessons</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~toggleSlider">toggleSlider</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~updateChatMessages">updateChatMessages</a></span></li>
+</nav>
+
+<div id="main">
+    
+    <h1 class="page-title">server.js</h1>
+    
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * @file server.js
+ * @module Server
+ * @description Основной серверный модуль для образовательной VR-платформы.
+ * @author Артём Зубарев
+ * @version 1.0.0
+ * @requires express
+ * @requires body-parser
+ * @requires express-session
+ * @requires compression
+ * @requires ./model/bd
+ * @requires ./model/user
+ * @requires ./model/group
+ * @requires ./config.json
+ * @requires ./model/chat
+ * @requires fs
+ * @requires path
+ * @requires jsonwebtoken
+ * @requires dotenv
+*/
+const express = require('express');
+const bodyParser = require('body-parser');
+const session = require('express-session');
+const compression = require('compression');
+const DataBase = require('./model/bd');
+const User = require('./model/user');
+const Group = require('./model/group');
+const config = require('./config.json');
+const Chat = require('./model/chat')
+const fs = require('fs');
+const path = require('path');
+const jwt = require('jsonwebtoken');
+/**
+ * Активные коды для авторизации в VR-режиме.
+ * @type {Map&lt;string, {userId: number, expiresAt: number}>}
+ */
+const activeVrCodes = new Map();
+/**
+ * Путь к файлу с контентом уроков.
+ * @constant {string}
+ */
+const LESSONS_CONTENT_PATH = path.join(__dirname, 'lessons.json');
+require('dotenv').config();
+
+/**
+ * Экземпляр Express-приложения.
+ * @type {express.Application}
+ */
+const app = express();
+/**
+ * Порт сервера (из переменных окружения или 3000 по умолчанию).
+ * @constant {number}
+ */
+const PORT = process.env.PORT || 3000;
+
+const db = new DataBase(config.dbConfig, config.sshConfig);
+
+// Настройка middleware
+app.use(bodyParser.json());
+app.use(express.static('views'));
+app.use(compression());
+
+// Настройка сессий
+app.use(session({
+    secret: process.env.SESSION_SECRET || 'default-secret-key',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        maxAge: 3 * 60 * 60 * 1000,
+        secure: false,
+        httpOnly: true
+    }
+}));
+
+/**
+ * Middleware для проверки аутентификации пользователя.
+ * @function
+ * @param {express.Request} req - Объект запроса
+ * @param {express.Response} res - Объект ответа
+ * @param {express.NextFunction} next - Функция перехода к следующему middleware
+ */
+function requireAuth(req, res, next) {
+    if (!req.session.user) {
+        return res.status(401).json({ error: 'Требуется авторизация' });
+    }
+    next();
+}
+
+/**
+ * Middleware для проверки роли пользователя.
+ * @function
+ * @param {string} role - Требуемая роль пользователя
+ * @returns {Function} Middleware функцию
+ */
+function requireRole(role) {
+    return (req, res, next) => {
+        if (req.session.user &amp;&amp; req.session.user.role === role) {
+            return next();
+        }
+        res.status(403).json({ error: 'Доступ запрещен' });
+    };
+}
+
+/**
+ * Проверяет JWT-токен из заголовка Authorization.
+ * @function
+ * @param {express.Request} req - Объект запроса
+ * @param {express.Response} res - Объект ответа
+ * @param {express.NextFunction} next - Функция перехода к следующему middleware
+ */
+function authenticateToken(req, res, next) {
+    const authHeader = req.headers['authorization'];
+    const token = authHeader &amp;&amp; authHeader.split(' ')[1];
+
+    if (!token) return res.sendStatus(401); // Нет токена
+
+    jwt.verify(token, 'VR_SECRET_KEY', (err, user) => {
+        if (err) return res.sendStatus(403); // Недействительный токен
+        req.user = user;
+        next();
+    });
+}
+
+/**
+ * Обработчик ошибок сервера.
+ * @function
+ * @param {express.Response} res - Объект ответа
+ * @param {Error} error - Объект ошибки
+ * @param {string} [message='Ошибка сервера'] - Сообщение об ошибке
+ */
+function handleError(res, error, message = 'Ошибка сервера') {
+    console.error(error);
+    res.status(500).json({ error: message });
+}
+
+// Маршруты
+app.get('/', (req, res) => {
+    res.redirect('/index.html');
+});
+
+/**
+ * Маршрут для входа пользователя.
+ * @name POST /login
+ * @function
+ * @param {string} login - Логин пользователя
+ * @param {string} password - Пароль пользователя
+ * @returns {Object} Результат аутентификации
+ */
+app.post('/login', async (req, res) => {
+    const { login, password } = req.body;
+    
+    try {
+        const userData = await db.authenticateUser(login, password);
+        if (!userData) {
+            return res.status(401).json({ error: 'Неверный логин или пароль' });
+        }
+
+        const user = User.fromJSON(userData);
+        req.session.user = user;
+        
+        let redirectUrl = '/index.html';
+        switch (user.role) {
+            case 'admin': redirectUrl = '/admin_menu.html'; break;
+            case 'teacher': redirectUrl = '/teacher_menu.html'; break;
+            case 'student': 
+                redirectUrl = '/student_kurs.html';
+                const vrCode = Math.floor(100000 + Math.random() * 900000).toString();
+                activeVrCodes.set(vrCode, {
+                    userId: user.id,
+                    expiresAt: Date.now() + 5 * 60 * 1000 // 5 минут
+                });
+                req.session.vrCode = vrCode;
+                req.session.vrCodeExpires = Date.now() + 5 * 60 * 1000;
+                console.log('Новый код:', vrCode);
+                break;
+        }
+        
+        res.json({ message: 'Вход успешен', redirectUrl });
+    } catch (error) {
+        handleError(res, error, 'Ошибка при аутентификации');
+    }
+});
+
+/**
+ * Генерирует 6-значный код для авторизации в VR-режиме.
+ * @name GET /api/get-verify-code
+ * @function
+ * @returns {Object} - Данные кода:
+ *   - {string|null} code - Код (если активен).
+ *   - {number} expiresIn - Время жизни (мс).
+ */
+app.post('/api/verify-code', (req, res) => {
+    const { code } = req.body;
+    
+    const codeData = activeVrCodes.get(code);
+    const sessionValid = req.session.vrCode === code &amp;&amp; 
+                         Date.now() &lt; req.session.vrCodeExpires;
+    
+    if ((!codeData || codeData.expiresAt &lt; Date.now()) &amp;&amp; !sessionValid) {
+        return res.status(400).json({ error: 'Неверный или просроченный код' });
+    }
+
+    const token = jwt.sign(
+        { userId: codeData?.userId || req.session.user.id },
+        'VR_SECRET_KEY',
+        { expiresIn: '7d' }
+    );
+
+    activeVrCodes.delete(code);
+    delete req.session.vrCode;
+    delete req.session.vrCodeExpires;
+
+    res.json({ token });
+});
+
+
+/**
+ * @name GET /api/get-verify-code
+ * @function 
+ * @description Получить 6-значный код подтверждения для VR-шлема для текущего пользователя.
+ * Возвращает код и время его действия (expiresIn).
+ * @route GET /api/get-verify-code
+ * @returns {Object} JSON объект с полями:
+ *  - code {string|null} - 6-значный код или null, если кода нет
+ *  - expiresIn {number} - время в миллисекундах до истечения кода или 0
+ */
+app.get('/api/get-verify-code', (req, res) => {
+    let userCode = null;
+    activeVrCodes.forEach((value, code) => {
+        if (value.userId === req.session.user.id) {
+            userCode = { code, expiresAt: value.expiresAt };
+        }
+    });
+    
+    res.json({
+        code: userCode?.code || null,
+        expiresIn: userCode ? userCode.expiresAt - Date.now() : 0
+    });
+});
+
+/**
+ * @name POST /api/lesson/complete
+ * @function 
+ * @description Отметить урок как завершённый с оценкой для аутентифицированного пользователя.
+ * @route POST /api/lesson/complete
+ * @param {Object} req.body - Тело запроса с данными урока
+ * @param {number} req.body.lessonId - ID урока
+ * @param {number} req.body.score - Оценка за урок
+ * @returns {Object} JSON объект с сообщением об успехе или ошибке
+ */
+app.post('/api/lesson/complete', authenticateToken, async (req, res) => {
+    const { lessonId, score } = req.body;
+    const userId = req.user.userId;
+
+    try {
+        const studentData = await db.getStudentChat(userId);
+
+        if (!studentData) {
+            return res.status(404).json({ message: 'Студент не найден' });
+        }
+
+        const studentId = studentData.student_id; 
+
+        await db.markLessonComplete(studentId, lessonId, score);
+        res.json({ message: 'Урок успешно завершён' });
+    } catch (err) {
+        handleError(res, err, 'Ошибка при отметке прохождения урока');
+    }
+});
+
+/**
+ * @name POST /logout
+ * @function 
+ * @description Выход из системы с уничтожением сессии.
+ * @route POST /logout
+ * @returns {Object} JSON объект с сообщением и URL для перенаправления
+ */
+app.post('/logout', (req, res) => {
+    req.session.destroy(err => {
+        if (err) {
+            return handleError(res, err, 'Ошибка при выходе');
+        }
+        res.clearCookie('connect.sid');
+        res.json({ message: 'Выход выполнен', redirectUrl: '/index.html' });
+    });
+});
+
+/**
+ * @name GET /admin_menu.html
+ * @function 
+ * @description Получить страницу админ-меню (доступно только после авторизации под админом).
+ * @route GET /admin_menu.html
+ */
+app.get('/admin_menu.html', requireAuth, requireRole('admin'), (req, res) => {
+    res.sendFile(__dirname + '/views/admin_menu.html');
+});
+
+/**
+ * @name GET /teacher_menu.html
+ * @function 
+ * @description Получить страницу меню преподавателя (доступно только после авторизации под преподавателем).
+ * @route GET /teacher_menu.html
+ */
+app.get('/teacher_menu.html', requireAuth, requireRole('teacher'), (req, res) => {
+    res.sendFile(__dirname + '/views/teacher_menu.html');
+});
+
+/**
+ * @name GET /student_main.html
+ * @function 
+ * @description Получить главную страницу студента (доступно только после авторизации под студентом).
+ * @route GET /student_main.html
+ */
+app.get('/student_main.html', requireAuth, requireRole('student'), (req, res) => {
+    res.sendFile(__dirname + '/views/student_kurs.html');
+});
+
+// API Routes
+/**
+ * @name GET /groups
+ * @function 
+ * @description Получить список групп (только для администраторов).
+ * @route GET /groups
+ * @returns {Object} JSON объект с массивом групп
+ */
+app.get('/groups', requireAuth, requireRole('admin'), async (req, res) => {
+    try {
+        const groupsData = await db.getDataGroups();
+        const groups = groupsData.map(groupData => Group.fromJSON(groupData));
+        res.json({ groups });
+    } catch (error) {
+        handleError(res, error, 'Ошибка при загрузке групп');
+    }
+});
+
+/**
+ * @function createGroup
+ * @description Создать новую группу (только для администраторов).
+ * @route POST /groups
+ * @param {Object} req.body - Тело запроса с названием группы
+ * @param {string} req.body.group_name - Название группы
+ * @returns {Object} JSON с сообщением и ID созданной группы
+ */
+app.post('/groups', requireAuth, requireRole('admin'), async (req, res) => {
+    const { group_name } = req.body;
+
+    if (!group_name) {
+        return res.status(400).json({ error: 'Название группы обязательно' });
+    }
+
+    try {
+        const result = await db.addGroup(group_name);
+        res.json({
+            message: `Группа "${group_name}" создана`,
+            groupId: result.insertId
+        });
+    } catch (error) {
+        handleError(res, error, 'Ошибка при создании группы');
+    }
+});
+
+/**
+ * @name DELETE /groups/:groupId
+ * @function 
+ * @description Удалить группу по ID (только для администраторов).
+ * @route DELETE /groups/:groupId
+ * @param {string} req.params.groupId - ID группы для удаления
+ * @returns {Object} JSON с сообщением об удалении или ошибке
+ */
+app.delete('/groups/:groupId', requireAuth, requireRole('admin'), async (req, res) => {
+    const { groupId } = req.params;
+    
+    try {
+        const result = await db.deleteGroup(groupId);
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ error: 'Группа не найдена' });
+        }
+        res.json({ message: `Группа с ID ${groupId} удалена` });
+    } catch (error) {
+        handleError(res, error, 'Ошибка при удалении группы');
+    }
+});
+
+/**
+ * @name GET /users
+ * @function 
+ * @description Получить список пользователей (только для администраторов).
+ * @route GET /users
+ * @returns {Object} JSON объект с массивом пользователей
+ */
+app.get('/users', requireAuth, requireRole('admin'), async (req, res) => {
+    try {
+        const usersData = await db.getDataUsers();
+        const users = usersData.map(userData => User.fromJSON(userData));
+        res.json({ users });
+    } catch (error) {
+        handleError(res, error, 'Ошибка при загрузке пользователей');
+    }
+});
+
+/**
+ * @name DELETE /users/:userId
+ * @function 
+ * @description Удалить пользователя по ID (только для администраторов).
+ * @route DELETE /users/:userId
+ * @param {string} req.params.userId - ID пользователя для удаления
+ * @returns {Object} JSON с сообщением об удалении или ошибке
+ */
+app.delete('/users/:userId', requireAuth, requireRole('admin'), async (req, res) => {
+    const { userId } = req.params;
+    
+    try {
+        const result = await db.deleteUser(userId);
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ error: 'Пользователь не найден' });
+        }
+        res.json({ message: `Пользователь с ID ${userId} удален` });
+    } catch (error) {
+        handleError(res, error, 'Ошибка при удалении пользователя');
+    }
+});
+
+/**
+ * @name GET /api/account-info
+ * @function 
+ * @description Получить информацию аккаунта текущего пользователя.
+ * @route GET /api/account-info
+ * @returns {Object} JSON с данными аккаунта пользователя
+ */
+app.get('/api/account-info', requireAuth, async (req, res) => {
+    try{
+        const studentId = req.session.user.id;
+
+        const result = await db.getAccountInfo(studentId);
+        res.json(result);
+    }catch{
+        console.error('Ошибка при получении данных пользователя:', error);
+        res.status(500).json({ error: 'Ошибка сервера' });
+    }
+});
+
+/**
+ * @name GET /api/course-content
+ * @function 
+ * @description Получить содержимое курса в зависимости от роли пользователя (студент или преподаватель).
+ * Студенты получают уроки с их оценками, преподаватели — список уроков.
+ * @route GET /api/course-content
+ * @returns {Array} JSON массив с главами и уроками
+ */
+app.get('/api/course-content', requireAuth, async (req, res) => {
+    try {
+        const role = req.session.user.role;
+        if (role === 'student'){
+            const studentId = req.session.user.id;
+        
+            const chapters = await db.getChapter();
+        
+            const result = await Promise.all(chapters.map(async chapter => {
+                const lessons = await db.getLessonsAndGrade(studentId, chapter.id);
+            
+                return {
+                    ...chapter,
+                    lessons: lessons.map(lesson => ({
+                        ...lesson,
+                        grade: lesson.student_grade 
+                    }))
+                };
+            }));
+            res.json(result);
+        } else if (role === 'teacher'){
+            const chapters = await db.getChapter();
+        
+            const result = await Promise.all(chapters.map(async chapter => {
+                const lessons = await db.getLessons(chapter.id);
+            
+                return {
+                    ...chapter,
+                    lessons
+                };
+            }));
+            res.json(result);
+        }
+        
+    } catch (error) {
+        console.error('Ошибка при загрузке курса:', error);
+        res.status(500).json({ error: 'Ошибка сервера' });
+    }
+});
+
+let lessonsContent = {};
+try {
+    lessonsContent = JSON.parse(fs.readFileSync(LESSONS_CONTENT_PATH, 'utf8'));
+    console.log('Контент уроков успешно загружен');
+} catch (error) {
+    console.error('Ошибка загрузки lessons.json:', error);
+    process.exit(1);
+}
+
+/**
+ * Возвращает контент урока по ID.
+ * @name GET /api/lessons/:lessonId/content
+ * @function
+ * @param {string} lessonId - ID урока.
+ * @param {string} [type=lecture] - Тип контента (lecture/practice).
+ * @returns {Object} - Контент урока:
+ *   - {boolean} success - Статус выполнения.
+ *   - {Object} content - Данные урока.
+ * @throws {404} - Контент не найден.
+ * @throws {500} - Ошибка сервера.
+ */
+app.get('/api/lessons/:lessonId/content', requireAuth, async (req, res) => {
+    try {
+        const { lessonId } = req.params;
+        const lessonType = req.query.type || 'lecture'; // Добавляем параметр type
+        
+        let content = null;
+        
+        // Проверяем наличие контента в соответствующем разделе
+        if (lessonsContent[lessonType] &amp;&amp; lessonsContent[lessonType][lessonId]) {
+            content = lessonsContent[lessonType][lessonId];
+        }
+        // Если не нашли, проверяем общую структуру
+        else if (lessonsContent.lecture &amp;&amp; lessonsContent.lecture[lessonId]) {
+            content = lessonsContent.lecture[lessonId];
+        }
+        else if (lessonsContent.lecture?.practice &amp;&amp; lessonsContent.lecture.practice[lessonId]) {
+            content = lessonsContent.lecture.practice[lessonId];
+        }
+        else {
+            for (const type in lessonsContent) {
+                if (lessonsContent[type][lessonId]) {
+                    content = lessonsContent[type][lessonId];
+                    break;
+                }
+            }
+        }
+
+        if (!content) {
+            return res.status(404).json({ error: 'Контент урока не найден' });
+        }
+
+        res.json({
+            success: true,
+            content: content
+        });
+    } catch (error) {
+        console.error('Ошибка при загрузке контента урока:', error);
+        res.status(500).json({ 
+            error: 'Ошибка сервера',
+            details: error.message 
+        });
+    }
+});
+
+/**
+ * @name GET /api/teacher/grades
+ * @function 
+ * @description Получить оценки студентов, связанных с преподавателем.
+ * Доступно только для роли "teacher".
+ * @route GET /api/teacher/grades
+ * @returns {Array} Массив оценок студентов в формате JSON
+ */
+app.get('/api/teacher/grades', requireAuth, requireRole('teacher'), async (req, res) => {
+    try {
+        const teacherId = req.session.user.id;
+        const gradesData = await db.getResultsOfStudents(teacherId);
+        res.json(gradesData);
+    } catch (error) {
+        handleError(res, error, 'Ошибка при получении оценок');
+    }
+});
+
+/**
+ * @name GET /api/chat
+ * @function 
+ * @description Получить текущий чат пользователя с инициализацией объекта Chat.
+ * Доступно только для аутентифицированных пользователей.
+ * @route GET /api/chat
+ * @returns {Object} JSON объект с данными чата
+ */
+app.get('/api/chat', requireAuth, async (req, res) => {
+    try {
+        const userId = req.session.user.id;
+
+        const chat = new Chat(userId);
+        await chat.init();
+
+        res.json(await chat.toJSON());
+
+    } catch (error) {
+        console.error('Ошибка при работе с чатом:', error);
+        res.status(500).json({
+            error: 'Ошибка сервера',
+            details: error.message
+        });
+    }
+});
+
+/**
+ * @name POST /api/chat/active
+ * @function 
+ * @description Установить активный чат по ID для текущего пользователя.
+ * Загружает выбранный чат.
+ * Доступно только для аутентифицированных пользователей.
+ * @route POST /api/chat/active
+ * @param {Object} req.body
+ * @param {string} req.body.chatId - ID чата для активации
+ * @returns {Object} JSON объект с успешным результатом и данными чата
+ */
+app.post('/api/chat/active', requireAuth, async (req, res) => {
+    const { chatId } = req.body;
+    const userId = req.session.user.id;
+
+    try {
+        const chat = new Chat(userId);
+        await chat.init();
+        await chat.loadChat(chatId);
+        
+        res.json({
+            success: true,
+            chat: await chat.toJSON()
+        });
+    } catch (error) {
+        console.error('Ошибка при смене чата:', error);
+        res.status(500).json({ 
+            error: 'Ошибка сервера',
+            details: error.message 
+        });
+    }
+});
+
+/**
+ * @name POST /api/chat/message
+ * @function 
+ * @description Отправить сообщение в активный чат пользователя.
+ * Если активный чат не выбран, загружает первый доступный.
+ * Доступно только для аутентифицированных пользователей.
+ * @route POST /api/chat/message
+ * @param {Object} req.body
+ * @param {string} req.body.message - Текст сообщения
+ * @returns {Object} JSON объект с успешным результатом и обновлёнными данными чата
+ * @throws {400} Если сообщение пустое
+ * @throws {404} Если нет доступных чатов
+ */
+app.post('/api/chat/message', requireAuth, async (req, res) => {
+    const { message } = req.body;
+    const senderId = req.session.user.id;
+
+    if (!message || typeof message !== 'string' || message.trim() === '') {
+        return res.status(400).json({ error: 'Сообщение не может быть пустым' });
+    }
+
+    try {
+        const chat = new Chat(senderId);
+        await chat.init();
+
+        if (!chat.activeChatId) {
+            if (chat.availableChats.length === 0) {
+                return res.status(404).json({ error: 'Нет доступных чатов' });
+            }
+            await chat.loadChat(chat.availableChats[0].chatId);
+        }
+
+        await chat.sendMessage(message.trim());
+        
+        res.json({
+            success: true,
+            chat: await chat.toJSON()
+        });
+    } catch (err) {
+        console.error('Ошибка при отправке сообщения:', err);
+        res.status(500).json({ 
+            error: 'Не удалось отправить сообщение',
+            details: err.message 
+        });
+    }
+});
+
+
+/**
+ * @function startServer
+ * @description Запускает сервер на указанном порту.
+ */
+const server = app.listen(PORT, () => {
+    console.log(`Сервер запущен на http://localhost:${PORT}`);
+});
+
+/**
+ * @function onServerError
+ * @description Обработчик ошибок сервера.
+ * При занятом порте выводит рекомендации.
+ * @param {Error} err - Ошибка сервера
+ * @listens server#error
+ */
+server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+        console.error(`Порт ${PORT} занят. Попробуйте:`);
+        console.error('1. Закрыть другие экземпляры сервера');
+        console.error(`2. Использовать другой порт: PORT=${PORT+1} npm start`);
+        console.error('3. Подождать 1-2 минуты');
+    } else {
+        console.error('Ошибка сервера:', err);
+    }
+    process.exit(1);
+});
+
+process.on('SIGINT', () => {
+    console.log('\nСервер завершает работу...');
+    server.close(() => process.exit());
+});</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<br class="clear">
+
+<footer>
+    Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.4</a> using the Minami theme.
+</footer>
+
+<script>prettyPrint();</script>
+<script src="scripts/linenumber.js"></script>
+</body>
+</html>

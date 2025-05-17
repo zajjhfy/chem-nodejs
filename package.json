@@ -4,6 +4,8 @@
   "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "docs": "jsdoc -c jsdoc.json",
+    "docs:serve": "npx serve docs",
     "start": "node server.js",
     "stop": "taskkill /f /im node.exe"
   },
@@ -13,14 +15,23 @@
   "description": "",
   "dependencies": {
     "body-parser": "^1.20.3",
+    "cli": "^1.0.1",
     "compression": "^1.7.5",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.21.1",
+    "express-jsdoc-swagger": "^1.8.0",
     "express-session": "^1.18.1",
+    "JSDoc": "npm:jsdoc@^4.0.4",
     "jsonwebtoken": "^9.0.2",
     "mysql2": "^3.11.4",
     "ssh2": "^1.16.0",
+    "taffydb": "^2.7.3",
     "tunnel-ssh": "^5.1.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.1",
+    "jsdoc": "^4.0.4",
+    "minami": "^1.2.3"
   }
 }

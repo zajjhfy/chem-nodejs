@@ -1,3 +1,16 @@
+/**
+ * @file admin_menu_script.js
+ * @module adminMenuScript
+ * @description Скрипт для страницы админской панели: управление данными пользователей и их групп.
+ * @author Артём Зубарев
+ * @version 1.0.0
+ */
+
+/**
+ * Загружает данные (пользователей или группы) с сервера
+ * @param {string} chosenCategory - Выбранная категория ('Users' или 'Groups')
+ * @returns {Promise<void>} - Возвращаем данные из сервера, исходя из выбранной категории
+ */
 async function fetchData(chosenCategory) {
     try {
         const endpoint = chosenCategory === 'Users' ? '/users' : '/groups';
@@ -16,8 +29,10 @@ async function fetchData(chosenCategory) {
     }
 }
 
-
-// Функция для рендера пользователей
+/**
+ * Отображает список пользователей
+ * @param {Array<Object>} data - Массив пользователей
+ */
 function renderUsers(data) {
     const container = document.getElementById('data-container');
     container.innerHTML = ''; // Очищаем контейнер
@@ -28,7 +43,7 @@ function renderUsers(data) {
 
         let groupsHtml = user.groups?.length ? `<p><strong>Группы:</strong> ${user.groups.join(', ')}</p>` : '';
         let role = '';
-        if(user.role ==='teacher'){role = 'Преподаватель';} else if (user.role ==='student'){ role = 'Студент';}
+        if (user.role === 'teacher') { role = 'Преподаватель'; } else if (user.role === 'student') { role = 'Студент'; }
         usersHTML += `
             <div class="user">
                 <div class="info">
@@ -80,6 +95,11 @@ function renderUsers(data) {
     });
 }
 
+/**
+ * Удаляет пользователя
+ * @param {number} userId - ID пользователя
+ * @returns {Promise<void>}
+ */
 async function deleteUser(userId) {
     try {
         const response = await fetch(`/deleteUser/${userId}`, {
@@ -100,7 +120,10 @@ async function deleteUser(userId) {
     }
 }
 
-// Функция для рендера групп
+/**
+ * Отрисовка списока учебных групп
+ * @param {Array<Object>} data - Массив учебных групп
+ */
 function renderGroups(data) {
     const container = document.getElementById('data-container');
     container.innerHTML = ''; // Очищаем контейнер
@@ -116,8 +139,8 @@ function renderGroups(data) {
                 </li>
             </div>
         `).join('');
-        
-        
+
+
         groupsHTML += `
             <div class="group">
                 <div class="info">
@@ -178,6 +201,11 @@ function renderGroups(data) {
     });
 }
 
+/**
+ * Создание новой учебной группы
+ * @param {string} group_name - Название группы
+ * @returns {Promise<void>}
+ */
 async function addGroup(group_name) {
     try {
         const response = await fetch('/addGroup', {
@@ -185,7 +213,7 @@ async function addGroup(group_name) {
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ group_name }) 
+            body: JSON.stringify({ group_name })
         });
 
         const result = await response.json();
@@ -202,6 +230,11 @@ async function addGroup(group_name) {
     }
 }
 
+/**
+ * Удаляет группу
+ * @param {number} groupId - ID группы
+ * @returns {Promise<void>}
+ */
 async function deleteGroup(groupId) {
     try {
         const response = await fetch(`/deleteGroup/${groupId}`, {
@@ -222,11 +255,16 @@ async function deleteGroup(groupId) {
     }
 }
 
-async function logOut(logoutBtn){
+/**
+ * Обрабатывает выход пользователя
+ * @param {HTMLElement} logoutBtn - Кнопка выхода
+ * @returns {Promise<void>}
+ */
+async function logOut(logoutBtn) {
     if (logoutBtn) {
         logoutBtn.addEventListener('click', async (e) => {
             e.preventDefault();
-            
+
             try {
                 const response = await fetch('/logout', {
                     method: 'POST',
@@ -236,7 +274,7 @@ async function logOut(logoutBtn){
                 });
 
                 const result = await response.json();
-                
+
                 if (response.ok) {
                     // Перенаправляем на страницу входа после успешного выхода
                     window.location.href = result.redirectUrl || '/index.html';
@@ -251,7 +289,9 @@ async function logOut(logoutBtn){
     }
 }
 
-// Инициализация
+/**
+ * Обработчик загрузки DOM
+ */
 document.addEventListener('DOMContentLoaded', () => {
     const users = document.getElementById('Users');
     const groups = document.getElementById('Groups');
@@ -269,7 +309,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const groupNameInput = document.getElementById('GroupName');
         const groupName = groupNameInput.value;
 
-        if (!groupName) {alert('Пожалуйста, введите название группы.'); return;}
+        if (!groupName) { alert('Пожалуйста, введите название группы.'); return; }
 
         await addGroup(groupName);
 

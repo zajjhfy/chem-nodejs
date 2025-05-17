@@ -1,7 +1,17 @@
 const DataBase = require('./bd.js');
 const config = require('./config.json');
-
+/**
+ * @file chat.js
+ * @class Chat
+ * @description Класс для работы с чатом между студентами и преподавателями
+ * @author Артём Зубарев
+ * @version 1.0.0
+ */
 class Chat {
+    /**
+     * Создает экземпляр Chat
+     * @param {number} userId - ID пользователя
+     */
     constructor(userId) {
         this._userId = userId; // ID пользователя
         this._userRole = null; // 'student' или 'teacher'
@@ -32,7 +42,10 @@ class Chat {
     get availableChats() { return this._availableChats; }
     get currentChat() { return this._currentChat; }
 
-    // Основной метод инициализации
+    /**
+     * Инициализирует чат (загружает данные пользователя и доступные чаты)
+     * @returns {Promise<void>}
+     */
     async init() {
         await this._getUserRole();
         
@@ -63,13 +76,31 @@ class Chat {
             const chats = await this.db.getTeacherChats(this._userId);
             this._availableChats = chats.map(chat => ({
                 chatId: chat.id,
-                participantId: chat.student_id,
-                participantName: chat.student_name
+                participantId: chat.student_user_id, 
+                participantName: chat.student_name,
+                groupId: chat.group_id 
             }));
+            
+            this._groupedChats = chats.reduce((groups, chat) => {
+                const groupId = chat.group_id || 'default';
+                if (!groups[groupId]) {
+                    groups[groupId] = {
+                        groupId,
+                        groupName: chat.group_name || 'Без группы',
+                        chats: []
+                    };
+                }
+                groups[groupId].chats.push(chat);
+                return groups;
+            }, {});
         }
     }
 
-    // Загрузка конкретного чата
+    /**
+     * Загружает указанный чат
+     * @param {number} chatId - ID чата
+     * @returns {Promise<void>}
+     */
     async loadChat(chatId) {
         const chatData = await this.db.getChatData(chatId);
         
@@ -96,7 +127,11 @@ class Chat {
         this._currentChat.messages = await this.db.getMessages(chatId);
     }
 
-    // Отправка сообщения
+    /**
+     * Отправляет сообщение в текущий чат
+     * @param {string} messageText - Текст сообщения
+     * @returns {Promise<void>}
+     */
     async sendMessage(messageText) {
         if (!this._activeChatId) {
             throw new Error('Чат не выбран');
@@ -108,6 +143,10 @@ class Chat {
         this._currentChat.messages = await this.db.getMessages(this._activeChatId);
     }
 
+    /**
+     * Преобразует данные чата в JSON
+     * @returns {Object} Данные чата
+     */
     toJSON() {
         return {
             userRole: this._userRole,

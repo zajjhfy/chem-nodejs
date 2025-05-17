@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>model/bd.js - Documentation</title>
+
+    <script src="scripts/prettify/prettify.js"></script>
+    <script src="scripts/prettify/lang-css.js"></script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+<body>
+
+<input type="checkbox" id="nav-trigger" class="nav-trigger" />
+<label for="nav-trigger" class="navicon-button x">
+  <div class="navicon"></div>
+</label>
+
+<label for="nav-trigger" class="overlay"></label>
+
+<nav>
+    <li class="nav-link nav-home-link"><a href="index.html">Home</a></li><li class="nav-heading">Classes</li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="Chapter.html">Chapter</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="Chapter.html#addLesson">addLesson</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="Chapter.html#toHTML">toHTML</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="Chat.html">Chat</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="Chat.html#init">init</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="Chat.html#loadChat">loadChat</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="Chat.html#sendMessage">sendMessage</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="Chat.html#toJSON">toJSON</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="DataBase.html">DataBase</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="DataBase.html#authenticateUser">authenticateUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="DataBase.html#connectToDatabase">connectToDatabase</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="DataBase.html#getDataGroups">getDataGroups</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="DataBase.html#getDataUsers">getDataUsers</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="DataBase.html#withConnection">withConnection</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="Lesson.html">Lesson</a></span></li><li class="nav-heading">Modules</li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-Server.html">Server</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~DELETE/groups/:groupId">DELETE /groups/:groupId</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~DELETE/users/:userId">DELETE /users/:userId</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/account-info">GET /api/account-info</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/chat">GET /api/chat</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/course-content">GET /api/course-content</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/get-verify-code">GET /api/get-verify-code</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/get-verify-code">GET /api/get-verify-code</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/lessons/:lessonId/content">GET /api/lessons/:lessonId/content</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/teacher/grades">GET /api/teacher/grades</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/groups">GET /groups</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/users">GET /users</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~POST/api/chat/active">POST /api/chat/active</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~POST/api/chat/message">POST /api/chat/message</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~POST/api/lesson/complete">POST /api/lesson/complete</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~POST/login">POST /login</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~POST/logout">POST /logout</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~authenticateToken">authenticateToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~createGroup">createGroup</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~handleError">handleError</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~onServerError">onServerError</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~requireAuth">requireAuth</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~requireRole">requireRole</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~startServer">startServer</a></span></li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-adminMenuScript.html">adminMenuScript</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~addGroup">addGroup</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~deleteGroup">deleteGroup</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~deleteUser">deleteUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~fetchData">fetchData</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~logOut">logOut</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~renderGroups">renderGroups</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~renderUsers">renderUsers</a></span></li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-loginScript.html">loginScript</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-loginScript.html#~onDOMContentLoaded">onDOMContentLoaded</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-loginScript.html#~onSubmitLoginForm">onSubmitLoginForm</a></span></li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-mainMenuScript.html">mainMenuScript</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-mainMenuScript.html#~onDOMContentLoaded">onDOMContentLoaded</a></span></li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-studentKursScript.html">studentKursScript</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~closeAllSliders">closeAllSliders</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~createLessonHTML">createLessonHTML</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~fetchData">fetchData</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~formatLessonNumber">formatLessonNumber</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~init">init</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~loadAccountInfo">loadAccountInfo</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~loadCourseContent">loadCourseContent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~loadLesson">loadLesson</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~loadVrCode">loadVrCode</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~logOut">logOut</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~renderAccountInfo">renderAccountInfo</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~renderCourseContent">renderCourseContent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~renderLessonContent">renderLessonContent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~renderLessons">renderLessons</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~sendMessage">sendMessage</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~showVrCode">showVrCode</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~startChatUpdater">startChatUpdater</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~toggleSlider">toggleSlider</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~updateChatMessages">updateChatMessages</a></span></li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-teacherMenuScript.html">teacherMenuScript</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~closeAllSliders">closeAllSliders</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~createLessonHTML">createLessonHTML</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~fetchData">fetchData</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~formatLessonNumber">formatLessonNumber</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~init">init</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~loadAccountInfo">loadAccountInfo</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~loadCourseContent">loadCourseContent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~loadLesson">loadLesson</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~logOut">logOut</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~renderAccountInfo">renderAccountInfo</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~renderChatList">renderChatList</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~renderCourseContent">renderCourseContent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~renderLessonContent">renderLessonContent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~renderLessons">renderLessons</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~renderStudentResults">renderStudentResults</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~sendMessage">sendMessage</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~setupCollapsibleLesson">setupCollapsibleLesson</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~showLessons">showLessons</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~toggleSlider">toggleSlider</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~updateChatMessages">updateChatMessages</a></span></li>
+</nav>
+
+<div id="main">
+    
+    <h1 class="page-title">model/bd.js</h1>
+    
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>const mysql = require('mysql2/promise');
+const { Client } = require('ssh2');
+/**
+ * @file bd.js
+ * @class DataBase
+ * @description Класс для работы с базой данных через SSH-туннель
+ * @author Артём Зубарев
+ * @version 1.0.0
+ */
+class DataBase {
+    /**
+     * Создает экземпляр DataBase
+     * @param {Object} dbConfig - Конфигурация базы данных
+     * @param {Object} sshConfig - Конфигурация SSH-соединения
+     */
+    constructor(dbConfig, sshConfig) {
+        this.dbConfig = dbConfig;
+        this.sshConfig = sshConfig;
+    }
+
+    /**
+     * Устанавливает соединение с базой данных через SSH
+     * @returns {Promise&lt;mysql2.Connection>} Подключение к MySQL
+     */
+    connectToDatabase() {
+        return new Promise((resolve, reject) => {
+            const conn = new Client();
+
+            conn.on('ready', () => {
+                conn.forwardOut('127.0.0.1', 3306, this.dbConfig.host, 3306, async (err, stream) => {
+                    if (err) {
+                        conn.end();
+                        return reject(err);
+                    }
+                    try {
+                        const dbConnection = await mysql.createConnection({
+                            ...this.dbConfig,
+                            stream: stream,
+                        });
+                        resolve(dbConnection);
+                    } catch (error) {
+                        conn.end();
+                        reject(error);
+                    }
+                });
+            }).on('error', (err) => {
+                reject(err);
+            }).connect(this.sshConfig);
+        });
+    }
+
+    /**
+     * Выполняет callback с подключением к БД, автоматически закрывая его после
+     * @param {Function} callback - Функция для выполнения с подключением
+     * @returns {Promise&lt;*>} Результат callback
+     */
+    async withConnection(callback) {
+        const connection = await this.connectToDatabase();
+        try {
+            return await callback(connection);
+        } finally {
+            await connection.end();
+        }
+    }
+
+    /**
+     * Аутентифицирует пользователя
+     * @param {string} login - Логин пользователя
+     * @param {string} password - Пароль пользователя
+     * @returns {Promise&lt;Object|null>} Данные пользователя или null
+     */
+    async authenticateUser(login, password) {
+        return this.withConnection(async (connection) => {
+            if (!login || !password) {
+                return null;
+            }
+
+            const [rows] = await connection.execute(
+                'SELECT * FROM Users WHERE email = ? AND password = ?',
+                [login, password]
+            );
+
+            if (rows.length > 0) {
+                const user = rows[0];
+                return {
+                    id: user.id,
+                    email: user.email,
+                    name: user.name,
+                    role: user.role,
+                };
+            }
+
+            return null;
+        });
+    }
+
+    async markLessonComplete(studentId, lessonId, grade){
+        return this.withConnection(async (connection) => {
+            const[lesson] = await connection.execute(
+                `UPDATE StudentLessonResults
+                    SET grade = ?
+                    WHERE lesson_id = ? AND student_id = ?;`,
+                    [grade, lessonId, studentId]);
+            return lesson;
+        });
+    }
+
+    /**
+     * Метод получения всех пользователей ИС
+     * @returns {Promise&lt;Object|null>} Массив со всеми пользователями и их данными или null
+     */
+    async getDataUsers() {
+        return this.withConnection(async (connection) => {
+            const [users] = await connection.execute(
+                `SELECT 
+                    u.id,
+                    u.email,
+                    u.name,
+                    us.name AS status,
+                    u.role,
+                    JSON_ARRAYAGG(g.name) AS \`groups\`
+                FROM 
+                    Users u
+                LEFT JOIN 
+                    UserStatuses us ON u.status_id = us.id
+                LEFT JOIN 
+                    Students s ON u.id = s.user_id
+                LEFT JOIN 
+                    TeacherGroups tg ON u.id = tg.teacher_id
+                LEFT JOIN 
+                    \`Groups\` g ON g.id = s.group_id OR g.id = tg.group_id
+                GROUP BY 
+                    u.id
+                LIMIT 0, 1000;`
+            );
+
+            return users;
+        });
+    }
+
+    /**
+     * Метод получения всех учебных групп ИС
+     * @returns {Promise&lt;Object|null>} Массив со всеми учебными группами их преподавателем и студентами или null
+     */
+    async getDataGroups() {
+        return this.withConnection(async (connection) => {
+            const [groups] = await connection.execute(
+                `SELECT 
+                    g.id AS group_id,
+                    g.name AS group_name,
+                    JSON_OBJECT(
+                        'id', MAX(t.id),
+                        'name', MAX(t.name),
+                        'email', MAX(t.email),
+                        'status', MAX(us.name)
+                    ) AS teacher,
+                    JSON_ARRAYAGG(
+                        JSON_OBJECT(
+                            'id', s_u.id,
+                            'name', s_u.name,
+                            'email', s_u.email,
+                            'status', sus.name
+                        )
+                    ) AS students
+                FROM 
+                    \`Groups\` g
+                LEFT JOIN 
+                    TeacherGroups tg ON g.id = tg.group_id
+                LEFT JOIN 
+                    Users t ON tg.teacher_id = t.id
+                LEFT JOIN 
+                    UserStatuses us ON t.status_id = us.id
+                LEFT JOIN 
+                    Students s ON g.id = s.group_id
+                LEFT JOIN 
+                    Users s_u ON s.user_id = s_u.id
+                LEFT JOIN 
+                    UserStatuses sus ON s_u.status_id = sus.id
+                GROUP BY 
+                    g.id, g.name;`
+            );
+
+            return groups;
+        });
+    }
+
+    async activateUser(userId) {
+        return this.withConnection(async (connection) => {
+            const [update] = await connection.execute(
+                `UPDATE Users SET status_id = 2 WHERE id = ?`,
+                [userId]
+            );
+            return update;
+        });
+    }
+
+    async deleteUser(userId) {
+        return this.withConnection(async (connection) => {
+            const [result] = await connection.execute(
+                `DELETE FROM Users WHERE id = ?;`,
+                [userId]
+            );
+            return result;
+        });
+    }
+
+    async updateUser(id, { name, email, groupId, password }) {
+        return this.withConnection(async (connection) => {
+            console.log('Обновление данных пользователя:', { name, email, groupId, password });
+
+            const queryUser = password
+                ? `UPDATE Users SET name = ?, email = ?, password = ? WHERE id = ?`
+                : `UPDATE Users SET name = ?, email = ? WHERE id = ?`;
+
+            const paramsUser = password
+                ? [name, email, password, id]
+                : [name, email, id];
+
+            await connection.execute(queryUser, paramsUser);
+
+            return { message: 'Данные пользователя обновлены успешно' };
+        });
+    }
+
+    async addGroup(group_name){
+        return this.withConnection(async(connection) => {
+            const [result] = await connection.execute(`INSERT INTO \`Groups\` (name) VALUES (?)`,
+            [group_name]    
+            );
+            return result;
+        });
+    }
+
+    async deleteGroup(groupId) {
+        return this.withConnection(async (connection) => {
+            const [result] = await connection.execute(
+                `DELETE FROM \`Groups\` WHERE id = ?`,
+                [groupId]
+            );
+            return result;
+        });
+    }
+
+    async getChapter(){
+        return this.withConnection(async (connection) =>{
+            const [result] = await connection.execute(`SELECT * FROM Chapters ORDER BY order_number`);
+            return result;
+        })
+        
+    }
+
+    async getLessonsAndGrade(studentId, chapter) {
+        return this.withConnection(async (connection) => {
+            const [result] = await connection.execute(`
+                SELECT 
+                    l.id, l.name, l.order_number, 
+                    lt.name as type,
+                    l.description,
+                    IFNULL(sr.grade, 'Не зачёт') AS student_grade, 
+                    sr.completed_at
+                FROM Lessons l
+                JOIN LessonTypes lt ON l.type_id = lt.id
+                LEFT JOIN StudentLessonResults sr ON 
+                    l.id = sr.lesson_id AND sr.student_id = ?
+                WHERE l.chapter_id = ?
+                ORDER BY l.order_number
+            `, [studentId, chapter]);
+    
+            return result;
+        });
+    }
+
+    async getLessons(chapter) {
+        return this.withConnection(async (connection) => {
+            const [result] = await connection.execute(`
+                SELECT 
+                    l.id, l.name, l.order_number, 
+                    lt.name as type
+                FROM Lessons l
+                JOIN LessonTypes lt ON l.type_id = lt.id
+                WHERE l.chapter_id = ?
+                ORDER BY l.order_number
+            `, [chapter]);
+    
+            return result;
+        });
+    }
+
+    async getResultsOfStudents(teacherId) {
+        return this.withConnection(async (connection) => {
+            const [rows] = await connection.execute(`
+                SELECT 
+                    l.id AS lesson_id,
+                    l.name AS lesson_name,
+                    g.id AS group_id,
+                    g.name AS group_name,
+                    u.id AS student_id,
+                    u.name AS student_name,
+                    IFNULL(slr.grade, 'Нет оценки') AS grade,
+                    slr.completed_at AS grade_date
+                FROM 
+                    Lessons l
+                CROSS JOIN 
+                    \`Groups\` g
+                JOIN 
+                    TeacherGroups tg ON g.id = tg.group_id AND tg.teacher_id = ?
+                LEFT JOIN 
+                    Students s ON g.id = s.group_id
+                LEFT JOIN 
+                    Users u ON s.user_id = u.id
+                LEFT JOIN 
+                    StudentLessonResults slr ON s.id = slr.student_id AND slr.lesson_id = l.id
+                ORDER BY 
+                    l.id, g.name, u.name;
+            `, [teacherId]);
+    
+            const result = {};
+            
+            rows.forEach(row => {
+                const lessonId = row.lesson_id;
+                const groupId = row.group_id;
+                
+                if (!result[lessonId]) {
+                    result[lessonId] = {
+                        lesson_id: lessonId,
+                        lesson_name: row.lesson_name,
+                        groups: {}
+                    };
+                }
+                
+                if (!result[lessonId].groups[groupId]) {
+                    result[lessonId].groups[groupId] = {
+                        group_id: groupId,
+                        group_name: row.group_name,
+                        students: []
+                    };
+                }
+                
+                if (row.student_id) {
+                    result[lessonId].groups[groupId].students.push({
+                        student_id: row.student_id,
+                        name: row.student_name,
+                        grade: row.grade,
+                        grade_date: row.grade_date
+                    });
+                }
+            });
+    
+            return Object.values(result).map(lesson => ({
+                ...lesson,
+                groups: Object.values(lesson.groups)
+            }));
+        });
+    }
+
+    async getAccountInfo(userId){
+        return this.withConnection(async (connection) =>{
+            const [result] = await connection.execute(`SELECT * FROM Users WHERE id = ?;`, [userId]);
+            return result;
+        })
+    }
+
+    async getStudentChat(studentUserId) {
+        return this.withConnection(async (conn) => {
+            const [result] = await conn.execute(`
+                SELECT c.id, c.teacher_id, u.name as teacher_name
+                FROM Chats c
+                JOIN Users u ON c.teacher_id = u.id
+                WHERE c.student_id = (SELECT id FROM Students WHERE user_id = ?)
+                LIMIT 1
+            `, [studentUserId]);
+            return result[0] || null;
+        });
+    }
+
+    async getTeacherChats(teacherId) {
+        return this.withConnection(async (conn) => {
+            const [result] = await conn.execute(`
+                SELECT 
+                    c.id, 
+                    c.student_id, 
+                    s.user_id as student_user_id,
+                    u.name as student_name,
+                    s.id as student_db_id,
+                    g.id as group_id,
+                    g.name as group_name
+                FROM Chats c
+                JOIN Students s ON c.student_id = s.id
+                JOIN Users u ON s.user_id = u.id
+                LEFT JOIN \`Groups\` g ON s.group_id = g.id
+                WHERE c.teacher_id = ?
+                ORDER BY g.name, u.name
+            `, [teacherId]);
+            return result;
+        });
+    }
+
+    async getChatData(chatId) {
+        return this.withConnection(async (conn) => {
+            const [result] = await conn.execute(`
+                SELECT 
+                    c.id,
+                    c.teacher_id,
+                    c.student_id,
+                    s.id as student_db_id,
+                    s.user_id as student_user_id
+                FROM Chats c
+                LEFT JOIN Students s ON c.student_id = s.id
+                WHERE c.id = ?
+                LIMIT 1
+            `, [chatId]);
+            return result[0] || null;
+        });
+    }
+
+    async getMessages(chatId){
+        return this.withConnection(async (connection) =>{
+            const [result] = await connection.execute(`
+                SELECT m.*, u.name AS sender_name, u.role AS sender_role
+                    FROM Messages m
+                    JOIN Users u ON m.sender_id = u.id
+                WHERE m.chat_id = ?
+                ORDER BY m.sent_at ASC;`, [chatId]);
+            return result;
+        })
+    }
+
+    async saveMessage(chatId, senderId, message) {
+        return this.withConnection(async (connection) => {
+            const [result] = await connection.execute(`
+                INSERT INTO Messages (chat_id, sender_id, message)
+                VALUES (?, ?, ?)
+            `, [chatId, senderId, message]);
+
+            await connection.execute(`
+                UPDATE Chats 
+                SET last_message_at = CURRENT_TIMESTAMP
+                WHERE id = ?
+            `, [chatId]);
+
+            return result;
+        });
+    }
+}
+
+module.exports = DataBase;</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<br class="clear">
+
+<footer>
+    Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.4</a> using the Minami theme.
+</footer>
+
+<script>prettyPrint();</script>
+<script src="scripts/linenumber.js"></script>
+</body>
+</html>

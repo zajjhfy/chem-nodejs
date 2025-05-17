@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>views/student_kurs_script.js - Documentation</title>
+
+    <script src="scripts/prettify/prettify.js"></script>
+    <script src="scripts/prettify/lang-css.js"></script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+<body>
+
+<input type="checkbox" id="nav-trigger" class="nav-trigger" />
+<label for="nav-trigger" class="navicon-button x">
+  <div class="navicon"></div>
+</label>
+
+<label for="nav-trigger" class="overlay"></label>
+
+<nav>
+    <li class="nav-link nav-home-link"><a href="index.html">Home</a></li><li class="nav-heading">Classes</li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="Chapter.html">Chapter</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="Chapter.html#addLesson">addLesson</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="Chapter.html#toHTML">toHTML</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="Chat.html">Chat</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="Chat.html#init">init</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="Chat.html#loadChat">loadChat</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="Chat.html#sendMessage">sendMessage</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="Chat.html#toJSON">toJSON</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="DataBase.html">DataBase</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="DataBase.html#authenticateUser">authenticateUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="DataBase.html#connectToDatabase">connectToDatabase</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="DataBase.html#getDataGroups">getDataGroups</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="DataBase.html#getDataUsers">getDataUsers</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="DataBase.html#withConnection">withConnection</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="Lesson.html">Lesson</a></span></li><li class="nav-heading">Modules</li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-Server.html">Server</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~DELETE/groups/:groupId">DELETE /groups/:groupId</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~DELETE/users/:userId">DELETE /users/:userId</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/account-info">GET /api/account-info</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/chat">GET /api/chat</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/course-content">GET /api/course-content</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/get-verify-code">GET /api/get-verify-code</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/get-verify-code">GET /api/get-verify-code</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/lessons/:lessonId/content">GET /api/lessons/:lessonId/content</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/api/teacher/grades">GET /api/teacher/grades</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/groups">GET /groups</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~GET/users">GET /users</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~POST/api/chat/active">POST /api/chat/active</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~POST/api/chat/message">POST /api/chat/message</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~POST/api/lesson/complete">POST /api/lesson/complete</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~POST/login">POST /login</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~POST/logout">POST /logout</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~authenticateToken">authenticateToken</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~createGroup">createGroup</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~handleError">handleError</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~onServerError">onServerError</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~requireAuth">requireAuth</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~requireRole">requireRole</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-Server.html#~startServer">startServer</a></span></li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-adminMenuScript.html">adminMenuScript</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~addGroup">addGroup</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~deleteGroup">deleteGroup</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~deleteUser">deleteUser</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~fetchData">fetchData</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~logOut">logOut</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~renderGroups">renderGroups</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-adminMenuScript.html#~renderUsers">renderUsers</a></span></li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-loginScript.html">loginScript</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-loginScript.html#~onDOMContentLoaded">onDOMContentLoaded</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-loginScript.html#~onSubmitLoginForm">onSubmitLoginForm</a></span></li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-mainMenuScript.html">mainMenuScript</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-mainMenuScript.html#~onDOMContentLoaded">onDOMContentLoaded</a></span></li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-studentKursScript.html">studentKursScript</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~closeAllSliders">closeAllSliders</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~createLessonHTML">createLessonHTML</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~fetchData">fetchData</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~formatLessonNumber">formatLessonNumber</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~init">init</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~loadAccountInfo">loadAccountInfo</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~loadCourseContent">loadCourseContent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~loadLesson">loadLesson</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~loadVrCode">loadVrCode</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~logOut">logOut</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~renderAccountInfo">renderAccountInfo</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~renderCourseContent">renderCourseContent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~renderLessonContent">renderLessonContent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~renderLessons">renderLessons</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~sendMessage">sendMessage</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~showVrCode">showVrCode</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~startChatUpdater">startChatUpdater</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~toggleSlider">toggleSlider</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-studentKursScript.html#~updateChatMessages">updateChatMessages</a></span></li><li class="nav-heading"><span class="nav-item-type type-module">M</span><span class="nav-item-name"><a href="module-teacherMenuScript.html">teacherMenuScript</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~closeAllSliders">closeAllSliders</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~createLessonHTML">createLessonHTML</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~fetchData">fetchData</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~formatLessonNumber">formatLessonNumber</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~init">init</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~loadAccountInfo">loadAccountInfo</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~loadCourseContent">loadCourseContent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~loadLesson">loadLesson</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~logOut">logOut</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~renderAccountInfo">renderAccountInfo</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~renderChatList">renderChatList</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~renderCourseContent">renderCourseContent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~renderLessonContent">renderLessonContent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~renderLessons">renderLessons</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~renderStudentResults">renderStudentResults</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~sendMessage">sendMessage</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~setupCollapsibleLesson">setupCollapsibleLesson</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~showLessons">showLessons</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~toggleSlider">toggleSlider</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="module-teacherMenuScript.html#~updateChatMessages">updateChatMessages</a></span></li>
+</nav>
+
+<div id="main">
+    
+    <h1 class="page-title">views/student_kurs_script.js</h1>
+    
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * @file student_kurs_script.js
+ * @module studentKursScript
+ * @description Скрипт для страницы курса студента: управление слайдами, уроками, чатом и подтверждением VR-кода.
+ * @author Артём Зубарев
+ * @version 1.0.0
+ */
+
+/**
+ * @typedef {Object} Elements
+ * @property {HTMLElement} toggleSliderButton
+ * @property {HTMLElement} toggleNotesButton
+ * @property {HTMLElement} toggleAccountButton
+ * @property {HTMLElement} toggleChatButton
+ * @property {HTMLElement} slider
+ * @property {HTMLElement} account_card
+ * @property {HTMLElement} chat_slider
+ * @property {HTMLElement} notesSlider
+ * @property {HTMLElement} overlay
+ * @property {HTMLElement} chaptersList
+ * @property {HTMLElement} lessonsContainer
+ * @property {HTMLElement} lessonsList
+ * @property {HTMLElement} backToChaptersButton
+ * @property {HTMLElement} lessonContent
+ * @property {HTMLElement} mainContainer
+ * @property {HTMLElement} logoutBtn
+ * @property {HTMLElement} messagesContainer
+ * @property {HTMLInputElement} messageInput
+ * @property {HTMLFormElement} chatForm
+ * @property {HTMLElement} vrCodeBlock
+ * @property {HTMLElement} vrCodeElement
+ * @property {HTMLElement} timerElement
+ */
+
+/**
+ * @type {Elements}
+ * @description Ссылка на все ключевые элементы страницы.
+ */
+const elements = {
+    toggleSliderButton: document.getElementById('toggle-slider'),
+    toggleNotesButton: document.getElementById('toggle-notes'),
+    toggleAccountButton: document.getElementById('account-button'),
+    toggleChatButton: document.getElementById('chat-button'),
+    slider: document.getElementById('slider'),
+    account_card: document.getElementById('account-card'),
+    chat_slider: document.getElementById('chat'),
+    notesSlider: document.getElementById('notes-slider'),
+    overlay: document.getElementById('overlay'),
+    chaptersList: document.getElementById('chapters-list'),
+    lessonsContainer: document.getElementById('lessons-container'),
+    lessonsList: document.getElementById('lessons-list'),
+    backToChaptersButton: document.getElementById('back-to-chapters'),
+    lessonContent: document.getElementById('lesson-content'),
+    mainContainer: document.getElementById('main-container'),
+    logoutBtn: document.getElementById('logout'),
+    messagesContainer: document.getElementById('messages'),
+    messageInput: document.getElementById('message-text'),
+    chatForm: document.getElementById('chat-form'),
+    vrCodeBlock: document.getElementById('vr-code-block'),
+    vrCodeElement: document.getElementById('vr-code'),
+    timerElement: document.createElement('div')
+};
+
+/**
+ * Универсальная функция получения данных от сервера
+ * @param {string} url - URL API-запроса
+ * @param {RequestInit} [options={}] - Настройки запроса (опционально)
+ * @returns {Promise&lt;any>} - Результат ответа в JSON
+ */
+async function fetchData(url, options = {}) {
+    try {
+        const response = await fetch(url, {
+            credentials: 'include',
+            ...options
+        });
+        
+        if (!response.ok) throw new Error(`Ошибка загрузки: ${response.status}`);
+        return await response.json();
+    } catch (error) {
+        console.error(`Ошибка при запросе к ${url}:`, error);
+        throw error;
+    }
+}
+
+/** @type {Object&lt;string, HTMLElement>} */
+const sliders = {
+    slider: elements.slider,
+    notesSlider: elements.notesSlider,
+    account_card: elements.account_card,
+    chat_slider: elements.chat_slider
+};
+
+/**
+ * @function toggleSlider
+ * @description Открывает или закрывает указанный слайдер, закрывая все остальные.
+ * При открытии чат-слайдера автоматически обновляет сообщения.
+ * @param {'slider'|'account_card'|'chat_slider'} sliderName - Имя слайдера.
+ */
+function toggleSlider(sliderName) {
+    // Закрываем все слайдеры кроме текущего
+    Object.entries(sliders).forEach(([name, slider]) => {
+        if (name === sliderName) {
+            slider.classList.toggle('open');
+        } else {
+            slider.classList.remove('open');
+        }
+    });
+
+    // Управляем overlay
+    const isAnyOpen = Object.values(sliders).some(s => s.classList.contains('open'));
+    elements.overlay.classList.toggle('active', isAnyOpen);
+    
+    // Обновляем чат если он открыт
+    if (sliderName === 'chat_slider' &amp;&amp; sliders.chat_slider.classList.contains('open')) {
+        updateChatMessages();
+    }
+}
+
+/**
+ * @function closeAllSliders
+ * @description Закрывает все слайдеры и скрывает оверлей.
+ */
+function closeAllSliders() {
+    Object.values(sliders).forEach(slider => slider.classList.remove('open'));
+    elements.overlay.classList.remove('active');
+}
+
+/**
+ * @function loadCourseContent
+ * @description Загружает содержание курса с сервера и рендерит его.
+ */
+async function loadCourseContent() {
+    try {
+        const chapters = await fetchData('/api/course-content');
+        renderCourseContent(chapters);
+    } catch {
+        elements.mainContainer.innerHTML = '&lt;p>Ошибка загрузки курса&lt;/p>';
+    }
+}
+
+/**
+ * @function renderCourseContent
+ * @description Отрисовывает список глав курса.
+ * @param {Array&lt;Object>} chapters - Массив объектов глав.
+ */
+function renderCourseContent(chapters) {
+    elements.chaptersList.innerHTML = '';
+    elements.lessonsList.innerHTML = '';
+    elements.backToChaptersButton.style.display = 'none';
+
+    chapters.forEach(chapter => {
+        const chapterItem = document.createElement('li');
+        chapterItem.className = 'chapter-item';
+        chapterItem.textContent = `${chapter.order_number}. ${chapter.name}`;
+        chapterItem.addEventListener('click', () => showLessons(chapter));
+        elements.chaptersList.appendChild(chapterItem);
+    });
+}
+
+function showLessons(chapter) {
+    elements.chaptersList.style.transform = 'translateX(-100%)';
+    elements.chaptersList.style.opacity = '0';
+
+    setTimeout(() => {
+        elements.chaptersList.style.display = 'none';
+        elements.lessonsContainer.style.display = 'block';
+        elements.backToChaptersButton.style.display = 'block';
+        elements.lessonsContainer.style.transform = 'translateX(100%)';
+
+        setTimeout(() => {
+            elements.lessonsContainer.style.transform = 'translateX(0)';
+            elements.lessonsContainer.style.opacity = '1';
+        }, 50);
+
+        renderLessons(chapter);
+    }, 300);
+}
+
+/**
+ * @function formatLessonNumber
+ * @description Убирает завершающий ноль из номера урока.
+ * @param {string} order_number - Номер урока (строка).
+ * @returns {string} Отформатированный номер.
+ */
+function formatLessonNumber(order_number) {
+    return order_number.replace(/0$/, '');
+}
+
+/**
+ * @function renderLessons
+ * @description Отрисовывает список уроков для главы.
+ * @param {Object} chapter - Объект главы, содержит массив lessons.
+ */
+function renderLessons(chapter) {
+    elements.lessonsList.innerHTML = '';
+    chapter.lessons.forEach(lesson => {
+        const lessonItem = document.createElement('li');
+        lessonItem.className = 'lesson-item';
+        const formattedNumber = formatLessonNumber(lesson.order_number);
+        lessonItem.textContent = `${formattedNumber} ${lesson.name} (${getLessonTypeName(lesson.type)})`;
+        lessonItem.addEventListener('click', () => loadLesson(lesson));
+        elements.lessonsList.appendChild(lessonItem);
+    });
+}
+
+/**
+ * @function loadLesson
+ * @description Загружает и отображает содержимое выбранного урока.
+ * @param {Object} lesson - Объект урока.
+ */
+async function loadLesson(lesson) {
+    try {
+        const formattedNumber = formatLessonNumber(lesson.order_number);
+        const scoreHTML = lesson.student_grade === 'Зачёт' ? `${lesson.student_grade}` : 'Вы ещё не проходили этот урок';
+    
+        document.getElementById('current-lesson-title').textContent = 
+            `${formattedNumber} ${lesson.name} (${getLessonTypeName(lesson.type)}) - ${scoreHTML}`;
+        
+        const { content } = await fetchData(`/api/lessons/${lesson.id}/content`);
+        
+        elements.lessonContent.innerHTML = createLessonHTML(lesson, content);
+        closeAllSliders();
+    } catch {
+        elements.lessonContent.innerHTML = `
+            &lt;div class="lesson-error">
+                &lt;p>Произошла ошибка при загрузке урока&lt;/p>
+                &lt;button class="retry-button" onclick="loadLesson(${JSON.stringify(lesson)})">Попробовать снова&lt;/button>
+            &lt;/div>
+        `;
+    }
+}
+
+function getLessonTypeName(type) {
+    const types = {
+        "lecture": "Лекция",
+        "practice": "Практика",
+        "test": "Тест"
+    };
+    return types[type] || type;
+}
+
+/**
+ * @function createLessonHTML
+ * @description Оборачивает сгенерированный HTML-контент урока
+ * в контейнер с data-атрибутом lesson-id.
+ * @param {Object} lesson - Объект урока.
+ * @param {Object} content - Контент урока.
+ * @returns {string} HTML-строка.
+ */
+function createLessonHTML(lesson, content) {
+    return `
+        &lt;div class="lesson-content">
+            ${renderLessonContent(content, lesson.type)}
+        &lt;/div>
+    `;
+}
+
+/**
+ * @function renderLessonContent
+ * @description Генерирует HTML по блокам контента урока.
+ * @param {Object} content - Контент урока с массивом blocks.
+ * @returns {string} HTML-строка.
+ */
+function renderLessonContent(content) {
+    if (!content || !Array.isArray(content.blocks)) {
+        return '&lt;div class="lesson-content-container">&lt;p>Контент урока отсутствует или некорректен&lt;/p>&lt;/div>';
+    }
+
+    const html = content.blocks.map(renderBlock).join('');
+    return `&lt;div class="lesson-content-container">${html}&lt;/div>`;
+}
+
+function renderBlock(block) {
+    switch (block.type) {
+        case 'title':
+            return `&lt;h1 class="lesson-title">${block.content}&lt;/h1>`;
+        case 'text':
+            return `&lt;p>${block.content}&lt;/p>`;
+        case 'list':
+            return `&lt;ul class="lesson-list">${block.items.map(item => `&lt;li>${item}&lt;/li>`).join('')}&lt;/ul>`;
+        case 'reaction_types':
+            return `
+                &lt;div class="reaction-types">
+                    &lt;h3>Типы химических реакций:&lt;/h3>
+                    &lt;div class="types-grid">
+                        ${block.items.map(type => `
+                            &lt;div class="reaction-type">
+                                &lt;h4>${type.name}&lt;/h4>
+                                &lt;p>${type.description}&lt;/p>
+                            &lt;/div>
+                        `).join('')}
+                    &lt;/div>
+                &lt;/div>`;
+        case 'image':
+            return `
+                &lt;figure class="lesson-image">
+                    &lt;img src="${block.url}" alt="${block.caption || 'Иллюстрация'}">
+                    ${block.caption ? `&lt;figcaption>${block.caption}&lt;/figcaption>` : ''}
+                &lt;/figure>`;
+        case 'interactive_vr':
+            const c = block.content;
+            return `
+                &lt;div class="interactive-section">
+                    &lt;h2>${c.title}&lt;/h2>
+                    &lt;p>${c.description}&lt;/p>
+                    &lt;div class="vr-features">
+                        ${c.features.map(feature => `
+                            &lt;div class="vr-feature">
+                                &lt;h3>${feature.title}&lt;/h3>
+                                &lt;ul class="feature-details">
+                                    ${feature.details.map(detail => `&lt;li>${detail}&lt;/li>`).join('')}
+                                &lt;/ul>
+                            &lt;/div>
+                        `).join('')}
+                    &lt;/div>
+                    ${c.example ? `
+                        &lt;div class="vr-example">
+                            &lt;h3>${c.example.title}&lt;/h3>
+                            &lt;p>${c.example.description}&lt;/p>
+                        &lt;/div>` : ''}
+                    &lt;div class="vr-conclusion">
+                        &lt;p>${c.conclusion}&lt;/p>
+                        ${c.cta ? `&lt;p class="cta">${c.cta}&lt;/p>` : ''}
+                        ${c.question ? `&lt;div class="reflection-question">${c.question}&lt;/div>` : ''}
+                    &lt;/div>
+                &lt;/div>`;
+        case 'subtitle':
+            // Добавляем обработку для subtitle
+            return `&lt;h2 class="lesson-subtitle">${block.content}&lt;/h2>`;
+        default:
+            return '';
+    }
+}
+
+/**
+ * @function loadAccountInfo
+ * @description Загружает и отображает информацию об аккаунте студента.
+ */
+async function loadAccountInfo() {
+    try {
+        const accInfo = await fetchData('/api/account-info');
+        if (accInfo.length > 0) {
+            renderAccountInfo(accInfo[0]);
+        }
+    } catch {
+        document.getElementById('account-info').innerHTML = '&lt;p>Ошибка загрузки аккаунта&lt;/p>';
+    }
+}
+
+/**
+ * @function renderAccountInfo
+ * @description Отрисовывает карточку с информацией о пользователе и код для авторизации VR-устройства.
+ * @param {Object} user - Данные пользователя.
+ */
+async function renderAccountInfo(user) {
+    const status = user.status_id == 2 ? 'Активен' : 'Ожидает активации';
+    document.getElementById('account-info').innerHTML = `
+        &lt;p>&lt;strong>${user.name}&lt;/strong>&lt;/p>
+        &lt;p>&lt;strong>${user.email}&lt;/strong>&lt;/p>
+        &lt;p>&lt;strong>Студент&lt;/strong>&lt;/p>
+        &lt;p>&lt;strong>Статус - ${status}&lt;/strong>&lt;/p>
+    `;
+    
+    // Загружаем VR-код из сессии
+    if (user.role === 'student') {
+        await loadVrCode();
+    }
+}
+
+/**
+ * @function loadVrCode
+ * @description Асинхронно загружает VR-код с сервера и отображает его, если получен успешно.
+ * @throws {Error} Если не удаётся получить данные от сервера.
+ * @returns {Promise&lt;void>}
+ */
+async function loadVrCode() {
+    try {
+        const { code, expiresIn } = await fetchData('/api/get-verify-code');
+        if (code) {
+            showVrCode(code, expiresIn);
+        }
+    } catch (error) {
+        console.error('Ошибка загрузки VR-кода:', error);
+    }
+}
+
+/**
+ * @function showVrCode
+ * @description Показывает VR-код и запускает обратный отсчёт времени действия кода.
+ * @param {string} code - Верификационный код, который нужно отобразить.
+ * @param {number} expiresIn - Время жизни кода в миллисекундах.
+ */
+function showVrCode(code, expiresIn) {
+    elements.vrCodeElement.textContent = code;
+    elements.vrCodeBlock.style.display = 'flex';
+    
+    elements.timerElement.style.fontSize = '12px';
+    elements.vrCodeBlock.appendChild(elements.timerElement);
+    
+    const updateTimer = () => {
+        const secondsLeft = Math.round(expiresIn / 1000);
+        elements.timerElement.textContent = `Истекает через: ${secondsLeft} сек`;
+        expiresIn -= 1000;
+        
+        if (expiresIn &lt;= 0) {
+            elements.vrCodeBlock.style.display = 'none';
+            clearInterval(interval);
+        }
+    };
+    
+    const interval = setInterval(updateTimer, 1000);
+    updateTimer();
+}
+
+
+/**
+ * @function updateChatMessages
+ * @description Загружает и обновляет список сообщений текущего чата. Отображает сообщение об ошибке в случае неудачи.
+ * @throws {Error} Если не удаётся получить данные от сервера.
+ * @returns {Promise&lt;void>}
+ */
+async function updateChatMessages() {
+    try {
+        const chatData = await fetchData('/api/chat');
+        elements.messagesContainer.innerHTML = '';
+
+        if (!chatData.currentChat?.messages?.length) {
+            elements.messagesContainer.textContent = 'Сообщений пока нет.';
+            return;
+        }
+
+        chatData.currentChat.messages.forEach(msg => {
+            const isMyMessage = msg.senderId === chatData.currentChat.participants.sender.id;
+            const senderName = isMyMessage ? 'Вы' : msg.senderName || 'Учитель';
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${isMyMessage ? 'my-message' : 'other-message'}`;
+            messageDiv.innerHTML = `
+                &lt;div class="message-header">
+                    &lt;strong>${senderName}&lt;/strong>
+                    &lt;span class="message-time">${new Date(msg.sentAt).toLocaleTimeString()}&lt;/span>
+                &lt;/div>
+                &lt;div class="message-text">${msg.text}&lt;/div>
+            `;
+            elements.messagesContainer.appendChild(messageDiv);
+        });
+
+        elements.messagesContainer.scrollTop = elements.messagesContainer.scrollHeight;
+    } catch {
+        elements.messagesContainer.textContent = 'Ошибка загрузки чата';
+    }
+}
+
+/**
+ * @function sendMessage
+ * @description Отправляет новое сообщение в чат и обновляет список сообщений.
+ * @param {Event} e - Событие отправки формы.
+ * @throws {Error} Если не удаётся отправить сообщение на сервер.
+ * @returns {Promise&lt;void>}
+ */
+async function sendMessage(e) {
+    e.preventDefault();
+    const messageText = elements.messageInput.value.trim();
+    if (!messageText) return;
+
+    elements.messageInput.disabled = true;
+    
+    try {
+        await fetchData('/api/chat/message', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({message: messageText})
+        });
+        
+        elements.messageInput.value = '';
+        updateChatMessages();
+    } catch (error) {
+        alert(error.message);
+    } finally {
+        elements.messageInput.disabled = false;
+    }
+}
+
+/**
+ * @function logOut
+ * @description Выполняет выход пользователя из системы и перенаправляет на главную страницу, если указан redirectUrl.
+ * @throws {Error} Если не удаётся выполнить выход с сервера.
+ * @returns {Promise&lt;void>}
+ */
+async function logOut() {
+    try {
+        const result = await fetchData('/logout', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'}
+        });
+        
+        if (result.redirectUrl) {
+            window.location.href = result.redirectUrl;
+        }
+    } catch (error) {
+        alert('Ошибка при выходе: ' + (error.message || 'Неизвестная ошибка'));
+    }
+}
+
+/**
+ * @function init
+ * @description Инициализирует интерфейс: навешивает обработчики событий, запускает таймер обновления чата, загружает данные пользователя и курса.
+ */
+function init() {
+    // Обработчики событий
+    elements.toggleSliderButton.addEventListener('click', () => toggleSlider('slider'));
+    elements.toggleNotesButton.addEventListener('click', () => toggleSlider('notesSlider'));
+    elements.toggleAccountButton.addEventListener('click', () => toggleSlider('account_card'));
+    elements.toggleChatButton.addEventListener('click', () => toggleSlider('chat_slider'));
+    elements.overlay.addEventListener('click', closeAllSliders);
+    
+    elements.backToChaptersButton.addEventListener('click', () => {
+        elements.lessonsContainer.style.transform = 'translateX(100%)';
+        elements.lessonsContainer.style.opacity = '0';
+    
+        setTimeout(() => {
+            elements.lessonsContainer.style.display = 'none';
+            elements.backToChaptersButton.style.display = 'none';
+            elements.chaptersList.style.display = 'block';
+            elements.chaptersList.style.transform = 'translateX(-100%)';
+    
+            setTimeout(() => {
+                elements.chaptersList.style.transform = 'translateX(40px)';
+                elements.chaptersList.style.opacity = '1';
+            }, 50);
+        }, 300);
+    });
+
+    elements.logoutBtn?.addEventListener('click', logOut);
+    elements.chatForm.addEventListener('submit', sendMessage);
+
+    // Загрузка данных
+    loadCourseContent();
+    loadAccountInfo();
+
+    // Обновление чата
+    let chatUpdateInterval;
+    /**
+     * @function startChatUpdater
+     * @description Запускает периодическое обновление сообщений в чате при открытом окне чата.
+     */
+    function startChatUpdater() {
+        chatUpdateInterval = setInterval(() => {
+            if (elements.chat_slider.classList.contains('open')) {
+                updateChatMessages();
+            }
+        }, 100000);
+    }
+    startChatUpdater();
+}
+
+document.addEventListener('DOMContentLoaded', init);</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<br class="clear">
+
+<footer>
+    Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.4</a> using the Minami theme.
+</footer>
+
+<script>prettyPrint();</script>
+<script src="scripts/linenumber.js"></script>
+</body>
+</html>

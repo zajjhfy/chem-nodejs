@@ -1,12 +1,27 @@
 const mysql = require('mysql2/promise');
 const { Client } = require('ssh2');
-
+/**
+ * @file bd.js
+ * @class DataBase
+ * @description Класс для работы с базой данных через SSH-туннель
+ * @author Артём Зубарев
+ * @version 1.0.0
+ */
 class DataBase {
+    /**
+     * Создает экземпляр DataBase
+     * @param {Object} dbConfig - Конфигурация базы данных
+     * @param {Object} sshConfig - Конфигурация SSH-соединения
+     */
     constructor(dbConfig, sshConfig) {
         this.dbConfig = dbConfig;
         this.sshConfig = sshConfig;
     }
 
+    /**
+     * Устанавливает соединение с базой данных через SSH
+     * @returns {Promise<mysql2.Connection>} Подключение к MySQL
+     */
     connectToDatabase() {
         return new Promise((resolve, reject) => {
             const conn = new Client();
@@ -34,6 +49,11 @@ class DataBase {
         });
     }
 
+    /**
+     * Выполняет callback с подключением к БД, автоматически закрывая его после
+     * @param {Function} callback - Функция для выполнения с подключением
+     * @returns {Promise<*>} Результат callback
+     */
     async withConnection(callback) {
         const connection = await this.connectToDatabase();
         try {
@@ -43,6 +63,12 @@ class DataBase {
         }
     }
 
+    /**
+     * Аутентифицирует пользователя
+     * @param {string} login - Логин пользователя
+     * @param {string} password - Пароль пользователя
+     * @returns {Promise<Object|null>} Данные пользователя или null
+     */
     async authenticateUser(login, password) {
         return this.withConnection(async (connection) => {
             if (!login || !password) {
@@ -79,6 +105,10 @@ class DataBase {
         });
     }
 
+    /**
+     * Метод получения всех пользователей ИС
+     * @returns {Promise<Object|null>} Массив со всеми пользователями и их данными или null
+     */
     async getDataUsers() {
         return this.withConnection(async (connection) => {
             const [users] = await connection.execute(
@@ -108,6 +138,10 @@ class DataBase {
         });
     }
 
+    /**
+     * Метод получения всех учебных групп ИС
+     * @returns {Promise<Object|null>} Массив со всеми учебными группами их преподавателем и студентами или null
+     */
     async getDataGroups() {
         return this.withConnection(async (connection) => {
             const [groups] = await connection.execute(
@@ -235,7 +269,89 @@ class DataBase {
             return result;
         });
     }
-     
+
+    async getLessons(chapter) {
+        return this.withConnection(async (connection) => {
+            const [result] = await connection.execute(`
+                SELECT 
+                    l.id, l.name, l.order_number, 
+                    lt.name as type
+                FROM Lessons l
+                JOIN LessonTypes lt ON l.type_id = lt.id
+                WHERE l.chapter_id = ?
+                ORDER BY l.order_number
+            `, [chapter]);
+    
+            return result;
+        });
+    }
+
+    async getResultsOfStudents(teacherId) {
+        return this.withConnection(async (connection) => {
+            const [rows] = await connection.execute(`
+                SELECT 
+                    l.id AS lesson_id,
+                    l.name AS lesson_name,
+                    g.id AS group_id,
+                    g.name AS group_name,
+                    u.id AS student_id,
+                    u.name AS student_name,
+                    IFNULL(slr.grade, 'Нет оценки') AS grade,
+                    slr.completed_at AS grade_date
+                FROM 
+                    Lessons l
+                CROSS JOIN 
+                    \`Groups\` g
+                JOIN 
+                    TeacherGroups tg ON g.id = tg.group_id AND tg.teacher_id = ?
+                LEFT JOIN 
+                    Students s ON g.id = s.group_id
+                LEFT JOIN 
+                    Users u ON s.user_id = u.id
+                LEFT JOIN 
+                    StudentLessonResults slr ON s.id = slr.student_id AND slr.lesson_id = l.id
+                ORDER BY 
+                    l.id, g.name, u.name;
+            `, [teacherId]);
+    
+            const result = {};
+            
+            rows.forEach(row => {
+                const lessonId = row.lesson_id;
+                const groupId = row.group_id;
+                
+                if (!result[lessonId]) {
+                    result[lessonId] = {
+                        lesson_id: lessonId,
+                        lesson_name: row.lesson_name,
+                        groups: {}
+                    };
+                }
+                
+                if (!result[lessonId].groups[groupId]) {
+                    result[lessonId].groups[groupId] = {
+                        group_id: groupId,
+                        group_name: row.group_name,
+                        students: []
+                    };
+                }
+                
+                if (row.student_id) {
+                    result[lessonId].groups[groupId].students.push({
+                        student_id: row.student_id,
+                        name: row.student_name,
+                        grade: row.grade,
+                        grade_date: row.grade_date
+                    });
+                }
+            });
+    
+            return Object.values(result).map(lesson => ({
+                ...lesson,
+                groups: Object.values(lesson.groups)
+            }));
+        });
+    }
 
     async getAccountInfo(userId){
         return this.withConnection(async (connection) =>{
@@ -265,11 +381,15 @@ class DataBase {
                     c.student_id, 
                     s.user_id as student_user_id,
                     u.name as student_name,
-                    s.id as student_db_id
+                    s.id as student_db_id,
+                    g.id as group_id,
+                    g.name as group_name
                 FROM Chats c
                 JOIN Students s ON c.student_id = s.id
                 JOIN Users u ON s.user_id = u.id
+                LEFT JOIN \`Groups\` g ON s.group_id = g.id
                 WHERE c.teacher_id = ?
+                ORDER BY g.name, u.name
             `, [teacherId]);
             return result;
         });

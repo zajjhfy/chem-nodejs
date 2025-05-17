@@ -3,7 +3,7 @@
         "host": "localhost",
         "user": "root",
         "password": "saodjkasdasjkdasj",
-        "database": "hype_project"
+        "database": "dbChemLecture"
     },
     "sshConfig": {
         "host": "188.253.16.204",
