@@ -102,7 +102,7 @@ body {
     align-items: center;
     justify-content: space-between;
     flex-direction: column;
-    top: 61%;
+    bottom: 2%;
     left: -215px;
     width: 255px;
     height: 340px;
@@ -125,7 +125,7 @@ body {
     align-items: center;
     justify-content: space-between;
     flex-direction: column;
-    top: 45%;
+    bottom: 2%;
     right: -400px;
     width: 350px;
     height: 500px;

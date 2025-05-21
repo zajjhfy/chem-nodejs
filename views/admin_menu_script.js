@@ -120,16 +120,39 @@ async function deleteUser(userId) {
     }
 }
 
+let students = [];
+let teachers = [];
+
 /**
  * Отрисовка списока учебных групп
  * @param {Array<Object>} data - Массив учебных групп
  */
 function renderGroups(data) {
     const container = document.getElementById('data-container');
-    container.innerHTML = ''; // Очищаем контейнер
+    container.innerHTML = ''; 
 
     let groupsHTML = '';
+
+    teachers = data.map(group => ({
+        id: group.teacher.id,
+        name: group.teacher.name
+    }));
+    teachers = teachers.filter(
+        (teacher, index, self) => index === self.findIndex(t => t.id === teacher.id)
+    );
+
+    console.log(teachers);
+
     data.forEach(group => {
+        group.students.forEach(student => {
+            if (student.id !== null) { 
+                students.push({
+                    id: student.id,
+                    name: student.name
+                });
+            }
+        });
+
         let studentsHTML = group.students.map(student => `
             <div class="student">
                 <li style="font-size:18px; border-left: solid #000000; padding-left: 7px; list-style-type: none;">
@@ -139,7 +162,6 @@ function renderGroups(data) {
                 </li>
             </div>
         `).join('');
-
 
         groupsHTML += `
             <div class="group">
@@ -172,9 +194,16 @@ function renderGroups(data) {
         `;
     });
 
+    // Удаляем дубликаты студентов
+    students = [
+        ...new Map(students.map(student => [student.id, student])).values()
+    ];
+
+    console.log("Студенты:", students);
+
     container.innerHTML = groupsHTML;
 
-    // Добавляем обработчики событий для кнопок
+    // Обработчики событий для кнопок
     const toggleBtns = document.querySelectorAll('.toggle-btn');
     toggleBtns.forEach(btn => {
         btn.addEventListener('click', function () {
@@ -208,7 +237,7 @@ function renderGroups(data) {
  */
 async function addGroup(group_name) {
     try {
-        const response = await fetch('/addGroup', {
+        const response = await fetch('/groups', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -237,7 +266,7 @@ async function addGroup(group_name) {
  */
 async function deleteGroup(groupId) {
     try {
-        const response = await fetch(`/deleteGroup/${groupId}`, {
+        const response = await fetch(`/groups/${groupId}`, {
             method: 'DELETE',
         });
 
