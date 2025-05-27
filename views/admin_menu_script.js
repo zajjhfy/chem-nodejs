@@ -13,9 +13,21 @@
  */
 async function fetchData(chosenCategory) {
     try {
-        const endpoint = chosenCategory === 'Users' ? '/users' : '/groups';
-        const response = await fetch(endpoint); // Ожидаем ответа
-        const data = await response.json();   // Парсим ответ как JSON
+        let endpoint;
+        switch (chosenCategory) {
+            case 'Users':
+                endpoint = '/users';
+                break;
+            case 'Groups':
+                endpoint = '/groups';
+                break;
+            case 'Options':
+                endpoint = '/users';
+                break;
+        }
+
+        const response = await fetch(endpoint);
+        const data = await response.json();
 
         if (chosenCategory === 'Users') {
             const users = data.users; // Парсим JSON в массив объектов
@@ -23,6 +35,9 @@ async function fetchData(chosenCategory) {
         } else if (chosenCategory === 'Groups') {
             const groups = data.groups; // Парсим JSON в массив объектов
             renderGroups(groups); // Вызываем функцию вывода групп
+        } else if (chosenCategory === 'Options') {
+            const users = data.users;
+            getOptions(users);
         }
     } catch (error) {
         console.error('Ошибка при загрузке данных:', error);
@@ -30,65 +45,67 @@ async function fetchData(chosenCategory) {
 }
 
 /**
- * Отображает список пользователей
+ * Отображает таблицу пользователей
  * @param {Array<Object>} data - Массив пользователей
  */
 function renderUsers(data) {
     const container = document.getElementById('data-container');
-    container.innerHTML = ''; // Очищаем контейнер
+    container.innerHTML = '';
 
-    let usersHTML = '';
-    data.forEach(user => {
-        if (user.role === 'admin') return; // Пропускаем администраторов
+    const tableRows = data
+        .filter(user => user.role !== 'admin') // Исключаем админов
+        .map(user => {
+            const groups = user.groups?.length ? user.groups.join(', ') : '—';
+            const role = user.role === 'teacher' ? 'Преподаватель' : 'Студент';
 
-        let groupsHtml = user.groups?.length ? `<p><strong>Группы:</strong> ${user.groups.join(', ')}</p>` : '';
-        let role = '';
-        if (user.role === 'teacher') { role = 'Преподаватель'; } else if (user.role === 'student') { role = 'Студент'; }
-        usersHTML += `
-            <div class="user">
-                <div class="info">
-                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: solid #000000;">
-                        <label style="font-size: 28px;"><strong>${user.name}</strong></label>
-                        <button data-user-id="${user.id}" class="delete-btn"></button>
-                    </div>
-                    <p style="font-size:20px;"><strong>${role}</strong></p>
-                    <button class="toggle-btn">Развернуть</button>
-                </div>
-                <div class="extra-info">
-                <li style="font-size:18px; border-left: solid #000000; padding-left: 7px; list-style-type: none;">
-                    <p><strong>ID пользователя:</strong> ${user.id}</p>
-                    <p><strong>Статус:</strong> ${user.status}</p>
-                    <p><strong>Email:</strong> ${user.email}</p>
-                    ${groupsHtml}
-                </li>
-                </div>
-            </div>
-        `;
-    });
+            return `
+                <tr>
+                    <td>${user.id}</td>
+                    <td>${user.name}</td>
+                    <td>${role}</td>
+                    <td>${user.email}</td>
+                    <td>${user.status}</td>
+                    <td>${groups}</td>
+                    <td style="display: flex; text-align: center; justify-content: center;">
+                        <button data-user-id="${user.id}" class="deleteUser-btn" data-tooltip="Удалить пользователя">
+                            <img src="./src/delete-icon.png" alt="Удалить">
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+
+    const usersHTML = `
+    <div class="group">
+        <div class="group-table">
+            <h3>Пользователи</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Имя</th>
+                        <th>Роль</th>
+                        <th>Email</th>
+                        <th>Статус</th>
+                        <th>Группы</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${tableRows}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    `;
 
     container.innerHTML = usersHTML;
 
-    // Добавляем обработчики событий для кнопок
-    const toggleBtns = document.querySelectorAll('.toggle-btn');
-    toggleBtns.forEach(btn => {
-        btn.addEventListener('click', function () {
-            const extraInfo = this.closest('.user').querySelector('.extra-info');
-            const isVisible = extraInfo.style.maxHeight !== '0px' && extraInfo.style.maxHeight !== '';
-            if (isVisible) {
-                extraInfo.style.maxHeight = '0';
-                this.textContent = 'Развернуть';
-            } else {
-                extraInfo.style.maxHeight = extraInfo.scrollHeight + 'px';
-                this.textContent = 'Скрыть';
-            }
-        });
-    });
-
-    const deleteBtns = document.querySelectorAll('.delete-btn');
-    deleteBtns.forEach(btn => {
+    // Обработчик кнопки удаления пользователя
+    document.querySelectorAll('.deleteUser-btn').forEach(btn => {
         btn.addEventListener('click', function () {
             const userId = this.getAttribute('data-user-id');
-            if (confirm('Вы уверены, что хотите удалить эту группу?')) {
+            if (confirm('Вы уверены, что хотите удалить этого пользователя?')) {
                 deleteUser(userId);
             }
         });
@@ -120,107 +137,145 @@ async function deleteUser(userId) {
     }
 }
 
-let students = [];
-let teachers = [];
-
 /**
  * Отрисовка списока учебных групп
  * @param {Array<Object>} data - Массив учебных групп
  */
 function renderGroups(data) {
     const container = document.getElementById('data-container');
-    container.innerHTML = ''; 
+    container.innerHTML = '';
 
     let groupsHTML = '';
 
-    teachers = data.map(group => ({
-        id: group.teacher.id,
-        name: group.teacher.name
-    }));
-    teachers = teachers.filter(
-        (teacher, index, self) => index === self.findIndex(t => t.id === teacher.id)
-    );
-
-    console.log(teachers);
-
     data.forEach(group => {
-        group.students.forEach(student => {
-            if (student.id !== null) { 
-                students.push({
-                    id: student.id,
-                    name: student.name
-                });
-            }
-        });
-
-        let studentsHTML = group.students.map(student => `
-            <div class="student">
-                <li style="font-size:18px; border-left: solid #000000; padding-left: 7px; list-style-type: none;">
-                    <p><strong>ID Студента:</strong> ${student.id}</p>
-                    <p><strong>Имя:</strong> ${student.name}</p>
-                    <p><strong>Email:</strong> ${student.email}</p>
-                </li>
-            </div>
+        const studentsRows = group.students.map(student => `
+            <tr>
+                <td>${student.id}</td>
+                <td>${student.name}</td>
+                <td>${student.email}</td>
+                <td style="display: flex; text-align: center; justify-content: center;">
+                    <button data-student-id="${student.id}" class="deleteUser-btn" data-tooltip="Удалить студента из группы"><img src="./src/delete-icon.png"></button>
+                </td>
+            </tr>
         `).join('');
 
         groupsHTML += `
             <div class="group">
                 <div class="info">
-                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: solid #000000;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #616161;">
                         <label style="font-size: 28px;"><strong>${group.group_name}</strong></label>
-                        <button data-group-id="${group.id}" class="delete-btn"></button>
+                        <button data-group-id="${group.id}" class="deleteGroup-btn" data-tooltip="Удалить группу"><img src="./src/delete-icon.png"></button>
                     </div>
                     <p><strong>ID:</strong> ${group.id}</p>
-                    <button class="toggle-btn">Развернуть</button>
                 </div>
                 <div class="extra-info">
-                    <div class="teacher">
-                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: solid #000000; margin-top: 5px;">
-                            <label style="font-size: 22px;"><strong>Преподаватель</strong></label>
-                            <button>Изменить</button>
-                        </div>
-                        <li style="font-size:18px; border-left: solid #000000; padding-left: 7px; list-style-type: none;">
-                            <p><strong>ID Преподователя:</strong> ${group.teacher.id}</p>
-                            <p><strong>Имя:</strong> ${group.teacher.name}</p>
-                            <p><strong>Email:</strong> ${group.teacher.email}</p>
-                        </li>
+                    <div class="group-table">
+                        <h3>Преподаватель</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Преподаватель</th>
+                                    <th>Email</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>${group.teacher.id}</td>
+                                    <td>${group.teacher.name}</td>
+                                    <td>${group.teacher.email}</td>
+                                    <td style="display: flex; text-align: center; justify-content: center;">
+                                        <button data-teacher-id="${group.teacher.id}" class="editButton" data-tooltip="Изменить преподавателя"><img src="./src/edit-icon.png"></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
-                    <div class="students">
-                        <h2 style="border-bottom: solid #000000;"><strong>Студенты:</strong></h2>
-                        ${studentsHTML}
+
+                    <div class="group-table">
+                        <h3>Студенты</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Студент</th>
+                                    <th>Email</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${studentsRows}
+                            </tbody>
+                        </table>
+                        <button class="addStudent">Добавить студента</button>
                     </div>
                 </div>
             </div>
         `;
     });
 
-    // Удаляем дубликаты студентов
-    students = [
-        ...new Map(students.map(student => [student.id, student])).values()
-    ];
-
-    console.log("Студенты:", students);
-
     container.innerHTML = groupsHTML;
 
-    // Обработчики событий для кнопок
-    const toggleBtns = document.querySelectorAll('.toggle-btn');
-    toggleBtns.forEach(btn => {
+    // Редактирование преподавателя
+    document.querySelectorAll('.editButton').forEach(btn => {
         btn.addEventListener('click', function () {
-            const extraInfo = this.closest('.group').querySelector('.extra-info');
-            const isVisible = extraInfo.style.maxHeight !== '0px' && extraInfo.style.maxHeight !== '';
-            if (isVisible) {
-                extraInfo.style.maxHeight = '0';
-                this.textContent = 'Развернуть';
-            } else {
-                extraInfo.style.maxHeight = extraInfo.scrollHeight + 'px';
-                this.textContent = 'Скрыть';
+            const teacherId = this.getAttribute('data-teacher-id');
+            const groupId = this.closest('.group').querySelector('.deleteGroup-btn').getAttribute('data-group-id');
+            const dialog = document.getElementById('editGroup');
+            const select = dialog.querySelector('#teacherSelect');
+            const groupIdInput = dialog.querySelector('#groupIdInput');
+
+            groupIdInput.value = groupId;
+            select.innerHTML = '';
+
+            teachers.forEach(teacher => {
+                const option = document.createElement('option');
+                option.value = teacher.id;
+                option.textContent = teacher.name;
+                if (teacher.id == teacherId) option.selected = true;
+                select.appendChild(option);
+            });
+
+            dialog.showModal();
+        });
+    });
+
+    // Удаление студента
+    document.querySelectorAll('.deleteUser-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const studentId = this.getAttribute('data-student-id');
+            const groupId = this.closest('.group').querySelector('.deleteGroup-btn').getAttribute('data-group-id');
+            if (confirm('Вы уверены, что хотите удалить этого студента из группы?')) {
+                deleteStudentFromGroup(studentId, groupId);
             }
         });
     });
 
-    const deleteBtns = document.querySelectorAll('.delete-btn');
-    deleteBtns.forEach(btn => {
+    // Добавление студента
+    document.querySelectorAll('.addStudent').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const groupId = this.closest('.group').querySelector('.deleteGroup-btn').getAttribute('data-group-id');
+            const dialog = document.getElementById('addStudentDialog');
+            const select = dialog.querySelector('#studentSelect');
+            const groupIdInput = dialog.querySelector('#addGroupIdInput');
+
+            groupIdInput.value = groupId;
+            select.innerHTML = '';
+
+            students.forEach(student => {
+                const option = document.createElement('option');
+                option.value = student.id;
+                option.textContent = student.name;
+                select.appendChild(option);
+            });
+
+            dialog.showModal();
+        });
+    });
+
+    // Удаление группы
+    document.querySelectorAll('.deleteGroup-btn').forEach(btn => {
         btn.addEventListener('click', function () {
             const groupId = this.getAttribute('data-group-id');
             if (confirm('Вы уверены, что хотите удалить эту группу?')) {
@@ -229,6 +284,37 @@ function renderGroups(data) {
         });
     });
 }
+
+
+let students = [];
+let teachers = [];
+
+async function getOptions(data) {
+    students = [];
+    teachers = [];
+
+    data.forEach(user => {
+        if (user.role === 'teacher') {
+            teachers.push({
+                id: user.id,
+                name: user.name
+            });
+        } else if (user.role === 'student') {
+            const userGroups = user.groups?.filter(g => g !== null) || [];
+
+            if (userGroups.length === 0) {
+                students.push({
+                    id: user.id,
+                    name: user.name
+                });
+            }
+        }
+    });
+
+    teachers = [...new Map(teachers.map(item => [item.id, item])).values()];
+    students = [...new Map(students.map(item => [item.id, item])).values()];
+}
+
 
 /**
  * Создание новой учебной группы
@@ -284,6 +370,72 @@ async function deleteGroup(groupId) {
     }
 }
 
+async function addStudentToGroup(studentId, groupId) {
+    const response = await fetch('/api/groups/addStudent', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ studentId, groupId })
+    });
+
+    if (!response.ok) {
+        throw new Error('Ошибка при добавлении студента в группу');
+    }
+    fetchData('Options');
+}
+
+
+async function deleteStudentFromGroup(studentId) {
+    try {
+        const response = await fetch(`/student/${studentId}`, {
+            method: 'DELETE',
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            alert('Студент успешно удалён из группы: ' + result.message);
+            fetchData('Groups');
+            fetchData('Options');
+        } else {
+            alert('Ошибка удаления студента из группы: ' + (result.error || 'Неизвестная ошибка'));
+        }
+    } catch (error) {
+        console.error('Ошибка:', error);
+        alert('Произошла ошибка при отправке запроса на сервер.');
+    }
+}
+
+async function changeTeacherForGroup(teacherId, groupId) {
+    try {
+        const response = await fetch('/api/update-teacher-group', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                teacherId: teacherId,
+                groupId: groupId
+            })
+        });
+
+        console.log(groupId);
+
+        if (!response.ok) {
+            throw new Error('Ошибка при обновлении преподавателя');
+        }
+
+        const result = await response.json();
+        fetchData('Groups');
+        console.log('Преподаватель успешно обновлен:', result);
+        return result;
+    } catch (error) {
+        console.error('Ошибка:', error);
+        throw error;
+    }
+}
+
 /**
  * Обрабатывает выход пользователя
  * @param {HTMLElement} logoutBtn - Кнопка выхода
@@ -329,9 +481,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     logOut(logoutBtn);
 
+    fetchData('Options');
+
     users.addEventListener('click', () => fetchData('Users'));
     groups.addEventListener('click', () => fetchData('Groups'));
-    // Обработчик отправки формы
+
     addGroupForm.addEventListener('submit', async (e) => {
         e.preventDefault();
 
@@ -345,5 +499,44 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('addGroup').close();
 
         groupNameInput.value = '';
+    });
+    document.getElementById('editGroup-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const groupId = document.getElementById('groupIdInput').value;
+        const teacherId = document.getElementById('teacherSelect').value;
+
+        if (!groupId || !teacherId) {
+            alert('Пожалуйста, выберите преподавателя');
+            return;
+        }
+
+        try {
+            await changeTeacherForGroup(teacherId, groupId);
+            alert('Преподаватель группы успешно изменен!');
+            document.getElementById('editGroup').close();
+            fetchData('Groups');
+        } catch (error) {
+            alert('Ошибка при изменении преподавателя: ' + error.message);
+        }
+    });
+    document.getElementById('addStudentForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const studentId = document.getElementById('studentSelect').value;
+        const groupId = document.getElementById('addGroupIdInput').value;
+
+        console.log('Добавляем студента:', studentId, 'в группу:', groupId);
+
+        try {
+            await addStudentToGroup(studentId, groupId);
+            document.getElementById('addStudentDialog').close();
+            fetchData('Groups');
+        } catch (error) {
+            alert('Ошибка при добавлении студента: ' + error.message);
+        }
+    });
+    document.getElementById('cancelAddStudent').addEventListener('click', () => {
+        document.getElementById('addStudentDialog').close();
     });
 });

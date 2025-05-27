@@ -481,6 +481,98 @@ async function sendMessage(e) {
     }
 }
 
+let editingNoteId = null;
+
+const noteEditorBlock = document.getElementById('note-editor-inline');
+const noteTitleInput = document.getElementById('note-title');
+const noteContentInput = document.getElementById('note-content');
+const saveNoteButton = document.getElementById('save-note-button');
+const cancelNoteButton = document.getElementById('cancel-note-button');
+const createNoteButton = document.getElementById('create-note-button');
+
+async function loadNotes() {
+    const notes = await fetchData('/api/notes');
+    const list = document.getElementById('notes-list');
+    list.innerHTML = '';
+
+    // Отрисовка каждой заметки
+    notes.forEach(note => {
+        const noteDiv = document.createElement('div');
+        noteDiv.className = 'note-item';
+        noteDiv.innerHTML = `
+            <h4>${note.title}</h4>
+            <p>${note.content}</p>
+            <button onclick="editNote('${note.id}')" data-tooltip="Редактировать заметку"><img style="width: 28px; height: 28px;" src="./src/edit-icon.png"></button>
+            <button onclick="deleteNote('${note.id}')" data-tooltip="Удалить заметку"><img style="width: 30px; height: 30px;" src="./src/delete-icon.png"></button>
+        `;
+        list.appendChild(noteDiv);
+    });
+}
+
+function openNoteEditor() {
+    noteEditorBlock.style.display = 'flex';
+}
+
+function closeNoteEditor() {
+    noteEditorBlock.style.display = 'none';
+    noteTitleInput.value = '';
+    noteContentInput.value = '';
+    editingNoteId = null;
+}
+
+
+saveNoteButton.addEventListener('click', async () => {
+    const title = noteTitleInput.value.trim();
+    const content = noteContentInput.value.trim();
+    if (!title || !content) return alert('Введите заголовок и текст заметки');
+
+    if (editingNoteId) {
+        await updateNote(editingNoteId, title, content);
+    } else {
+        await createNote(title, content);
+    }
+
+    closeNoteEditor();
+    await loadNotes();
+});
+
+/**
+ * Редактирует выбранную заметку.
+ * @param {string} noteId
+ */
+async function editNote(noteId) {
+    const notes = await fetchData('/api/notes');
+    const note = notes.find(n => n.id === noteId);
+    if (note) {
+        editingNoteId = note.id;
+        noteTitleInput.value = note.title;
+        noteContentInput.value = note.content;
+        openNoteEditor();
+    }
+}
+
+async function createNote(title, content) {
+    await fetchData('/api/notes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, content })
+    });
+}
+
+async function updateNote(id, title, content) {
+    await fetchData(`/api/notes/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, content })
+    });
+}
+
+async function deleteNote(id) {
+    await fetchData(`/api/notes/${id}`, { method: 'DELETE' });
+    await loadNotes();
+}
+
+
 /**
  * @function logOut
  * @description Выполняет выход пользователя из системы и перенаправляет на главную страницу, если указан redirectUrl.
@@ -509,10 +601,25 @@ async function logOut() {
 function init() {
     // Обработчики событий
     elements.toggleSliderButton.addEventListener('click', () => toggleSlider('slider'));
-    elements.toggleNotesButton.addEventListener('click', () => toggleSlider('notesSlider'));
+    elements.toggleNotesButton.addEventListener('click', async () => {
+        toggleSlider('notesSlider');
+        await loadNotes();
+    });
     elements.toggleAccountButton.addEventListener('click', () => toggleSlider('account_card'));
     elements.toggleChatButton.addEventListener('click', () => toggleSlider('chat_slider'));
     elements.overlay.addEventListener('click', closeAllSliders);
+
+    createNoteButton.addEventListener('click', () => {
+        editingNoteId = null;
+        noteTitleInput.value = '';
+        noteContentInput.value = '';
+        openNoteEditor();
+    });
+    
+    cancelNoteButton.addEventListener('click', () => {
+        closeNoteEditor();
+    });
+    
 
     elements.backToChaptersButton.addEventListener('click', () => {
         elements.lessonsContainer.style.transform = 'translateX(100%)';

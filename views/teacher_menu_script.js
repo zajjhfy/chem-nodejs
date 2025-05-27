@@ -497,6 +497,13 @@ async function renderAccountInfo(user) {
 async function updateChatMessages(chatId = null) {
     try {
         const chatData = await fetchData('/api/chat');
+        
+        const groupsResponse = await fetchData('/api/groups');
+        const validGroupIds = groupsResponse.map(g => g.id);
+        
+        chatData.availableChats = chatData.availableChats.filter(chat => 
+            !chat.groupId || validGroupIds.includes(chat.groupId)
+        );
         elements.messagesContainer.innerHTML = '';
 
         if (chatId) {
@@ -542,6 +549,7 @@ async function updateChatMessages(chatId = null) {
  * @param {Array<Object>} availableChats - Массив объектов чатов.
  */
 function renderChatList(availableChats) {
+    console.log('Received chats data:', availableChats);
     elements.chatList.innerHTML = '';
 
     const groupedChats = availableChats.reduce((groups, chat) => {

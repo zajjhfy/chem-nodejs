@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,43 +8,78 @@
     <link rel="stylesheet" href="styles/admin_menu.css">
     <link rel="icon" href="./src/logo_white_theme.png">
 </head>
+
 <body>
     <dialog style="border-radius: 15px;" id="addGroup">
         <form id="addGroup-form" class="addGroupDialog" method="dialog">
-            <h2 style="background-color: transparent; border-bottom: solid #000000;">Создание новой группы</h2>
+            <h2 style="background-color: transparent; border-bottom: 1px solid #616161;">Создание новой группы</h2>
 
-            <!-- Поле ввода названия группы -->
-            <label for="GroupName">Название группы:</label>
+            <label for="GroupName">Название группы</label>
             <input class="input" type="text" id="GroupName" name="GroupName" placeholder="Группа 'номер'" required>
-        
-            <!-- Кнопки управления -->
+
             <div style="margin-top: 15px; display: flex; justify-content: space-between;">
                 <button class="button" type="submit">Создать</button>
-                <button class="button" type="button" onclick="document.getElementById('addGroup').close()">Отмена</button>
+                <button class="button" type="button"
+                    onclick="document.getElementById('addGroup').close()">Отмена</button>
             </div>
         </form>
     </dialog>
 
-   <!-- Боковое меню -->
-    <div class="left_panel">
-        <h2>HYPE_LOGO</h2>
-        <ul class="left_panel_list">
-            <li><button id="Users" class="">Пользователи</button></li>
-            <li><button id="Groups" class="">Группы</button></li>
-        </ul>
-        <button class = "logout_button" id="logout">Выйти из аккаунта</button>
-    </div>      
+    <dialog style="border-radius: 15px;" id="editGroup">
+        <form id="editGroup-form" class="editGroupDialog" method="dialog">
+            <h2 style="background-color: transparent; border-bottom: 1px solid #616161;">Редактирование группы</h2>
 
-    <!-- Основное содержимое -->
-    <div class="main" id="main-container">      
-        <div id="data-container"></div>
+            <input type="hidden" id="groupIdInput" name="groupId">
+            <label>Выберите нового преподавателя для этой группы</label>
+            <select class="select" id="teacherSelect" name="teacher"></select>
+
+            <div style="margin-top: 15px; display: flex; justify-content: space-between;">
+                <button class="button" type="submit">Сохранить</button>
+                <button class="button" type="button"
+                    onclick="document.getElementById('editGroup').close()">Отмена</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="addStudentDialog">
+        <form id="addStudentForm">
+            <h2 style="background-color: transparent; border-bottom: 1px solid #616161;">Добавление нового стдуента в
+                группу</h2>
+            <label for="GroupName">Представленны все студенты без группы</label>
+            <select id="studentSelect" name="studentId"></select>
+            <input type="hidden" id="addGroupIdInput" name="groupId">
+
+            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+                <button type="submit">Добавить</button>
+                <button type="button" id="cancelAddStudent">Отмена</button>
+            </div>
+        </form>
+    </dialog>
+
+
+    <div class="left_panel">
+        <div class="left_panel">
+            <ul class="left_panel_list">
+                <li><button id="Users" data-tooltip="Пользователи"><img src="./src/users-icon.png"></button></li>
+                <li><button id="Groups" data-tooltip="Учебные группы"><img src="./src/groups-icon.png"></button></li>
+            </ul>
+            <ul class="left_panel_list">
+                <button class="logout_button" id="logout" data-tooltip="Выход из панели администрирования"><img
+                        src="./src/leave-icon.png"></button>
+            </ul>
+        </div>
     </div>
 
-    <button class="floating-button"
-            type="button"
-            onclick="document.getElementById('addGroup').showModal()"
-    >+</button> 
+    <div class="main" id="main-container">
+        <div id="data-container">
+            <h1 id="current-lesson-title" style = "padding-left: 580px;">Добро пожаловать в панель Администратора!</h1>
+        </div>
+    </div>
+
+    <button class="floating-button" type="button" data-tooltip="Добавить новую группу"
+        onclick="document.getElementById('addGroup').showModal()"><img src="./src/addGroup-icon.png"></button>
 
     <script src="admin_menu_script.js"></script>
 </body>
+
 </html>

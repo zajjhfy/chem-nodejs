@@ -42,6 +42,15 @@ const activeVrCodes = new Map();
 const LESSONS_CONTENT_PATH = path.join(__dirname, 'lessons.json');
 require('dotenv').config();
 
+const NOTES_FILE_PATH = path.join(__dirname, 'notes.json');
+let notesData = {};
+
+try {
+    notesData = JSON.parse(fs.readFileSync(NOTES_FILE_PATH, 'utf-8'));
+} catch (err) {
+    console.error('Ошибка загрузки notes.json:', err);
+}
+
 /**
  * Экземпляр Express-приложения.
  * @type {express.Application}
@@ -119,6 +128,10 @@ function authenticateToken(req, res, next) {
         req.user = user;
         next();
     });
+}
+
+function saveNotesToFile() {
+    fs.writeFileSync(NOTES_FILE_PATH, JSON.stringify(notesData, null, 2));
 }
 
 /**
@@ -378,6 +391,49 @@ app.delete('/groups/:groupId', requireAuth, requireRole('admin'), async (req, re
         res.json({ message: `Группа с ID ${groupId} удалена` });
     } catch (error) {
         handleError(res, error, 'Ошибка при удалении группы');
+    }
+});
+
+app.post('/api/update-teacher-group', requireAuth, requireRole('admin'), async (req, res) => {
+    const { teacherId, groupId } = req.body;
+
+    try {
+        const result = await db.changeTeacherForGroup(teacherId, groupId)
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ error: 'Группа не найдена или преподаватель не изменен' });
+        }
+        
+        res.json({ success: true });
+    } catch (error) {
+        console.error('Database error:', error);
+        res.status(500).json({ error: 'Ошибка сервера' });
+    }
+});
+
+app.post('/api/groups/addStudent', requireAuth, requireRole('admin'), async (req, res) => {
+    const { studentId, groupId } = req.body;
+
+    try {
+        await db.addStudent(studentId, groupId);
+        res.json({
+            message: `Студент с ID - "${studentId}" привязан к группе`
+        });
+    } catch (error) {
+        handleError(res, error, 'Ошибка при привязке студента к группе.');
+    }
+});
+
+app.delete('/student/:studentId', requireAuth, requireRole('admin'), async (req, res) => {
+    const { studentId } = req.params;
+
+    try {
+        const result = await db.deleteStudentFromGroup(studentId);
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ error: 'Студент не найден' });
+        }
+        res.json({ message: `Студент с ID ${studentId} удалён из группы` });
+    } catch (error) {
+        handleError(res, error, 'Ошибка при удалении студента');
     }
 });
 
@@ -674,6 +730,57 @@ app.post('/api/chat/message', requireAuth, async (req, res) => {
             details: err.message
         });
     }
+});
+
+app.get('/api/notes', requireAuth, (req, res) => {
+    const userId = req.session.user.id;
+    res.json(notesData[userId] || []);
+});
+
+app.post('/api/notes', requireAuth, (req, res) => {
+    const userId = req.session.user.id;
+    const { title, content } = req.body;
+
+    const newNote = {
+        id: `note_${Date.now()}`,
+        title,
+        content,
+        timestamp: Date.now()
+    };
+
+    if (!notesData[userId]) notesData[userId] = [];
+    notesData[userId].push(newNote);
+
+    saveNotesToFile();
+    res.status(201).json(newNote);
+});
+
+app.delete('/api/notes/:noteId', requireAuth, (req, res) => {
+    const userId = req.session.user.id;
+    const { noteId } = req.params;
+
+    if (!notesData[userId]) return res.status(404).json({ error: 'Заметки не найдены' });
+
+    notesData[userId] = notesData[userId].filter(note => note.id !== noteId);
+    saveNotesToFile();
+    res.json({ success: true });
+});
+
+app.put('/api/notes/:noteId', requireAuth, (req, res) => {
+    const userId = req.session.user.id;
+    const { noteId } = req.params;
+    const { title, content } = req.body;
+
+    const noteList = notesData[userId] || [];
+    const note = noteList.find(n => n.id === noteId);
+    if (!note) return res.status(404).json({ error: 'Заметка не найдена' });
+
+    note.title = title;
+    note.content = content;
+    note.timestamp = Date.now();
+
+    saveNotesToFile();
+    res.json(note);
 });
 
 

@@ -363,8 +363,9 @@ body {
 .notes-slider {
     position: fixed;
     top: 0;
-    right: -400px;
-    width: 400px;
+    right: -460px;
+    width: 420px;
+    padding: 20px;
     height: 100%;
     background-color: #252527;
     z-index: 1001;
@@ -378,8 +379,11 @@ body {
 }
 
 .notes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     padding: 20px;
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid #616161;
     position: sticky;
     top: 0;
     background-color: #252527;
@@ -392,6 +396,45 @@ body {
     font-size: 1.2rem;
 }
 
+.notes-header button {
+    position: relative;
+    background-color: transparent;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 8px;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notes-header button:hover {
+    background-color:#2d2d2f;
+}
+
+.notes-header button:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-left: 15px;
+    padding: 6px 12px;
+    background-color: #2d2d2f;
+    color: #EDEDED;
+    border-radius: 4px;
+    font-size: 14px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    pointer-events: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
 .notes-list {
     padding: 20px;
 }
@@ -401,15 +444,38 @@ body {
     padding: 15px;
     margin-bottom: 15px;
     border-radius: 6px;
-    cursor: pointer;
+    border: 1px solid #616161;
     transition: all 0.2s;
-    border-left: 3px solid transparent;
 }
 
-.note-item:hover {
+.note-item button {
+    background-color: #2d2d2f;
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    position: relative;
+}
+
+.note-item button:hover {
+    background-color: rgb(65, 65, 65)d2f;
+}
+
+.note-item button:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
     background-color: #333;
-    border-left: 3px solid #4CAF50;
-    transform: translateX(5px);
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    opacity: 1;
+    pointer-events: none;
+    z-index: 10;
 }
 
 .note-item h4 {
@@ -509,6 +575,39 @@ body {
     font-size: 1rem;
     line-height: 1.6;
     min-height: 300px;
+}
+
+.note-editor-inline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #252527;
+    border: 1px solid #616161;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.note-editor-inline input,
+.note-editor-inline textarea {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+.note-editor-inline button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #007bff;
+    color: white;
+}
+
+.note-editor-inline button#cancel-note-button {
+    background: #888;
 }
 
 /* Стили для контента урока */
@@ -767,8 +866,8 @@ figcaption {
     to { opacity: 1; }
 }
 
-.note-item {
-    animation: fadeIn 0.3s ease-out;
+.note-item:hover {
+    transform: scale(1.05);
 }
 
 .note-editor-overlay {

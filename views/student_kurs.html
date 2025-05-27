@@ -58,30 +58,30 @@
         <button class="logout-button" id="logout">Выход</button>
     </div>
 
-    <div class="notes-slider" id="notes-slider">
-        <div class="notes-header">
-            <h3>Мои заметки</h3>
-        </div>
-        <div class="notes-list" id="notes-list"></div>
-    </div>
-
     <div class="main" id="main-container">
         <div id="lessons-container">
-            <h1 id="current-lesson-title">Выберите урок</h1>
+            <h1 id="current-lesson-title">Добро пожаловать на главную страницу студента нашего VR курса по химии</h1>
             <div id="lesson-content">
                 <p>Для начала работы выберите урок из списка слева</p>
             </div>
         </div>
     </div>
 
-    <div class="note-editor-overlay" id="note-editor-overlay">
-        <div class="note-editor">
-            <div class="editor-header">
-                <input type="text" id="note-title" placeholder="Заголовок заметки">
-            </div>
-            <textarea id="note-content" placeholder="Содержание заметки..."></textarea>
+    <div class="notes-slider" id="notes-slider">
+        <div class="notes-header">
+            <h3>Мои заметки</h3>
+            <button id="create-note-button" data-tooltip="Новая заметка"><img style="width: 30px; height: 30px;" src="./src/addGroup-icon.png"></button>
         </div>
-    </div>
+        <div class="note-editor-inline" id="note-editor-inline" style="display: none;">
+            <label>Заголовок заметки</label>
+            <input type="text" id="note-title" placeholder="Заголовок заметки" style="border: 1px solid #616161; width: 94%;">
+            <label>Содержимое</label>
+            <textarea id="note-content" placeholder="Содержание заметки..." style="border: 1px solid #616161;"></textarea>
+            <button id="save-note-button">Сохранить</button>
+            <button id="cancel-note-button">Отмена</button>
+        </div>
+        <div class="notes-list" id="notes-list"></div>
+    </div>    
 
     <script src="student_kurs_script.js"></script>
 </body>

@@ -241,6 +241,67 @@ class DataBase {
         });
     }
 
+    async changeTeacherForGroup(teacherId, groupId) {
+        const groupExists = await this.withConnection(async (connection) => {
+            const [rows] = await connection.execute(
+                `SELECT id FROM \`Groups\` WHERE id = ?`, 
+                [groupId]
+            );
+            return rows.length > 0;
+        });
+    
+        if (!groupExists) {
+            throw new Error(`Группа с ID ${groupId} не существует`);
+        }
+    
+        const existingRecord = await this.withConnection(async (connection) => {
+            const [rows] = await connection.execute(
+                `SELECT * FROM TeacherGroups WHERE group_id = ?`, 
+                [groupId]
+            );
+            return rows.length > 0 ? rows[0] : null;
+        });
+    
+        if (!existingRecord) {
+            return this.withConnection(async (connection) => {
+                const [result] = await connection.execute(`
+                    INSERT INTO TeacherGroups (teacher_id, group_id)
+                    VALUES (?, ?)
+                `, [teacherId, groupId]);
+                return result;
+            });
+        } else {
+            return this.withConnection(async (connection) => {
+                const [result] = await connection.execute(
+                    `UPDATE TeacherGroups 
+                     SET teacher_id = ? 
+                     WHERE group_id = ?`, 
+                    [teacherId, groupId]
+                );
+                return result;
+            });
+        }
+    }
+
+    async addStudent(studentId, groupId){
+        return this.withConnection(async (connection) => {
+            const [result] = await connection.execute(`
+                INSERT INTO Students (user_id, group_id)
+                VALUES (?, ?)
+            `, [studentId, groupId]);
+            return result;
+        });
+    }
+
+    async deleteStudentFromGroup(studentId){
+        return this.withConnection(async (connection) => {
+            const [result] = await connection.execute(`
+                DELETE FROM Students WHERE user_id = ?
+                `, [studentId]);
+            return result;
+        });
+    }
+
     async getChapter(){
         return this.withConnection(async (connection) =>{
             const [result] = await connection.execute(`SELECT * FROM Chapters ORDER BY order_number`);
