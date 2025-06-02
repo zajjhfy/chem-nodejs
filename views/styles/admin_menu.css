@@ -142,7 +142,7 @@ body {
     padding: 20px;
     border-radius: 15px;
     width: 100%;
-    max-width: 900px;
+    max-width: 950px;
     background-color: #1e1e1e; 
     border: 1px solid #616161;
     font-size: 16px;
@@ -297,6 +297,57 @@ body {
 
 
 .deleteUser-btn img {
+    width: 35px;
+    height: 35px;
+}
+
+.activateUser-btn {
+    position: relative;
+    background-color: transparent;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 8px;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.activateUser-btn:hover{
+    background-color: #2d2d2f;
+}
+
+.activateUser-btn::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-right: 15px;
+    padding: 6px 12px;
+    background-color: #2d2d2f;
+    color: #EDEDED;
+    border-radius: 4px;
+    font-size: 14px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    pointer-events: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.activateUser-btn:hover::after {
+    opacity: 1;
+    visibility: visible;
+    margin-right: 20px;
+}
+
+
+.activateUser-btn img {
     width: 35px;
     height: 35px;
 }

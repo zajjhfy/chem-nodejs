@@ -1,7 +1,7 @@
 /**
  * @file login_script.js
  * @module loginScript
- * @description Модуль авторизации
+ * @description Модуль авторизации с возможностью перехода на регистрацию
  * @author Артём Зубарев
  * @version 1.0.0
  */
@@ -9,11 +9,12 @@
 /**
  * @function onDOMContentLoaded
  * @description Обработчик события загрузки DOM.
- * Навешивает обработчик отправки формы входа.
+ * Навешивает обработчики отправки формы входа и перехода на регистрацию.
  * @listens document#DOMContentLoaded
  */
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('login-form');
+    const registerButton = document.getElementById('button_register');
 
     /**
      * @function onSubmitLoginForm
@@ -48,5 +49,14 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (error) {
             console.error('Ошибка:', error);
         }
+    });
+
+    /**
+     * @function onClickRegisterButton
+     * @description Обработчик клика по кнопке регистрации.
+     * Перенаправляет пользователя на страницу регистрации.
+     */
+    registerButton.addEventListener('click', () => {
+        window.location.href = '/register.html'; // Или другой URL вашей страницы регистрации
     });
 });

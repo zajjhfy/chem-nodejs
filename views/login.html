@@ -17,14 +17,18 @@
         
         <main class="main">
             <div class="container_login">
-                    <!-- Вход -->
                     <form id="login-form" class="form-signin">
                         <label for="label_login" class="col-form-label">Ваш логин</label>
                         <input type="login" name="login" class="form-control" placeholder="Введите ваш email..." required>
                         <label for="label_password" class="col-form-label">Пароль</label>
                         <input type="password" name="password" class="form-control" placeholder="Введите пароль..." required>
-                        <div class="register-button">
-                            <button type="submit" class="button" id="button_entering">Войти</button>
+                        <div class="buttons-container">
+                            <div class="login-button">
+                                <button type="submit" class="button" id="button_entering">Войти</button>
+                            </div>
+                            <div class="register-link">
+                                <button type="button" class="button secondary" id="button_register">Зарегистрироваться</button>
+                            </div>
                         </div>
                     </form>
             </div>

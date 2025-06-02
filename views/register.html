@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="styles/login.css">
+    <link rel="icon" href="./src/logo_white_theme.png">
+</head>
+
+<body>
+    <div class="login-screen">
+        <header class="header">
+            <div class="logo">
+                <h1 style="margin: auto;">HYPE_LOGO</h1>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="container_login">
+                <form id="register-form" class="form-signin">
+                    <label for="email" class="col-form-label">Email:</label>
+                    <input type="email" id="email" name="email" class="form-control" required>
+
+                    <label for="password" class="col-form-label">Пароль:</label>
+                    <input type="password" id="password" name="password" class="form-control" required>
+                    <label for="name" class="col-form-label">Имя:</label>
+                    <input type="text" id="name" name="name" class="form-control" required>
+
+                    <label for="role" class="col-form-label">Роль:</label>
+                    <select id="role" name="role" class="form-control" required>
+                        <option value="">Выберите роль</option>
+                        <option value="student">Студент</option>
+                        <option value="teacher">Преподаватель</option>
+                    </select>
+                    <div class="buttons-container">
+                        <div class="register-button">
+                            <button type="submit" class="button">Зарегистрироваться</button>
+                        </div>
+                        <div class="login-link">
+                            <button type="button" class="button secondary" id="button_login">Уже есть аккаунт?
+                                Войдите</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="register_script.js"></script>
+</body>
+
+</html>

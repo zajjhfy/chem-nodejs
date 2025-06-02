@@ -2,7 +2,7 @@
  * @file admin_menu_script.js
  * @module adminMenuScript
  * @description Скрипт для страницы админской панели: управление данными пользователей и их групп.
- * @author Артём Зубарев
+ * @author Иван Коновалов
  * @version 1.0.0
  */
 
@@ -57,7 +57,8 @@ function renderUsers(data) {
         .map(user => {
             const groups = user.groups?.length ? user.groups.join(', ') : '—';
             const role = user.role === 'teacher' ? 'Преподаватель' : 'Студент';
-
+            const isActive = user.status === 'Активен' || user.status_id === 2;
+        
             return `
                 <tr>
                     <td>${user.id}</td>
@@ -66,7 +67,12 @@ function renderUsers(data) {
                     <td>${user.email}</td>
                     <td>${user.status}</td>
                     <td>${groups}</td>
-                    <td style="display: flex; text-align: center; justify-content: center;">
+                    <td style="display: flex; gap: 5px; justify-content: center;">
+                        ${!isActive ? `
+                            <button data-user-id="${user.id}" class="activateUser-btn" data-tooltip="Активировать пользователя">
+                                <img src="./src/activate-icon.png" alt="Активировать">
+                            </button>` : ''
+                        }
                         <button data-user-id="${user.id}" class="deleteUser-btn" data-tooltip="Удалить пользователя">
                             <img src="./src/delete-icon.png" alt="Удалить">
                         </button>
@@ -74,6 +80,7 @@ function renderUsers(data) {
                 </tr>
             `;
         }).join('');
+        
 
     const usersHTML = `
     <div class="group">
@@ -110,7 +117,39 @@ function renderUsers(data) {
             }
         });
     });
+
+    document.querySelectorAll('.activateUser-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const userId = this.getAttribute('data-user-id');
+            if (confirm('Вы уверены, что хотите активировать этого пользователя?')) {
+                activateUser(userId);
+            }
+        });
+    });
 }
+
+async function activateUser(userId) {
+    try {
+        const response = await fetch('/api/users/activate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            alert(result.message);
+            fetchData('Users'); // Обновим список
+        } else {
+            alert('Ошибка активации: ' + (result.error || 'Неизвестная ошибка'));
+        }
+    } catch (error) {
+        console.error('Ошибка:', error);
+        alert('Произошла ошибка при активации пользователя.');
+    }
+}
+
 
 /**
  * Удаляет пользователя
@@ -119,7 +158,7 @@ function renderUsers(data) {
  */
 async function deleteUser(userId) {
     try {
-        const response = await fetch(`/deleteUser/${userId}`, {
+        const response = await fetch(`/users/${userId}`, {
             method: 'DELETE',
         });
 
@@ -148,7 +187,8 @@ function renderGroups(data) {
     let groupsHTML = '';
 
     data.forEach(group => {
-        const studentsRows = group.students.map(student => `
+        const students = group.students || [];
+        const studentsRows = students.map(student => `
             <tr>
                 <td>${student.id}</td>
                 <td>${student.name}</td>

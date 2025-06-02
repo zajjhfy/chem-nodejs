@@ -82,17 +82,45 @@ app.use(session({
 }));
 
 /**
- * Middleware для проверки аутентификации пользователя.
- * @function
+ * Middleware для проверки активного статуса пользователя
+ * @function requireActiveAuth
+ * @description Проверяет авторизацию и активный статус пользователя (status_id = 2)
  * @param {express.Request} req - Объект запроса
  * @param {express.Response} res - Объект ответа
  * @param {express.NextFunction} next - Функция перехода к следующему middleware
  */
-function requireAuth(req, res, next) {
+async function requireActiveAuth(req, res, next) {
     if (!req.session.user) {
-        return res.status(401).json({ error: 'Требуется авторизация' });
+        return res.status(401).json({ 
+            error: 'Требуется авторизация' 
+        });
     }
-    next();
+
+    try {
+        const result = await db.getAccountInfo(req.session.user.id);
+        
+        if (!result || result.length === 0) {
+            return res.status(401).json({ 
+                error: 'Пользователь не найден' 
+            });
+        }
+
+        const userStatus = result[0].status_id;
+
+        if (userStatus !== 2) {
+            return res.status(403).json({ 
+                error: 'Аккаунт не активирован или заблокирован',
+                status: userStatus
+            });
+        }
+
+        next();
+    } catch (error) {
+        console.error('Ошибка проверки статуса пользователя:', error);
+        return res.status(500).json({ 
+            error: 'Ошибка сервера при проверке статуса пользователя' 
+        });
+    }
 }
 
 /**
@@ -128,6 +156,22 @@ function authenticateToken(req, res, next) {
         req.user = user;
         next();
     });
+}
+
+function extractUserId(req, res, next) {
+    const token = req.headers.authorization?.split(' ')[1]; 
+    
+    if (!token) {
+        return res.status(401).json({ error: 'Требуется JWT-токен' });
+    }
+
+    try {
+        const decoded = jwt.verify(token, 'VR_SECRET_KEY');
+        req.userId = decoded.userId; 
+        next();
+    } catch (err) {
+        return res.status(403).json({ error: 'Недействительный токен' });
+    }
 }
 
 function saveNotesToFile() {
@@ -195,6 +239,37 @@ app.post('/login', async (req, res) => {
 });
 
 /**
+ * Маршрут для регистрации пользователя.
+ * @name POST /register
+ * @function
+ * @param {string} email - Почта пользователя
+ * @param {string} password - Пароль пользователя
+ * @param {string} name - Логин пользователя
+ * @param {string} role - Роль пользователя
+ * @returns {Object} Результат аутентификации
+ */
+app.post('/register', async (req, res) => {
+    const { email, password, name, role } = req.body;
+
+    try {
+        const userData = await db.registerUser(email, password, name, role);
+        
+        if (!userData) {
+            return res.status(401).json({ error: 'Не удалось зарегистрировать пользователя' });
+        }
+
+        const user = User.fromJSON(userData);
+        req.session.user = user;
+
+        let redirectUrl = '/login.html';
+
+        res.json({ message: 'Вход успешен', redirectUrl });
+    } catch (error) {
+        handleError(res, error, 'Ошибка при регистрации');
+    }
+});
+
+/**
  * Генерирует 6-значный код для авторизации в VR-режиме.
  * @name GET /api/get-verify-code
  * @function
@@ -202,7 +277,7 @@ app.post('/login', async (req, res) => {
  *   - {string|null} code - Код (если активен).
  *   - {number} expiresIn - Время жизни (мс).
  */
-app.post('/api/verify-code', (req, res) => {
+app.post('/api/verify-code', async (req, res) => {
     const { code } = req.body;
 
     const codeData = activeVrCodes.get(code);
@@ -224,6 +299,25 @@ app.post('/api/verify-code', (req, res) => {
     delete req.session.vrCodeExpires;
 
     res.json({ token });
+});
+
+app.post('/api/get-username-by-token', extractUserId, async (req, res) => {
+    const userId = req.userId
+
+    try{
+        const user = await db.getAccountInfo(userId);
+        if (!user) {
+            return res.status(404).json({ error: 'Пользователь не найден' });
+        }
+
+        const userName = user[0].name;
+        res.json({ userName });
+        
+    } 
+    catch(err) {
+        handleError(res, err, 'Ошибка при получении данных пользователя');
+    }
+
 });
 
 
@@ -261,23 +355,28 @@ app.get('/api/get-verify-code', (req, res) => {
  * @param {number} req.body.score - Оценка за урок
  * @returns {Object} JSON объект с сообщением об успехе или ошибке
  */
-app.post('/api/lesson/complete', authenticateToken, async (req, res) => {
+app.post('/api/lesson/complete', extractUserId, async (req, res) => {
     const { lessonId, score } = req.body;
-    const userId = req.user.userId;
+
+    if (!lessonId || !score) {
+        return res.status(400).json({ error: 'Не указаны lessonId или score' });
+    }
 
     try {
-        const studentData = await db.getStudentChat(userId);
-
-        if (!studentData) {
-            return res.status(404).json({ message: 'Студент не найден' });
-        }
-
-        const studentId = studentData.student_id;
-
-        await db.markLessonComplete(studentId, lessonId, score);
-        res.json({ message: 'Урок успешно завершён' });
+        await db.markLessonComplete(req.userId, lessonId, score); 
+        res.json({ message: req.userId });
     } catch (err) {
-        handleError(res, err, 'Ошибка при отметке прохождения урока');
+        console.error('Ошибка при завершении урока:', err);
+        res.status(500).json({ error: 'Ошибка сервера при отметке урока' });
+    }
+});
+
+app.post('/api/lesson/get-info', extractUserId, async (req, res) => {
+    try {
+        const lessonData = await db.getLessonUserInfoForVR(req.userId); 
+        res.json({ lessonData });
+    } catch (err) {
+        handleError(res, err, 'Ошибка при получении данных об уроках');
     }
 });
 
@@ -304,7 +403,7 @@ app.post('/logout', (req, res) => {
  * @description Получить страницу админ-меню (доступно только после авторизации под админом).
  * @route GET /admin_menu.html
  */
-app.get('/admin_menu.html', requireAuth, requireRole('admin'), (req, res) => {
+app.get('/admin_menu.html', requireActiveAuth, requireRole('admin'), (req, res) => {
     res.sendFile(__dirname + '/views/admin_menu.html');
 });
 
@@ -314,7 +413,7 @@ app.get('/admin_menu.html', requireAuth, requireRole('admin'), (req, res) => {
  * @description Получить страницу меню преподавателя (доступно только после авторизации под преподавателем).
  * @route GET /teacher_menu.html
  */
-app.get('/teacher_menu.html', requireAuth, requireRole('teacher'), (req, res) => {
+app.get('/teacher_menu.html', requireActiveAuth, requireRole('teacher'), (req, res) => {
     res.sendFile(__dirname + '/views/teacher_menu.html');
 });
 
@@ -324,7 +423,7 @@ app.get('/teacher_menu.html', requireAuth, requireRole('teacher'), (req, res) =>
  * @description Получить главную страницу студента (доступно только после авторизации под студентом).
  * @route GET /student_main.html
  */
-app.get('/student_main.html', requireAuth, requireRole('student'), (req, res) => {
+app.get('/student_main.html', requireActiveAuth, requireRole('student'), (req, res) => {
     res.sendFile(__dirname + '/views/student_kurs.html');
 });
 
@@ -336,7 +435,7 @@ app.get('/student_main.html', requireAuth, requireRole('student'), (req, res) =>
  * @route GET /groups
  * @returns {Object} JSON объект с массивом групп
  */
-app.get('/groups', requireAuth, requireRole('admin'), async (req, res) => {
+app.get('/groups', requireActiveAuth, requireRole('admin'), async (req, res) => {
     try {
         const groupsData = await db.getDataGroups();
         const groups = groupsData.map(groupData => Group.fromJSON(groupData));
@@ -354,7 +453,7 @@ app.get('/groups', requireAuth, requireRole('admin'), async (req, res) => {
  * @param {string} req.body.group_name - Название группы
  * @returns {Object} JSON с сообщением и ID созданной группы
  */
-app.post('/groups', requireAuth, requireRole('admin'), async (req, res) => {
+app.post('/groups', requireActiveAuth, requireRole('admin'), async (req, res) => {
     const { group_name } = req.body;
 
     if (!group_name) {
@@ -380,7 +479,7 @@ app.post('/groups', requireAuth, requireRole('admin'), async (req, res) => {
  * @param {string} req.params.groupId - ID группы для удаления
  * @returns {Object} JSON с сообщением об удалении или ошибке
  */
-app.delete('/groups/:groupId', requireAuth, requireRole('admin'), async (req, res) => {
+app.delete('/groups/:groupId', requireActiveAuth, requireRole('admin'), async (req, res) => {
     const { groupId } = req.params;
 
     try {
@@ -394,7 +493,7 @@ app.delete('/groups/:groupId', requireAuth, requireRole('admin'), async (req, re
     }
 });
 
-app.post('/api/update-teacher-group', requireAuth, requireRole('admin'), async (req, res) => {
+app.post('/api/update-teacher-group', requireActiveAuth, requireRole('admin'), async (req, res) => {
     const { teacherId, groupId } = req.body;
 
     try {
@@ -410,7 +509,7 @@ app.post('/api/update-teacher-group', requireAuth, requireRole('admin'), async (
     }
 });
 
-app.post('/api/groups/addStudent', requireAuth, requireRole('admin'), async (req, res) => {
+app.post('/api/groups/addStudent', requireActiveAuth, requireRole('admin'), async (req, res) => {
     const { studentId, groupId } = req.body;
 
     try {
@@ -423,7 +522,7 @@ app.post('/api/groups/addStudent', requireAuth, requireRole('admin'), async (req
     }
 });
 
-app.delete('/student/:studentId', requireAuth, requireRole('admin'), async (req, res) => {
+app.delete('/student/:studentId', requireActiveAuth, requireRole('admin'), async (req, res) => {
     const { studentId } = req.params;
 
     try {
@@ -444,13 +543,36 @@ app.delete('/student/:studentId', requireAuth, requireRole('admin'), async (req,
  * @route GET /users
  * @returns {Object} JSON объект с массивом пользователей
  */
-app.get('/users', requireAuth, requireRole('admin'), async (req, res) => {
+app.get('/users', requireActiveAuth, requireRole('admin'), async (req, res) => {
     try {
         const usersData = await db.getDataUsers();
         const users = usersData.map(userData => User.fromJSON(userData));
         res.json({ users });
     } catch (error) {
         handleError(res, error, 'Ошибка при загрузке пользователей');
+    }
+});
+
+/**
+ * @name POST /api/users/activate
+ * @function 
+ * @description Активирует пользователя (меняет status_id на 2)
+ * @route POST /api/users/activate
+ * @param {number} req.body.userId - ID пользователя
+ * @returns {Object} JSON сообщение об успешной активации
+ */
+app.post('/api/users/activate', requireActiveAuth, requireRole('admin'), async (req, res) => {
+    const { userId } = req.body;
+
+    if (!userId) {
+        return res.status(400).json({ error: 'Не передан ID пользователя' });
+    }
+
+    try {
+        const result = await db.activateUser(userId);
+        res.json({ message: `Пользователь с ID ${userId} активирован` });
+    } catch (error) {
+        handleError(res, error, 'Ошибка при активации пользователя');
     }
 });
 
@@ -462,7 +584,7 @@ app.get('/users', requireAuth, requireRole('admin'), async (req, res) => {
  * @param {string} req.params.userId - ID пользователя для удаления
  * @returns {Object} JSON с сообщением об удалении или ошибке
  */
-app.delete('/users/:userId', requireAuth, requireRole('admin'), async (req, res) => {
+app.delete('/users/:userId', requireActiveAuth, requireRole('admin'), async (req, res) => {
     const { userId } = req.params;
 
     try {
@@ -483,7 +605,7 @@ app.delete('/users/:userId', requireAuth, requireRole('admin'), async (req, res)
  * @route GET /api/account-info
  * @returns {Object} JSON с данными аккаунта пользователя
  */
-app.get('/api/account-info', requireAuth, async (req, res) => {
+app.get('/api/account-info', async (req, res) => {
     try {
         const studentId = req.session.user.id;
 
@@ -503,7 +625,7 @@ app.get('/api/account-info', requireAuth, async (req, res) => {
  * @route GET /api/course-content
  * @returns {Array} JSON массив с главами и уроками
  */
-app.get('/api/course-content', requireAuth, async (req, res) => {
+app.get('/api/course-content', requireActiveAuth, async (req, res) => {
     try {
         const role = req.session.user.role;
         if (role === 'student') {
@@ -564,7 +686,7 @@ try {
  * @throws {404} - Контент не найден.
  * @throws {500} - Ошибка сервера.
  */
-app.get('/api/lessons/:lessonId/content', requireAuth, async (req, res) => {
+app.get('/api/lessons/:lessonId/content', requireActiveAuth, async (req, res) => {
     try {
         const { lessonId } = req.params;
         const lessonType = req.query.type || 'lecture'; // Добавляем параметр type
@@ -616,7 +738,7 @@ app.get('/api/lessons/:lessonId/content', requireAuth, async (req, res) => {
  * @route GET /api/teacher/grades
  * @returns {Array} Массив оценок студентов в формате JSON
  */
-app.get('/api/teacher/grades', requireAuth, requireRole('teacher'), async (req, res) => {
+app.get('/api/teacher/grades', requireActiveAuth, requireRole('teacher'), async (req, res) => {
     try {
         const teacherId = req.session.user.id;
         const gradesData = await db.getResultsOfStudents(teacherId);
@@ -634,7 +756,7 @@ app.get('/api/teacher/grades', requireAuth, requireRole('teacher'), async (req, 
  * @route GET /api/chat
  * @returns {Object} JSON объект с данными чата
  */
-app.get('/api/chat', requireAuth, async (req, res) => {
+app.get('/api/chat', requireActiveAuth, async (req, res) => {
     try {
         const userId = req.session.user.id;
 
@@ -663,7 +785,7 @@ app.get('/api/chat', requireAuth, async (req, res) => {
  * @param {string} req.body.chatId - ID чата для активации
  * @returns {Object} JSON объект с успешным результатом и данными чата
  */
-app.post('/api/chat/active', requireAuth, async (req, res) => {
+app.post('/api/chat/active', requireActiveAuth, async (req, res) => {
     const { chatId } = req.body;
     const userId = req.session.user.id;
 
@@ -698,7 +820,7 @@ app.post('/api/chat/active', requireAuth, async (req, res) => {
  * @throws {400} Если сообщение пустое
  * @throws {404} Если нет доступных чатов
  */
-app.post('/api/chat/message', requireAuth, async (req, res) => {
+app.post('/api/chat/message', requireActiveAuth, async (req, res) => {
     const { message } = req.body;
     const senderId = req.session.user.id;
 
@@ -732,12 +854,12 @@ app.post('/api/chat/message', requireAuth, async (req, res) => {
     }
 });
 
-app.get('/api/notes', requireAuth, (req, res) => {
+app.get('/api/notes', requireActiveAuth, (req, res) => {
     const userId = req.session.user.id;
     res.json(notesData[userId] || []);
 });
 
-app.post('/api/notes', requireAuth, (req, res) => {
+app.post('/api/notes', requireActiveAuth, (req, res) => {
     const userId = req.session.user.id;
     const { title, content } = req.body;
 
@@ -755,7 +877,7 @@ app.post('/api/notes', requireAuth, (req, res) => {
     res.status(201).json(newNote);
 });
 
-app.delete('/api/notes/:noteId', requireAuth, (req, res) => {
+app.delete('/api/notes/:noteId', requireActiveAuth, (req, res) => {
     const userId = req.session.user.id;
     const { noteId } = req.params;
 
@@ -766,7 +888,7 @@ app.delete('/api/notes/:noteId', requireAuth, (req, res) => {
     res.json({ success: true });
 });
 
-app.put('/api/notes/:noteId', requireAuth, (req, res) => {
+app.put('/api/notes/:noteId', requireActiveAuth, (req, res) => {
     const userId = req.session.user.id;
     const { noteId } = req.params;
     const { title, content } = req.body;

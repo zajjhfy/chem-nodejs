@@ -65,7 +65,7 @@ class DataBase {
 
     /**
      * Аутентифицирует пользователя
-     * @param {string} login - Логин пользователя
+     * @param {string} login - Почта пользователя
      * @param {string} password - Пароль пользователя
      * @returns {Promise<Object|null>} Данные пользователя или null
      */
@@ -94,14 +94,50 @@ class DataBase {
         });
     }
 
-    async markLessonComplete(studentId, lessonId, grade){
+    /**
+     * Регистрирует пользователя
+     * @param {string} email - Почта пользователя
+     * @param {string} password - Пароль пользователя
+     * @param {string} name - Логин пользователя
+     * @param {string} role - Роль пользователя
+     * @returns {Promise<Object|null>} Данные пользователя или null
+     */
+    async registerUser(email, password, name, role){
         return this.withConnection(async (connection) => {
-            const[lesson] = await connection.execute(
-                `UPDATE StudentLessonResults
+            const [result] = await connection.execute(
+                `INSERT INTO Users (email, password, name, role, status_id) 
+                 VALUES (?, ?, ?, ?, 1)`,
+                [email, password, name, role]
+            );
+            return result;
+        })
+    }
+
+    async markLessonComplete(studentId, lessonId, grade) {
+        return this.withConnection(async (connection) => {
+            const checkExecute = `
+                SELECT 1 FROM StudentLessonResults 
+                WHERE student_id = ? AND lesson_id = ?
+            `;
+            const [rows] = await connection.query(checkExecute, [studentId, lessonId]);
+    
+            if (rows.length > 0) {
+                const updateExecute = `
+                    UPDATE StudentLessonResults
                     SET grade = ?
-                    WHERE lesson_id = ? AND student_id = ?;`,
-                    [grade, lessonId, studentId]);
-            return lesson;
+                    WHERE student_id = ? AND lesson_id = ?
+                `;
+                const result = await connection.query(updateExecute, [grade, studentId, lessonId]);
+                return result.rows[0];
+            } else {
+                const insertExecute = `
+                    INSERT INTO StudentLessonResults 
+                    (student_id, lesson_id, grade)
+                    VALUES (?, ?, ?)
+                `;
+                const result = await connection.query(insertExecute, [studentId, lessonId, grade]);
+                return result.rows[0];
+            }
         });
     }
 
@@ -201,24 +237,6 @@ class DataBase {
                 [userId]
             );
             return result;
-        });
-    }
-
-    async updateUser(id, { name, email, groupId, password }) {
-        return this.withConnection(async (connection) => {
-            console.log('Обновление данных пользователя:', { name, email, groupId, password });
-
-            const queryUser = password
-                ? `UPDATE Users SET name = ?, email = ?, password = ? WHERE id = ?`
-                : `UPDATE Users SET name = ?, email = ? WHERE id = ?`;
-
-            const paramsUser = password
-                ? [name, email, password, id]
-                : [name, email, id];
-
-            await connection.execute(queryUser, paramsUser);
-
-            return { message: 'Данные пользователя обновлены успешно' };
         });
     }
 
@@ -453,6 +471,26 @@ class DataBase {
                 ORDER BY g.name, u.name
             `, [teacherId]);
             return result;
+        });
+    }
+
+    async getLessonUserInfoForVR(studentId) {
+        return this.withConnection(async (connection) => {
+            const [rows] = await connection.execute(`
+                SELECT 
+                    l.id AS lesson_id,
+                    l.name AS lesson_name,
+                    COALESCE(
+                        (SELECT grade FROM studentlessonresults 
+                         WHERE student_id = ? AND lesson_id = l.id),
+                        'Нет оценки'
+                    ) AS student_grade
+                FROM 
+                    lessons l
+                ORDER BY 
+                    l.id;
+            `, [studentId]);
+            return rows;
         });
     }
 
