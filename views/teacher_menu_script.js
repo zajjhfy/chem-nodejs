@@ -401,9 +401,9 @@ function renderLessonContent(content) {
 function renderBlock(block) {
     switch (block.type) {
         case 'title':
-            return `<h1 class="lesson-main-title">${block.content}</h1>`;
+            return `<h1 class="lesson-title">${block.content}</h1>`;
         case 'text':
-            return `<p>${block.content}</p>`;
+            return `<p class="lesson-text">${block.content}</p>`;
         case 'list':
             return `<ul class="lesson-list">${block.items.map(item => `<li>${item}</li>`).join('')}</ul>`;
         case 'reaction_types':
@@ -430,32 +430,63 @@ function renderBlock(block) {
             return `
                 <div class="interactive-section">
                     <h2>${c.title}</h2>
-                    <p>${c.description}</p>
-                    <div class="vr-features">
-                        ${c.features.map(feature => `
-                            <div class="vr-feature">
-                                <h3>${feature.title}</h3>
-                                <ul class="feature-details">
-                                    ${feature.details.map(detail => `<li>${detail}</li>`).join('')}
-                                </ul>
-                            </div>
-                        `).join('')}
-                    </div>
+                    ${c.description ? `<p>${c.description}</p>` : ''}
+                    ${c.features ? `
+                        <div class="vr-features">
+                            ${c.features.map(feature => `
+                                <div class="vr-feature">
+                                    <h3>${feature.title}</h3>
+                                    ${feature.details ? `
+                                        <ul class="feature-details">
+                                            ${feature.details.map(detail => `<li>${detail}</li>`).join('')}
+                                        </ul>` : ''}
+                                </div>
+                            `).join('')}
+                        </div>` : ''}
                     ${c.example ? `
                         <div class="vr-example">
                             <h3>${c.example.title}</h3>
                             <p>${c.example.description}</p>
                         </div>` : ''}
-                    <div class="vr-conclusion">
-                        <p>${c.conclusion}</p>
-                        ${c.cta ? `<p class="cta">${c.cta}</p>` : ''}
-                        ${c.question ? `<div class="reflection-question">${c.question}</div>` : ''}
-                    </div>
+                    ${c.conclusion || c.cta ? `
+                        <div class="vr-conclusion">
+                            ${c.conclusion ? `<p>${c.conclusion}</p>` : ''}
+                            ${c.cta ? `<p class="cta">${c.cta}</p>` : ''}
+                        </div>` : ''}
                 </div>`;
         case 'subtitle':
-            // Добавляем обработку для subtitle
             return `<h2 class="lesson-subtitle">${block.content}</h2>`;
+        case 'formula':
+            return `<div class="chemical-formula">${block.content}</div>`;
+        case 'table':
+            return `
+                <table class="lesson-table">
+                    ${block.content.headers ? `
+                        <thead>
+                            <tr>
+                                ${block.content.headers.map(header => `<th>${header}</th>`).join('')}
+                            </tr>
+                        </thead>` : ''}
+                    <tbody>
+                        ${block.content.rows.map(row => `
+                            <tr>
+                                ${row.map(cell => `<td>${cell}</td>`).join('')}
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>`;
+        case 'steps':
+            return `
+                <div class="experiment-steps">
+                    <h3>Этапы эксперимента:</h3>
+                    <ol>
+                        ${block.items.map(step => `<li>${step}</li>`).join('')}
+                    </ol>
+                </div>`;
+        case 'warning':
+            return `<div class="warning-box">⚠️ ${block.content}</div>`;
         default:
+            console.warn(`Unknown block type: ${block.type}`);
             return '';
     }
 }

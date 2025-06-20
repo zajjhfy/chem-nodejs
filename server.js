@@ -686,7 +686,7 @@ try {
  * @throws {404} - Контент не найден.
  * @throws {500} - Ошибка сервера.
  */
-app.get('/api/lessons/:lessonId/content', requireActiveAuth, async (req, res) => {
+app.get('/api/lessons/:lessonId/content', async (req, res) => {
     try {
         const { lessonId } = req.params;
         const lessonType = req.query.type || 'lecture'; // Добавляем параметр type
@@ -738,7 +738,7 @@ app.get('/api/lessons/:lessonId/content', requireActiveAuth, async (req, res) =>
  * @route GET /api/teacher/grades
  * @returns {Array} Массив оценок студентов в формате JSON
  */
-app.get('/api/teacher/grades', requireActiveAuth, requireRole('teacher'), async (req, res) => {
+app.get('/api/teacher/grades', requireRole('teacher'), async (req, res) => {
     try {
         const teacherId = req.session.user.id;
         const gradesData = await db.getResultsOfStudents(teacherId);
@@ -854,12 +854,12 @@ app.post('/api/chat/message', requireActiveAuth, async (req, res) => {
     }
 });
 
-app.get('/api/notes', requireActiveAuth, (req, res) => {
+app.get('/api/notes', requireRole('student'), (req, res) => {
     const userId = req.session.user.id;
     res.json(notesData[userId] || []);
 });
 
-app.post('/api/notes', requireActiveAuth, (req, res) => {
+app.post('/api/notes', requireRole('student'), (req, res) => {
     const userId = req.session.user.id;
     const { title, content } = req.body;
 
@@ -877,7 +877,7 @@ app.post('/api/notes', requireActiveAuth, (req, res) => {
     res.status(201).json(newNote);
 });
 
-app.delete('/api/notes/:noteId', requireActiveAuth, (req, res) => {
+app.delete('/api/notes/:noteId', requireRole('student'), (req, res) => {
     const userId = req.session.user.id;
     const { noteId } = req.params;
 

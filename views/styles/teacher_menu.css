@@ -732,3 +732,162 @@ figcaption {
     color: #e74c3c;
     font-weight: bold;
 }
+
+/* Стили для химических формул */
+.chemical-formula {
+    font-family: 'Courier New', monospace;
+    font-size: 1.2em;
+    color: #4CAF50;
+    background-color: #2d2d2f;
+    padding: 12px 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+    border-left: 4px solid #4CAF50;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Стили для таблиц */
+.lesson-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    background-color: #2d2d2f;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.lesson-table th {
+    background-color: #252527;
+    color: #EDEDED;
+    font-weight: 500;
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 2px solid #616161;
+}
+
+.lesson-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #616161;
+    color: #b3b3b3;
+}
+
+.lesson-table tr:last-child td {
+    border-bottom: none;
+}
+
+.lesson-table tr:hover td {
+    background-color: #3d3d3f;
+    color: #EDEDED;
+}
+
+/* Стили для нумерованных шагов */
+.experiment-steps {
+    background-color: #2d2d2f;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 25px 0;
+    border: 1px solid #616161;
+}
+
+.experiment-steps h3 {
+    color: #EDEDED;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    border-bottom: 1px solid #616161;
+    padding-bottom: 8px;
+}
+
+.experiment-steps ol {
+    padding-left: 25px;
+    margin: 0;
+    color: #b3b3b3;
+}
+
+.experiment-steps li {
+    margin-bottom: 10px;
+    padding-left: 8px;
+    line-height: 1.5;
+}
+
+.experiment-steps li:last-child {
+    margin-bottom: 0;
+}
+
+/* Стили для предупреждений */
+.warning-box {
+    background-color: #332222;
+    border-left: 4px solid #f44336;
+    color: #ffaaaa;
+    padding: 15px;
+    margin: 25px 0;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+}
+
+.warning-box::before {
+    content: "⚠️";
+    position: absolute;
+    left: 10px;
+    top: 15px;
+    font-size: 1.2em;
+}
+
+.warning-box p {
+    margin: 0;
+    padding-left: 30px;
+}
+
+/* Стили для подписей к изображениям */
+.lesson-image figcaption {
+    color: #ffffff;
+    font-size: 0.9em;
+    text-align: center;
+    padding: 8px;
+    background-color: #2d2d2f;
+    border-radius: 0 0 8px 8px;
+}
+
+/* Адаптивные стили для таблиц */
+@media (max-width: 600px) {
+    .lesson-table {
+        display: block;
+        overflow-x: auto;
+    }
+    
+    .chemical-formula {
+        font-size: 1em;
+        padding: 10px 15px;
+    }
+}
+
+/* Анимация появления новых блоков */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chemical-formula,
+.lesson-table,
+.experiment-steps,
+.warning-box {
+    animation: fadeInUp 0.4s ease-out;
+}
+
+/* Стили для подзаголовков */
+.lesson-subtitle {
+    color: #EDEDED;
+    font-size: 1.5em;
+    margin: 25px 0 15px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #616161;
+    position: relative;
+}

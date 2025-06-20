@@ -481,12 +481,12 @@ class DataBase {
                     l.id AS lesson_id,
                     l.name AS lesson_name,
                     COALESCE(
-                        (SELECT grade FROM studentlessonresults 
+                        (SELECT grade FROM StudentLessonResults 
                          WHERE student_id = ? AND lesson_id = l.id),
                         'Нет оценки'
                     ) AS student_grade
                 FROM 
-                    lessons l
+                    Lessons l
                 ORDER BY 
                     l.id;
             `, [studentId]);

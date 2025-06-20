@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Авторизейшн</title>
+    <title>Авторизация</title>
     <link rel="stylesheet" href="styles/login.css">
     <link rel="icon" href="./src/logo_white_theme.png">
 </head>
@@ -11,26 +11,26 @@
     <div class="login-screen">
         <header class="header">
             <div class="logo">
-                <h1 style="margin: auto;">HYPE_LOGO</h1>
+                <h1>АВТОРИЗАЦИЯ</h1>
             </div>
         </header>
         
         <main class="main">
             <div class="container_login">
-                    <form id="login-form" class="form-signin">
+                <form id="login-form" class="form-signin">
+                    <div class="input-group">
                         <label for="label_login" class="col-form-label">Ваш логин</label>
                         <input type="login" name="login" class="form-control" placeholder="Введите ваш email..." required>
+                    </div>
+                    <div class="input-group">
                         <label for="label_password" class="col-form-label">Пароль</label>
                         <input type="password" name="password" class="form-control" placeholder="Введите пароль..." required>
-                        <div class="buttons-container">
-                            <div class="login-button">
-                                <button type="submit" class="button" id="button_entering">Войти</button>
-                            </div>
-                            <div class="register-link">
-                                <button type="button" class="button secondary" id="button_register">Зарегистрироваться</button>
-                            </div>
-                        </div>
-                    </form>
+                    </div>
+                    <div class="buttons-container">
+                        <button type="submit" class="button primary" id="button_entering">Войти</button>
+                        <button type="button" class="button secondary" id="button_register">Зарегистрироваться</button>
+                    </div>
+                </form>
             </div>
         </main>
     </div>    

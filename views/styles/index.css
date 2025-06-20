@@ -85,12 +85,9 @@ body {
 /* Новые стили для секций */
 .main {
     padding: 0;
-    margin-top: 20px;
 }
 
 .section {
-    padding-top: 60px;
-    min-height: 95vh;
     display: flex;
     position: relative;
 }

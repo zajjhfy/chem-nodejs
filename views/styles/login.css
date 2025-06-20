@@ -1,143 +1,169 @@
-/* Общий стиль */
+/* Общие стили для темной темы */
 body {
+    font-family: 'Arial', sans-serif;
     margin: 0;
     padding: 0;
-    font-family: Arial, sans-serif;
-    background-color: #ffffff;
-    color: #ffffff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+    background-color: #121212;
+    color: #e0e0e0;
+    min-height: 100vh;
 }
 
 .login-screen {
-    width: 100%;
-    max-width: 400px;
-    background-color: #1e1e1e;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(3, 4, 4, 0.7);
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
+/* Стили для header */
 .header {
+    background-color: #1e1e1e;
+    padding: 1.5rem 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
     text-align: center;
-    padding: 20px 0;
-    background-color: #292929;
-    border-bottom: 1px solid #ffffff;
 }
 
 .logo h1 {
-    font-size: 24px;
-    margin: 0;
     color: #ffffff;
-    letter-spacing: 2px;
+    font-size: 2rem;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
+/* Стили для main */
 .main {
-    padding: 20px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
 }
 
 .container_login {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+    background-color: #1e1e1e;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 450px;
+    border: 1px solid #333;
 }
 
+/* Стили формы */
 .form-signin {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 1.5rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 
 .col-form-label {
-    font-size: 14px;
-    color: #ffffff;
+    font-weight: 600;
+    color: #b0b0b0;
+    font-size: 0.95rem;
 }
 
 .form-control {
-    padding: 10px;
-    font-size: 14px;
+    padding: 0.85rem;
+    background-color: #2d2d2d;
     border: 1px solid #444;
-    border-radius: 5px;
-    background-color: #2a2a2a;
+    border-radius: 12px;
+    font-size: 1rem;
     color: #ffffff;
-}
-
-.form-control::placeholder {
-    color: #999;
+    transition: all 0.3s ease;
 }
 
 .form-control:focus {
+    border-color: #3a7bd5;
     outline: none;
-    border-color: #555;
+    box-shadow: 0 0 0 2px rgba(58, 123, 213, 0.3);
+    background-color: #333;
 }
 
-.register-button {
-    text-align: center;
+.form-control::placeholder {
+    color: #666;
 }
 
-.button {
-    padding: 10px 20px;
-    font-size: 16px;
-    color: #ffffff;
-    background-color: #444;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.button:hover {
-    background-color: #555;
-}
-
-.button:active {
-    background-color: #666;
-}
-
+/* Стили для кнопок */
 .buttons-container {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.login-button, .register-link {
-    width: 100%;
+    gap: 1rem;
+    margin-top: 1.5rem;
 }
 
 .button {
-    width: 100%;
-    padding: 10px;
+    padding: 0.85rem;
     border: none;
-    border-radius: 4px;
-    background-color: #007bff;
-    color: white;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
     cursor: pointer;
-    font-size: 16px;
-}
-
-.button.secondary {
-    background-color: #6c757d;
+    transition: all 0.3s ease;
+    width: 100%;
+    text-align: center;
 }
 
 .button:hover {
-    opacity: 0.9;
+    transform: translateY(-2px);
 }
 
-.register-button, .login-link {
-    width: 100%;
+.button:active {
+    transform: translateY(0);
 }
 
-.login-link .button {
+.button.primary {
+    background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+    color: white;
+    box-shadow: 0 4px 12px rgba(58, 123, 213, 0.3);
+}
+
+.button.primary:hover {
+    background: linear-gradient(135deg, #3366cc, #00c8ff);
+    box-shadow: 0 6px 16px rgba(58, 123, 213, 0.4);
+}
+
+.button.secondary {
     background-color: transparent;
-    border: 1px solid #ffffff;
-    color: #ffffff;
+    color: #b0b0b0;
+    border: 1px solid #444;
 }
 
-.login-link .button:hover {
-    background-color: #ffffff;
-    color: #000000;
-    transition: background-color 0.6s;
+.button.secondary:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    border-color: #555;
+}
+
+/* Стили для select */
+select.form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23b0b0b0'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1.2em;
+    padding-right: 2.5rem;
+}
+
+/* Адаптивные стили */
+@media (max-width: 480px) {
+    .container_login {
+        padding: 1.75rem;
+        border-radius: 12px;
+    }
+    
+    .logo h1 {
+        font-size: 1.6rem;
+    }
+    
+    .main {
+        padding: 1.5rem;
+    }
 }
